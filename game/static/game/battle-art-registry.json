@@ -1,0 +1,80 @@
+{
+  "cave/dragon-giant": {
+    "file": "battle-painted-cave-dragon-giant.webp",
+    "provenance": "AI-generated complete scene, visually inspected",
+    "slots": [
+      "dragon",
+      "giant"
+    ],
+    "source": "a_cinematic_ultra_detailed_fantasy_battle_illustr.png"
+  },
+  "crossing-bridge/dragon-giant": {
+    "file": "battle-painted-crossing-bridge-dragon-giant.webp",
+    "provenance": "AI-generated complete scene",
+    "slots": [
+      "giant",
+      "dragon"
+    ],
+    "source": "stenj\u00e4tte_mot_drakeld_vid_gryningsbron.png"
+  },
+  "crossing-bridge/giant": {
+    "file": "battle-painted-crossing-bridge-giant.webp",
+    "provenance": "AI-generated complete scene, visually inspected",
+    "slots": [
+      "giant"
+    ],
+    "source": "a_cinematic_highly_detailed_fantasy_scene_a_dram.png"
+  },
+  "crossing-bridge/giant-spider": {
+    "file": "battle-painted-crossing-bridge-giant-spider.webp",
+    "provenance": "AI-generated complete scene",
+    "slots": [
+      "spider",
+      "giant"
+    ],
+    "source": "demonspindelns_m\u00f6te_vid_m\u00e5nbron.png"
+  },
+  "crossing-bridge/spider": {
+    "file": "battle-painted-crossing-bridge-spider.webp",
+    "provenance": "AI-generated complete scene",
+    "slots": [
+      "spider"
+    ],
+    "source": "demonspindeln_vid_m\u00e5nbelysta_korsningen.png"
+  },
+  "crossing-bridge/spider-spider": {
+    "file": "battle-painted-crossing-bridge-spider-spider.webp",
+    "provenance": "AI-generated complete scene",
+    "slots": [
+      "spider",
+      "spider"
+    ],
+    "source": "m\u00e5nljus_\u00f6ver_spindlarnas_korsning.png"
+  },
+  "crossing-waterfall/giant-spider": {
+    "file": "battle-painted-crossing-waterfall-giant-spider.webp",
+    "provenance": "AI-generated complete scene, visually inspected",
+    "slots": [
+      "spider",
+      "giant"
+    ],
+    "source": "epic_cinematic_ultra_detailed_fantasy_battle_sce.png"
+  },
+  "forest/lizard-snake": {
+    "file": "battle-painted-forest-lizard-snake.webp",
+    "provenance": "AI-generated complete scene",
+    "slots": [
+      "lizard",
+      "snake"
+    ],
+    "source": "demonernas_natt_i_den_f\u00f6rtrollade_skogen.png"
+  },
+  "snow/giant": {
+    "file": "battle-painted-snow-giant.webp",
+    "provenance": "AI-generated complete scene",
+    "slots": [
+      "giant"
+    ],
+    "source": "frostj\u00e4tten_vid_den_isiga_bron.png"
+  }
+}

@@ -1,0 +1,230 @@
+import copy
+from pathlib import Path
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.http import FileResponse,Http404,HttpResponseBadRequest
+from django.shortcuts import render,redirect,get_object_or_404
+from django.utils import timezone
+from django.views.decorators.http import require_POST,require_safe
+from .models import Adventure,Definition
+from engine.rules import act,create_adventure,xp_threshold,weapon_damage
+from engine.prologue import start_prologue,PASSAGES,CHAPTER_TEXT
+from engine.world import current_scene, options, SCENES, TOWN_SCENES
+from engine import gear
+from engine.quest import SCENES as QUEST_SCENES
+from .artwork import scene_image as get_scene_image, monster_image, item_image, resolve_battle
+
+TRACKS={'intro':'main_intro/intro.mp3','prologue':'main_intro/prologue.mp3','crossing':'chapter_1/chapter_1_the_crossing.mp3','battle':'battle/battle_one.mp3','victory':'battle/battle_win.mp3','town':'chapter_1/chapter_1_town_abreheim.mp3'}
+
+TRACKS.update({'item-shop':'chapter_1/chapter_1_item_shop.mp3','weapon-shop':'chapter_1/chapter_1_weapon_shop.mp3','materia-shop':'chapter_1/chapter_1_materia_shop.mp3','inn':'chapter_1/chapter_1_abreheim_inn.mp3','sleep':'For all/sleep_song.mp3','wake':'For all/sleeping_at_in.mp3','alley':'chapter_1/chapter_1_abrehiem_ally.mp3','dark-alley':'chapter_1/chapter_1_abrehiem_ally_dark.mp3','forest':'chapter_1/chapter_1_forest.mp3','mountain':'chapter_1/chapter_1_mountain.mp3','snow':'chapter_1/chapter_1_snow_area.mp3','round-room':'chapter_1/chapter_1_round_room.mp3','basement':'chapter_1/chapter_1_basement.mp3'})
+
+def home(request):
+    return render(request,'game/home.html')
+
+def signup(request):
+    if request.user.is_authenticated: return redirect('lobby')
+    form=UserCreationForm(request.POST or None)
+    if request.method=='POST' and form.is_valid():
+        login(request,form.save()); return redirect('lobby')
+    return render(request,'registration/signup.html',{'form':form})
+
+@login_required
+def lobby(request):
+    return render(request,'game/lobby.html',{'adventures':request.user.adventures.all()})
+
+@login_required
+@require_POST
+def new_game(request):
+    name=request.POST.get('name','').strip()[:80] or 'The Crossing'
+    cloud=request.POST.get('hero1','').strip()[:30] or 'Cloud'
+    elena=request.POST.get('hero2','').strip()[:30] or 'Elena'
+    a=Adventure.objects.create(owner=request.user,name=name,state=start_prologue(create_adventure(cloud,elena)))
+    return redirect('play',pk=a.pk)
+
+def get_catalogue():
+    return {(d.category,d.key):d.data['values'] for d in Definition.objects.all()}
+
+USABLE_ITEMS = ('potion', 'ether', 'antidote', 'phoenix_down', 'silver_dust')
+
+def _build_journal_groups(entries):
+    groups = [
+        {'title': 'Prologue', 'eyebrow': 'Before Chapter I', 'entries': ['Cloud and Elena crossed the portal and began their journey into the lost world.']},
+        {'title': 'Chapter I · Journey', 'eyebrow': 'Exploration', 'entries': []},
+        {'title': 'Chapter I · Battles & rewards', 'eyebrow': 'Combat log', 'entries': []},
+        {'title': 'Chapter I · Clues & discoveries', 'eyebrow': 'Story notes', 'entries': []},
+    ]
+    for entry in entries:
+        text = entry.lower()
+        if any(word in text for word in ('encounter', 'victory', 'damage', 'casts', 'hits', 'strikes', 'appears', 'gil', 'xp', 'level')):
+            groups[2]['entries'].append(entry)
+        elif any(word in text for word in ('clue', 'secret', 'key', 'door', 'library', 'statue', 'rumor', 'searched', 'rested', 'wake', 'room', 'drawer', 'window', 'closet', 'chest')):
+            groups[3]['entries'].append(entry)
+        else:
+            groups[1]['entries'].append(entry)
+    return [group for group in groups if group['entries']]
+
+
+@login_required
+def play(request,pk):
+    a=get_object_or_404(Adventure,pk=pk,owner=request.user)
+    s=a.state
+    if s['phase'] in ('prologue','chapter_intro'):
+        return render(request,'game/prologue.html',{'adventure':a,'s':s,'passages':PASSAGES,'chapter_text':CHAPTER_TEXT,'track':'intro' if s['phase']=='prologue' else 'prologue'})
+    phase=s['phase']; scene=current_scene(s); title,scene_track,art,description=SCENES[scene]; track={'battle':'battle','victory':'victory'}.get(phase,scene_track)
+    chest_result=s.get('chest_result')
+    chest_reveal=phase=='battle' and bool(chest_result and chest_result.get('kind')=='ambush')
+    battle_view=phase=='battle' and not chest_reveal
+    scene_image = get_scene_image(scene, 'explore' if chest_reveal else phase, s)
+    if chest_reveal: track=scene_track
+    if chest_result:
+        chest_result=dict(chest_result, art={'potion':'reward-chest-potion.webp','empty':'reward-chest-empty.webp','ambush':'reward-chest-empty.webp','gil':'reward-chest-gil.webp'}.get(chest_result.get('kind'),'treasure-chest.webp'))
+    shop=[]; browse=[]
+    if phase=='town' and scene=='item_shop':
+        for d in Definition.objects.filter(category='abreheim'):
+            name,price,initial=d.data['values']; shop.append({'key':name,'label':name.replace('_',' ').title(),'price':price,'stock':s['shop_stock'].get(name,initial)})
+    if scene=='weapon_shop' and phase=='town':
+        browse=[{'key':d.key,'label':d.key.title(),'price':d.data['values'][2], 'verb':'buygear'} for d in Definition.objects.filter(category='shop_buy')]
+    if scene=='materia_shop' and phase=='town':
+        browse=[{'key':d.key,'label':d.key.title(),'price':d.data['values'][3], 'verb':'buyspell'} for d in Definition.objects.filter(category='magic') if isinstance(d.data['values'][3],int)]
+    for item in shop+browse:
+        key=item['key'].lower().replace('_',' ')
+        item['art']=({'blade storm':'blade-storm','excalibur':'excalibur','sand storm':'sand-storm','wind storm':'wind-storm','light armor':'light-armor','heavy armor':'armor','silver ring':'ring','the mark of the serpents':'serpent-ring'}.get(key,'sword') if item.get('verb')=='buygear' else item_image(key))
+    party=[]
+    catalogue=get_catalogue()
+    for idx,h in enumerate(s['party']):
+        weapon=catalogue.get(('weapon_powers',h['weapon']))
+        spell=catalogue.get(('magic','fire'),['fire',8,4])
+        equipped=[{'key':k,'label':gear.spell_name(k,v,catalogue).title(),'ap':v,'cost':catalogue['magic',gear.spell_name(k,v,catalogue)][2]} for k,v in gear.spells(h).items()]
+        bag=[{'key':k,'label':k.title(),'qty':v} for k,v in h.get('gear_bag',{}).items() if v>0]
+        reserve=[{'key':k,'label':k.title(),'ap':v} for k,v in h.get('materia_bag',{}).items()]
+        biography=('A swordsman who remembers the warmth of a small home before the planet changed. He enters the portal to protect what remains, but must learn that courage is not simply strength.' if h['portrait']=='cloud' else 'A traveller drawn to the mysteries of the changing world. She sees connections that others overlook and hopes the journey through time will reveal how their home can heal.')
+        party.append(dict(h, index=idx, biography=biography, equipped=equipped, bag=bag, reserve=reserve, slots=gear.slots(h,catalogue), xp_next=xp_threshold(h['level']) if h['level']<20 else None, weapon_power=weapon[1] if weapon else None, weapon_slots=weapon[3] if weapon else None, physical_damage=weapon_damage(h,weapon[1]) if weapon else h['attack'], spell_power=spell[1], spell_cost=spell[2]))
+    inventory_entries = []
+    for key, qty in s['inventory'].items():
+        if qty <= 0:
+            continue
+        label = key.replace('_', ' ').title()
+        art = item_image(key)
+        targets = []
+        for hero in party:
+            enabled = False
+            if key == 'potion':
+                enabled = hero['hp'] > 0 and hero['hp'] < hero['max_hp']
+            elif key == 'ether':
+                enabled = hero['mp'] < hero['max_mp']
+            elif key == 'antidote':
+                enabled = hero.get('poison_turns', 0) > 0
+            elif key == 'phoenix_down':
+                enabled = hero['hp'] <= 0
+            elif key == 'silver_dust':
+                enabled = hero.get('paralyzed', False)
+            if key != 'phoenix_down' and hero['hp'] <= 0: enabled = False
+            targets.append({'index': hero['index'], 'name': hero['name'], 'enabled': enabled, 'hp': hero['hp'], 'mp':hero['mp'], 'max_hp':hero['max_hp'], 'max_mp':hero['max_mp'], 'portrait':hero['portrait']})
+        inventory_entries.append({
+            'key': key,
+            'label': label,
+            'qty': qty,
+            'art': art,
+            'usable': key in USABLE_ITEMS and phase in ('explore', 'town', 'victory', 'escaped') and scene != 'sleeping',
+            'targets': targets,
+        })
+
+    log_entries=list(reversed(s.get('log', [])))
+    journal_groups=_build_journal_groups(log_entries)
+    journal_groups[0]['entries'] = list(PASSAGES) + ([s['destiny']['reward']] if s.get('destiny',{}).get('reward') else [])
+    choices=options(s) if phase!='battle' else []
+    allowed={action for action,_ in choices}
+    # The map mirrors legal actions, rather than inventing travel shortcuts.
+    if scene in TOWN_SCENES or scene in ('round_room','basement','tic_tac_toe','basement_trap','basement_chest'):
+        region='town'
+    elif scene in ('crossing','chest'): region='crossing'
+    elif scene in ('forest','snow'): region=scene
+    else: region='mountains'
+    map_nodes=[dict(position=position,label=label,action=action,icon=icon,region=subtitle,
+                    current=region==key,enabled=action in allowed and region!=key)
+               for key,position,label,action,icon,subtitle in [
+                    ('mountains','north','Northern Mountains','go:mountains','▲','High cliffs'),
+                    ('town','west','Abreheim','town','⌂','Mountain village'),
+                    ('crossing','center','The Crossing','crossing','✦','Crossroads'),
+                    ('forest','east','Eastern Forest','go:forest','♧','Ancient woodland'),
+                    ('snow','south','Southern Snow','go:snow','❄','Deep snow')]]
+    enemies=[dict(e, art=monster_image(e)) for e in (s.get('enemies') or ([s['enemy']] if s.get('enemy') else []))]
+    battle=resolve_battle(scene,enemies,s.get('battle_number',0)) if battle_view else None
+    if chest_reveal: choices=[('continue_chest_battle','Face the approaching monsters')]
+    chest_open_action = next((action for action, _ in choices if action in ('open_chest', 'trap:loot')), '') if not chest_result else ''
+    if battle: enemies=battle['enemies']
+    battle_scene=battle['file'] if battle else ''
+    return render(request,'game/play.html',{'adventure':a,'s':s,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'chest_reveal':chest_reveal,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
+
+@login_required
+@require_POST
+def game_action(request,pk):
+    a=get_object_or_404(Adventure,pk=pk,owner=request.user)
+    try: revision=int(request.POST.get('revision',''))
+    except ValueError: return HttpResponseBadRequest('Missing revision.')
+    if revision!=a.revision:
+        messages.warning(request,'The game has changed. Your action was not repeated.'); return redirect('play',pk=pk)
+    state=copy.deepcopy(a.state)
+    action=request.POST.get('action','')
+    if action in ('rectangle_code','triangle_code'):
+        code=request.POST.get(action,'').strip()
+        if len(code)!=4 or not code.isascii() or not code.isdigit():
+            messages.warning(request,'Enter four digits.'); return redirect('play',pk=pk)
+        action=action.removesuffix('_code')+':'+code
+    try: act(state,action,get_catalogue())
+    except ValueError as exc:
+        messages.warning(request,str(exc)); return redirect('play',pk=pk)
+    # Single atomic compare-and-swap prevents double submissions and stale tabs.
+    changed=Adventure.objects.filter(pk=pk,owner=request.user,revision=revision).update(state=state,revision=revision+1,updated=timezone.now())
+    if not changed: messages.warning(request,'Another action was saved first. Please try again.')
+    return redirect('play',pk=pk)
+
+@login_required
+@require_POST
+def copy_save(request, pk):
+    adventure = get_object_or_404(Adventure, pk=pk, owner=request.user)
+    name = request.POST.get('name', '').strip()[:80] or f'{adventure.name} copy'
+    clone = Adventure.objects.create(owner=request.user, name=name, state=copy.deepcopy(adventure.state), revision=adventure.revision)
+    messages.success(request, f'Created a new save slot: {clone.name}.')
+    return redirect('play', pk=clone.pk)
+
+
+
+@login_required
+@require_POST
+def overwrite_save(request, pk, target_pk):
+    source = get_object_or_404(Adventure, pk=pk, owner=request.user)
+    target = get_object_or_404(Adventure, pk=target_pk, owner=request.user)
+    if source.pk == target.pk or request.POST.get('confirm') != 'yes':
+        return HttpResponseBadRequest('Explicit overwrite confirmation required.')
+    try:
+        source_revision = int(request.POST.get('source_revision', ''))
+        target_revision = int(request.POST.get('target_revision', ''))
+    except ValueError:
+        return HttpResponseBadRequest('Missing revision.')
+    if source.revision != source_revision or target.revision != target_revision:
+        messages.warning(request, 'A save changed. Review it before overwriting.')
+        return redirect('play', pk=pk)
+    changed = Adventure.objects.filter(pk=target.pk, owner=request.user, revision=target_revision).update(state=copy.deepcopy(source.state), revision=target_revision+1, updated=timezone.now())
+    if changed:
+        messages.success(request, f'Updated save slot: {target.name}.')
+    else:
+        messages.warning(request, 'The target save changed. Nothing was overwritten.')
+    return redirect('play', pk=pk)
+
+@login_required
+@require_safe
+def music(request,track):
+    rel=TRACKS.get(track)
+    if not rel: raise Http404
+    path=Path(settings.BASE_DIR)/'private_assets'/'music'/rel
+    if not path.is_file(): raise Http404
+    response=FileResponse(path.open('rb'),content_type='audio/mpeg')
+    response['Cache-Control']='private, max-age=3600'
+    return response
+
+def csrf_failure(request, reason=''):
+    return render(request,'game/csrf_failure.html',status=403)

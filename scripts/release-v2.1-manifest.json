@@ -1,0 +1,273 @@
+{
+  "release": "2.1.0",
+  "files": {
+    ".gitignore": {
+      "sha256": "c6d9bd340394a65057073d50b640bbfedfd82fc17f6b6e24ae710aa3ecf88093",
+      "v2.0.0": "bfe3bc2eac1807d1f0a16c2acb85a98b329a4574b1f344d423544efbead13f2d"
+    },
+    "requirements.in": {
+      "sha256": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75",
+      "v2.0.0": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75"
+    },
+    "manage.py": {
+      "sha256": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605",
+      "v2.0.0": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605"
+    },
+    "scripts/run-v2.0.sh": {
+      "sha256": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc",
+      "v2.0.0": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc"
+    },
+    "scripts/run-v2.1.sh": {
+      "sha256": "2c2d54a38f073e29c9c80683f0646fd98bdaa6059be21ace9558bbb91914c276",
+      "v2.0.0": null
+    },
+    "game/catalogue.py": {
+      "sha256": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7",
+      "v2.0.0": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7"
+    },
+    "game/catalogue.json": {
+      "sha256": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566",
+      "v2.0.0": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566"
+    },
+    "game/urls.py": {
+      "sha256": "f5cc92ef1c59644a60a32df2c9eef50745f52c59bbbb471ec8e352f74dfa9fc1",
+      "v2.0.0": "f5cc92ef1c59644a60a32df2c9eef50745f52c59bbbb471ec8e352f74dfa9fc1"
+    },
+    "game/views.py": {
+      "sha256": "181f5ac16872f4497fd7605ab00f073263c44f07d4d33d8fcf7702bccfdf4f59",
+      "v2.0.0": "c6ce2622765467cd21ba498918ea3cdcd469e539558bf4593f57732ad245d62c"
+    },
+    "game/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v2.0.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/test_runner.py": {
+      "sha256": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e",
+      "v2.0.0": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e"
+    },
+    "game/models.py": {
+      "sha256": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a",
+      "v2.0.0": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a"
+    },
+    "game/admin.py": {
+      "sha256": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249",
+      "v2.0.0": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249"
+    },
+    "game/tests.py": {
+      "sha256": "dc692b7e143b2d47c55b5307e75e978aa5ae608c58c157e26f293bf72ea42b07",
+      "v2.0.0": "46bca461626f4b2bb842ffe255ca5619338c813cb52e93f16991f40d57e81659"
+    },
+    "docs/REBORN_V2_1.md": {
+      "sha256": "f1971728534d9c48b621f4cae440bdbab2a778726eb2b20e20945f795b651dfc",
+      "v2.0.0": null
+    },
+    "docs/REBORN_V2_0.md": {
+      "sha256": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788",
+      "v2.0.0": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788"
+    },
+    "lost_shadows/wsgi.py": {
+      "sha256": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc",
+      "v2.0.0": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc"
+    },
+    "lost_shadows/urls.py": {
+      "sha256": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251",
+      "v2.0.0": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251"
+    },
+    "lost_shadows/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v2.0.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lost_shadows/settings.py": {
+      "sha256": "65da213db2fe04b0f69b7124953c231c426fbdd57b0d79afb8533eead376d2d5",
+      "v2.0.0": "65da213db2fe04b0f69b7124953c231c426fbdd57b0d79afb8533eead376d2d5"
+    },
+    "engine/prologue.py": {
+      "sha256": "91b86326ddbadd720b7bd6a098b8be7fd4eefda0c4e0a41daf90cd3ed1791e66",
+      "v2.0.0": null
+    },
+    "engine/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v2.0.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "engine/rules.py": {
+      "sha256": "6ed1d5fc29dc6388558bbd58f46fc9f1a119de4abc1137133dce4afb19d154b1",
+      "v2.0.0": "1b04a0fd226ce109a37028ae9e89c281bd9ebfa0979cc1c6f985be5f789f5bf5"
+    },
+    "engine/test_rules.py": {
+      "sha256": "1e4dc78141f175d75067dbdf7fa9028ce43a600e864779baa56b70163886e6fd",
+      "v2.0.0": "28395d137f7099c18350eca5e2a1ab039807e44ef87eaa2631be9ce6fe35872a"
+    },
+    "private_assets/music/For all/sleep_song.mp3": {
+      "sha256": "73a43c218e2cd77aed4090d3fb0d259cbaa3ea138611698a0041c88d460c44f1",
+      "v2.0.0": "73a43c218e2cd77aed4090d3fb0d259cbaa3ea138611698a0041c88d460c44f1"
+    },
+    "private_assets/music/For all/sleeping_at_in.mp3": {
+      "sha256": "8e883301265b25510b5df391032a112f7ec0e2743a562b186d48bd72e2514970",
+      "v2.0.0": "8e883301265b25510b5df391032a112f7ec0e2743a562b186d48bd72e2514970"
+    },
+    "private_assets/music/chapter_1/chapter_1_round_room.mp3": {
+      "sha256": "00e5f537e5e188ad3e3114476b7ca2c7c535a53da0cfba716e783a6a8643912e",
+      "v2.0.0": "00e5f537e5e188ad3e3114476b7ca2c7c535a53da0cfba716e783a6a8643912e"
+    },
+    "private_assets/music/chapter_1/chapter_1_abrehiem_ally.mp3": {
+      "sha256": "128af7d0a493e369302d9e6bada69519b28fa01b0bfaf0b8ec78f91db65ea3c5",
+      "v2.0.0": "128af7d0a493e369302d9e6bada69519b28fa01b0bfaf0b8ec78f91db65ea3c5"
+    },
+    "private_assets/music/chapter_1/chapter_1_materia_shop.mp3": {
+      "sha256": "5c19198e3c64f42465cf40542247330e4541110a2729e8e6928493cd3faa96dd",
+      "v2.0.0": "5c19198e3c64f42465cf40542247330e4541110a2729e8e6928493cd3faa96dd"
+    },
+    "private_assets/music/chapter_1/chapter_1_item_shop.mp3": {
+      "sha256": "7d79e311b25c81a1b1baa05e3c86dab661edc2fce498f9903effc0612ca963bb",
+      "v2.0.0": "7d79e311b25c81a1b1baa05e3c86dab661edc2fce498f9903effc0612ca963bb"
+    },
+    "private_assets/music/chapter_1/chapter_1_abreheim_inn.mp3": {
+      "sha256": "cfbcf71f51f46adb575bff64c01ce69f828903f5c38496cf2cdd84de7b9c8c1f",
+      "v2.0.0": "cfbcf71f51f46adb575bff64c01ce69f828903f5c38496cf2cdd84de7b9c8c1f"
+    },
+    "private_assets/music/chapter_1/chapter_1_town_abreheim.mp3": {
+      "sha256": "2657861d5107d4a3c01ef81cb6a4d61ddd5e7a054b6da57e658373d79d0c3466",
+      "v2.0.0": "2657861d5107d4a3c01ef81cb6a4d61ddd5e7a054b6da57e658373d79d0c3466"
+    },
+    "private_assets/music/chapter_1/chapter_1_abrehiem_ally_dark.mp3": {
+      "sha256": "c9e83d01741e97a462c44963aff81645a9c2aa3a7a33e5849114a1399d1b0914",
+      "v2.0.0": "c9e83d01741e97a462c44963aff81645a9c2aa3a7a33e5849114a1399d1b0914"
+    },
+    "private_assets/music/chapter_1/chapter_1_basement.mp3": {
+      "sha256": "f74526b46ff544e136c8a978a734e71af124aa0c6fd74ef74ea7e4d2914e2219",
+      "v2.0.0": "f74526b46ff544e136c8a978a734e71af124aa0c6fd74ef74ea7e4d2914e2219"
+    },
+    "private_assets/music/chapter_1/chapter_1_mountain.mp3": {
+      "sha256": "c4eea7eaa8721bfad656e0bad0e4f17616bde9746f21f5272548aff95f528ed9",
+      "v2.0.0": "c4eea7eaa8721bfad656e0bad0e4f17616bde9746f21f5272548aff95f528ed9"
+    },
+    "private_assets/music/chapter_1/chapter_1_forest.mp3": {
+      "sha256": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97",
+      "v2.0.0": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97"
+    },
+    "private_assets/music/chapter_1/chapter_1_weapon_shop.mp3": {
+      "sha256": "a4eaa31e1352d990155cf43b41e2aa0f18bf7f844a3e63d8afdc7412688f8217",
+      "v2.0.0": "a4eaa31e1352d990155cf43b41e2aa0f18bf7f844a3e63d8afdc7412688f8217"
+    },
+    "private_assets/music/chapter_1/chapter_1_snow_area.mp3": {
+      "sha256": "91bb039c5c4e52b4c3d9def4ad50a8925901f924f445c9664c3201c65e48a44d",
+      "v2.0.0": "91bb039c5c4e52b4c3d9def4ad50a8925901f924f445c9664c3201c65e48a44d"
+    },
+    "private_assets/music/chapter_1/chapter_1_the_crossing.mp3": {
+      "sha256": "54ddca9f50834781edee4f85568617cf8b6d5c754291d9a37cc79e84794b4013",
+      "v2.0.0": "54ddca9f50834781edee4f85568617cf8b6d5c754291d9a37cc79e84794b4013"
+    },
+    "private_assets/music/main_intro/prologue.mp3": {
+      "sha256": "53d36059f2af6884572f002a0153aa8b394b68b7d4a2adb7ffdd2a2e701820ea",
+      "v2.0.0": "53d36059f2af6884572f002a0153aa8b394b68b7d4a2adb7ffdd2a2e701820ea"
+    },
+    "private_assets/music/main_intro/intro.mp3": {
+      "sha256": "4b59377b6863813b30420116ab1d905c2db6ca0557d49093ac97ebb05d8a79f4",
+      "v2.0.0": "4b59377b6863813b30420116ab1d905c2db6ca0557d49093ac97ebb05d8a79f4"
+    },
+    "private_assets/music/main_intro/sleeping_at_in.mp3": {
+      "sha256": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97",
+      "v2.0.0": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97"
+    },
+    "private_assets/music/battle/battle_one.mp3": {
+      "sha256": "79188baf448c4e6eff7956596493c1f5f3559dfa870abbf5cee2ab568807ed5f",
+      "v2.0.0": "79188baf448c4e6eff7956596493c1f5f3559dfa870abbf5cee2ab568807ed5f"
+    },
+    "private_assets/music/battle/battle_win.mp3": {
+      "sha256": "de2018dc7bee80580386c08aab38aeb6f9a0cc36ee86920d96bac905afcd6d5d",
+      "v2.0.0": "de2018dc7bee80580386c08aab38aeb6f9a0cc36ee86920d96bac905afcd6d5d"
+    },
+    "game/migrations/0001_initial.py": {
+      "sha256": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728",
+      "v2.0.0": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728"
+    },
+    "game/migrations/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v2.0.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v2.0.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/commands/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v2.0.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/commands/seed_game.py": {
+      "sha256": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42",
+      "v2.0.0": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42"
+    },
+    "game/templates/game/play.html": {
+      "sha256": "67c0b90c3299a073cdc8cb4974895ea26e95b75f4c68de1741f0717a12afea1e",
+      "v2.0.0": "7186d8280ade236727cbe042ac2a288d4cf1bccc943945e1985eacff9e71b36f"
+    },
+    "game/templates/game/home.html": {
+      "sha256": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b",
+      "v2.0.0": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b"
+    },
+    "game/templates/game/base.html": {
+      "sha256": "14111613ded603149691809115c43edcab0d5dbfd0567e68126e1f132828a051",
+      "v2.0.0": "432ebe30c1ad11f2c93f95173b93a5253c32614557c8149fdb627f616061771b"
+    },
+    "game/templates/game/character_sheets.html": {
+      "sha256": "a654edfe02e3157dd73b2bc1bd76db4cb9f3dc0ed2a05fbaaffb1e5445e27f6f",
+      "v2.0.0": null
+    },
+    "game/templates/game/lobby.html": {
+      "sha256": "f01effa1ad681e4377ca844c8c61787cb2ccfbcfb82fc091e8b83640527a5022",
+      "v2.0.0": "e65622e3e5b81648a535fff4218eae68c4f8cbf3e582a5d3d50a4901dece69dd"
+    },
+    "game/templates/game/prologue.html": {
+      "sha256": "93cd5f58cc57343d689a65d7ad83fced81fdd0719f73026dac9170335b6dbc3d",
+      "v2.0.0": null
+    },
+    "game/templates/registration/signup.html": {
+      "sha256": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b",
+      "v2.0.0": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b"
+    },
+    "game/templates/registration/login.html": {
+      "sha256": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc",
+      "v2.0.0": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc"
+    },
+    "game/static/game/favicon.svg": {
+      "sha256": "f455dddf72feb06ef8cc71ec24f5d9f21d94cc116e24f53616234ce0f1a9c5d0",
+      "v2.0.0": null
+    },
+    "game/static/game/crossing.webp": {
+      "sha256": "971afb1cab47f2d9d360dc0f9bd93d47da1b50c0ca9ea68a3cfda040ad256018",
+      "v2.0.0": "971afb1cab47f2d9d360dc0f9bd93d47da1b50c0ca9ea68a3cfda040ad256018"
+    },
+    "game/static/game/elena.webp": {
+      "sha256": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825",
+      "v2.0.0": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825"
+    },
+    "game/static/game/style.css": {
+      "sha256": "576b3659615811fcff0c361507283c95faff970e60264bc4023715bfdb6b2ee3",
+      "v2.0.0": "c221bd6d90ec069afd974e9b6d84cbbff62effcccfef474eda891b31d982c1a0"
+    },
+    "game/static/game/characters.js": {
+      "sha256": "58800beecb0131002d3007b5bec757659eff934a64912f2e25ef4847d6d82492",
+      "v2.0.0": null
+    },
+    "game/static/game/portal.webp": {
+      "sha256": "c685cd4d54b038c7f75927204e7bf282a26336d9f826d6d4f48a15d0ebf06ccd",
+      "v2.0.0": null
+    },
+    "game/static/game/prologue.js": {
+      "sha256": "b178394e7087828f90b7c1d85b5a262e921a942c4766268f5df66a3abc170008",
+      "v2.0.0": null
+    },
+    "game/static/game/cloud.webp": {
+      "sha256": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b",
+      "v2.0.0": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b"
+    },
+    "game/static/game/town.webp": {
+      "sha256": "33251a7de4d48a2227915c63810056e677804efdac0a99dd548b9ee520c24434",
+      "v2.0.0": "33251a7de4d48a2227915c63810056e677804efdac0a99dd548b9ee520c24434"
+    },
+    "game/static/game/audio.js": {
+      "sha256": "09c5cecaf4d98d2e68c17db6fc8402412164cf02b4f717e0b502976ae1c69863",
+      "v2.0.0": "09c5cecaf4d98d2e68c17db6fc8402412164cf02b4f717e0b502976ae1c69863"
+    }
+  }
+}

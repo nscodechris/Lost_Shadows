@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+/db.sqlite3*
+/staticfiles/
+/private_assets/
+/local_backups/
+.idea/
+
+/.local_backups/

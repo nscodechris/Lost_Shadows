@@ -1,0 +1,833 @@
+{
+  "files": {
+    ".gitignore": {
+      "from_v2.9.0": "c6d9bd340394a65057073d50b640bbfedfd82fc17f6b6e24ae710aa3ecf88093",
+      "from_v2.9.1": "c6d9bd340394a65057073d50b640bbfedfd82fc17f6b6e24ae710aa3ecf88093",
+      "sha256": "c6d9bd340394a65057073d50b640bbfedfd82fc17f6b6e24ae710aa3ecf88093"
+    },
+    "PATCH_NOTES_v2.8.1.txt": {
+      "from_v2.9.0": "0622cd74be65f01a2f85d78e31f2fe3a018cfa93e58b8f4eece575f40e159dbe",
+      "from_v2.9.1": "0622cd74be65f01a2f85d78e31f2fe3a018cfa93e58b8f4eece575f40e159dbe",
+      "sha256": "0622cd74be65f01a2f85d78e31f2fe3a018cfa93e58b8f4eece575f40e159dbe"
+    },
+    "PATCH_NOTES_v2.9.1.txt": {
+      "from_v2.9.1": "ea03a99db1bfa599a987f300c006a8c8779e308768e12bed804e170b7dfcba09",
+      "sha256": "ea03a99db1bfa599a987f300c006a8c8779e308768e12bed804e170b7dfcba09"
+    },
+    "docs/REBORN_V2_0.md": {
+      "from_v2.9.0": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788",
+      "from_v2.9.1": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788",
+      "sha256": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788"
+    },
+    "docs/REBORN_V2_1.md": {
+      "from_v2.9.0": "f1971728534d9c48b621f4cae440bdbab2a778726eb2b20e20945f795b651dfc",
+      "from_v2.9.1": "f1971728534d9c48b621f4cae440bdbab2a778726eb2b20e20945f795b651dfc",
+      "sha256": "f1971728534d9c48b621f4cae440bdbab2a778726eb2b20e20945f795b651dfc"
+    },
+    "docs/RELEASE-v2.2.md": {
+      "from_v2.9.0": "dd6e54e1e8c6452385d04234e860107cd1bc50b56ca155a2b022da95dce6d3ae",
+      "from_v2.9.1": "dd6e54e1e8c6452385d04234e860107cd1bc50b56ca155a2b022da95dce6d3ae",
+      "sha256": "dd6e54e1e8c6452385d04234e860107cd1bc50b56ca155a2b022da95dce6d3ae"
+    },
+    "docs/RELEASE-v2.7.1.md": {
+      "from_v2.9.0": "331c7c115e965a19bb25b119f4624efd39efe34ad7801bc240e26bc95d148f73",
+      "from_v2.9.1": "331c7c115e965a19bb25b119f4624efd39efe34ad7801bc240e26bc95d148f73",
+      "sha256": "331c7c115e965a19bb25b119f4624efd39efe34ad7801bc240e26bc95d148f73"
+    },
+    "docs/RELEASE-v2.7.md": {
+      "from_v2.9.0": "678f19b862671baee5032f8229e1c7a50828db20996777701bb99afb3fbff8af",
+      "from_v2.9.1": "678f19b862671baee5032f8229e1c7a50828db20996777701bb99afb3fbff8af",
+      "sha256": "678f19b862671baee5032f8229e1c7a50828db20996777701bb99afb3fbff8af"
+    },
+    "docs/RELEASE-v2.8.md": {
+      "from_v2.9.0": "ea1ae025852f8ce9f58dcbe6b0e210b36e29cef638fb9b15626c9c4c0016459d",
+      "from_v2.9.1": "ea1ae025852f8ce9f58dcbe6b0e210b36e29cef638fb9b15626c9c4c0016459d",
+      "sha256": "ea1ae025852f8ce9f58dcbe6b0e210b36e29cef638fb9b15626c9c4c0016459d"
+    },
+    "docs/RELEASE-v2.9.1.md": {
+      "from_v2.9.1": "47cc774c65a556d5487e25a473395d0c4efccccc1ee61733b13c869a649c8092",
+      "sha256": "47cc774c65a556d5487e25a473395d0c4efccccc1ee61733b13c869a649c8092"
+    },
+    "docs/RELEASE-v2.9.2.md": {
+      "sha256": "5190396ab491ce520a687dba90392f53074ff285bdbf6d3f08706e979659a77b"
+    },
+    "docs/RELEASE-v2.9.md": {
+      "from_v2.9.0": "63c6fefd39f3edc0a251350941d252d15efd031d365d5900701bcadfa9164e33",
+      "from_v2.9.1": "63c6fefd39f3edc0a251350941d252d15efd031d365d5900701bcadfa9164e33",
+      "sha256": "63c6fefd39f3edc0a251350941d252d15efd031d365d5900701bcadfa9164e33"
+    },
+    "engine/__init__.py": {
+      "from_v2.9.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "from_v2.9.1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "engine/gear.py": {
+      "from_v2.9.0": "50f5c377b092eff7107c013fd4a4380de2bb1b9f59b67e60988ff5a6f13266bc",
+      "from_v2.9.1": "50f5c377b092eff7107c013fd4a4380de2bb1b9f59b67e60988ff5a6f13266bc",
+      "sha256": "50f5c377b092eff7107c013fd4a4380de2bb1b9f59b67e60988ff5a6f13266bc"
+    },
+    "engine/minigame.py": {
+      "from_v2.9.0": "4da1a7e70e93f5261f65b2c91946e335eead4067ac7bb21ded888f35df69d855",
+      "from_v2.9.1": "4da1a7e70e93f5261f65b2c91946e335eead4067ac7bb21ded888f35df69d855",
+      "sha256": "4da1a7e70e93f5261f65b2c91946e335eead4067ac7bb21ded888f35df69d855"
+    },
+    "engine/prologue.py": {
+      "from_v2.9.0": "91b86326ddbadd720b7bd6a098b8be7fd4eefda0c4e0a41daf90cd3ed1791e66",
+      "from_v2.9.1": "91b86326ddbadd720b7bd6a098b8be7fd4eefda0c4e0a41daf90cd3ed1791e66",
+      "sha256": "91b86326ddbadd720b7bd6a098b8be7fd4eefda0c4e0a41daf90cd3ed1791e66"
+    },
+    "engine/quest.py": {
+      "from_v2.9.0": "f45d344ec55338dc1a36ef1879cf60598afa5b5b8e1898b6ace8f10b97d4dd9b",
+      "from_v2.9.1": "f45d344ec55338dc1a36ef1879cf60598afa5b5b8e1898b6ace8f10b97d4dd9b",
+      "sha256": "f45d344ec55338dc1a36ef1879cf60598afa5b5b8e1898b6ace8f10b97d4dd9b"
+    },
+    "engine/rules.py": {
+      "from_v2.9.0": "d431f8db1716ec15b4ca22f02461d14d5c506255dfba0bf18755577b75cb394d",
+      "from_v2.9.1": "d431f8db1716ec15b4ca22f02461d14d5c506255dfba0bf18755577b75cb394d",
+      "sha256": "d431f8db1716ec15b4ca22f02461d14d5c506255dfba0bf18755577b75cb394d"
+    },
+    "engine/test_rules.py": {
+      "from_v2.9.0": "8caf32f99bed774bdd490453573f2af8a5ab050804ad0876b4f661658cf1c3ad",
+      "from_v2.9.1": "8caf32f99bed774bdd490453573f2af8a5ab050804ad0876b4f661658cf1c3ad",
+      "sha256": "8caf32f99bed774bdd490453573f2af8a5ab050804ad0876b4f661658cf1c3ad"
+    },
+    "engine/test_v27.py": {
+      "from_v2.9.0": "7e1fe82c53cdd8614f1323c9210622136a262ad86f3fdfa5b16353b78997e508",
+      "from_v2.9.1": "7e1fe82c53cdd8614f1323c9210622136a262ad86f3fdfa5b16353b78997e508",
+      "sha256": "7e1fe82c53cdd8614f1323c9210622136a262ad86f3fdfa5b16353b78997e508"
+    },
+    "engine/test_v29.py": {
+      "from_v2.9.0": "6aa85a7d1a099ba5629ab8f7346c6e43d590014b87e3b3ae6c1cefe6f55a76dd",
+      "from_v2.9.1": "6aa85a7d1a099ba5629ab8f7346c6e43d590014b87e3b3ae6c1cefe6f55a76dd",
+      "sha256": "6aa85a7d1a099ba5629ab8f7346c6e43d590014b87e3b3ae6c1cefe6f55a76dd"
+    },
+    "engine/test_world.py": {
+      "from_v2.9.0": "8af937876d6485d78c7dd479c49ec0125fa02bfa095c357f1d88a17a2bda86ca",
+      "from_v2.9.1": "8af937876d6485d78c7dd479c49ec0125fa02bfa095c357f1d88a17a2bda86ca",
+      "sha256": "8af937876d6485d78c7dd479c49ec0125fa02bfa095c357f1d88a17a2bda86ca"
+    },
+    "engine/world.py": {
+      "from_v2.9.0": "a7c3fdb0d1758cb9328129be86190eb8ecf53adf1aa8cf3593eb88ffea90602b",
+      "from_v2.9.1": "a7c3fdb0d1758cb9328129be86190eb8ecf53adf1aa8cf3593eb88ffea90602b",
+      "sha256": "a7c3fdb0d1758cb9328129be86190eb8ecf53adf1aa8cf3593eb88ffea90602b"
+    },
+    "game/__init__.py": {
+      "from_v2.9.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "from_v2.9.1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/admin.py": {
+      "from_v2.9.0": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249",
+      "from_v2.9.1": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249",
+      "sha256": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249"
+    },
+    "game/artwork.py": {
+      "from_v2.9.0": "bf2a707e18a221f8b9233ceac20be5c7b88df1f9c6daee225b32148304e50ca2",
+      "from_v2.9.1": "bf2a707e18a221f8b9233ceac20be5c7b88df1f9c6daee225b32148304e50ca2",
+      "sha256": "bf2a707e18a221f8b9233ceac20be5c7b88df1f9c6daee225b32148304e50ca2"
+    },
+    "game/catalogue.json": {
+      "from_v2.9.0": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566",
+      "from_v2.9.1": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566",
+      "sha256": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566"
+    },
+    "game/catalogue.py": {
+      "from_v2.9.0": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7",
+      "from_v2.9.1": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7",
+      "sha256": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7"
+    },
+    "game/management/__init__.py": {
+      "from_v2.9.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "from_v2.9.1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/commands/__init__.py": {
+      "from_v2.9.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "from_v2.9.1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/commands/seed_game.py": {
+      "from_v2.9.0": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42",
+      "from_v2.9.1": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42",
+      "sha256": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42"
+    },
+    "game/migrations/0001_initial.py": {
+      "from_v2.9.0": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728",
+      "from_v2.9.1": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728",
+      "sha256": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728"
+    },
+    "game/migrations/__init__.py": {
+      "from_v2.9.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "from_v2.9.1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/models.py": {
+      "from_v2.9.0": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a",
+      "from_v2.9.1": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a",
+      "sha256": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a"
+    },
+    "game/static/game/alley.webp": {
+      "from_v2.9.0": "bd8d90b84029420f5b7067e499ef5bc6a729ad8ce666f38167ec1bc3f2b830d6",
+      "from_v2.9.1": "bd8d90b84029420f5b7067e499ef5bc6a729ad8ce666f38167ec1bc3f2b830d6",
+      "sha256": "bd8d90b84029420f5b7067e499ef5bc6a729ad8ce666f38167ec1bc3f2b830d6"
+    },
+    "game/static/game/audio.js": {
+      "from_v2.9.0": "6de1dd5b39379001dee7a640029106e41ab1e877dfcf6e98cae245497f80d492",
+      "from_v2.9.1": "6de1dd5b39379001dee7a640029106e41ab1e877dfcf6e98cae245497f80d492",
+      "sha256": "6de1dd5b39379001dee7a640029106e41ab1e877dfcf6e98cae245497f80d492"
+    },
+    "game/static/game/battle-field.svg": {
+      "from_v2.9.0": "e01a99a39acbd2a5169b369f773ac94681d26981a6ca7b429d647f0321dbd349",
+      "from_v2.9.1": "e01a99a39acbd2a5169b369f773ac94681d26981a6ca7b429d647f0321dbd349",
+      "sha256": "e01a99a39acbd2a5169b369f773ac94681d26981a6ca7b429d647f0321dbd349"
+    },
+    "game/static/game/cave.svg": {
+      "from_v2.9.0": "7a9ebbd706f0a44ca0a34a9bf233796b6044be4b872e169e14596b274ff51dd5",
+      "from_v2.9.1": "7a9ebbd706f0a44ca0a34a9bf233796b6044be4b872e169e14596b274ff51dd5",
+      "sha256": "7a9ebbd706f0a44ca0a34a9bf233796b6044be4b872e169e14596b274ff51dd5"
+    },
+    "game/static/game/characters.js": {
+      "from_v2.9.0": "3dd9af0cfb94bdbed7bae9a5e5cd51ce5cd6b77fbcd424ced8192b51a90d54e3",
+      "from_v2.9.1": "3dd9af0cfb94bdbed7bae9a5e5cd51ce5cd6b77fbcd424ced8192b51a90d54e3",
+      "sha256": "3dd9af0cfb94bdbed7bae9a5e5cd51ce5cd6b77fbcd424ced8192b51a90d54e3"
+    },
+    "game/static/game/cloud.webp": {
+      "from_v2.9.0": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b",
+      "from_v2.9.1": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b",
+      "sha256": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b"
+    },
+    "game/static/game/crossing.webp": {
+      "from_v2.9.0": "971afb1cab47f2d9d360dc0f9bd93d47da1b50c0ca9ea68a3cfda040ad256018",
+      "from_v2.9.1": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/crossroads.svg": {
+      "from_v2.9.0": "d915a4269d4b41d961449ea33f9dd3f49269a03ee0d33f1ae161937013ebd781",
+      "from_v2.9.1": "d915a4269d4b41d961449ea33f9dd3f49269a03ee0d33f1ae161937013ebd781",
+      "sha256": "d915a4269d4b41d961449ea33f9dd3f49269a03ee0d33f1ae161937013ebd781"
+    },
+    "game/static/game/elena.webp": {
+      "from_v2.9.0": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825",
+      "from_v2.9.1": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825",
+      "sha256": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825"
+    },
+    "game/static/game/favicon.svg": {
+      "from_v2.9.0": "f455dddf72feb06ef8cc71ec24f5d9f21d94cc116e24f53616234ce0f1a9c5d0",
+      "from_v2.9.1": "f455dddf72feb06ef8cc71ec24f5d9f21d94cc116e24f53616234ce0f1a9c5d0",
+      "sha256": "f455dddf72feb06ef8cc71ec24f5d9f21d94cc116e24f53616234ce0f1a9c5d0"
+    },
+    "game/static/game/forest.svg": {
+      "from_v2.9.0": "dc842c809bf898e38f1143cad4721d25ba439369f67d5a1ace4959c0135594cd",
+      "from_v2.9.1": "dc842c809bf898e38f1143cad4721d25ba439369f67d5a1ace4959c0135594cd",
+      "sha256": "dc842c809bf898e38f1143cad4721d25ba439369f67d5a1ace4959c0135594cd"
+    },
+    "game/static/game/inn.webp": {
+      "from_v2.9.0": "5b276e0d858ed0cd7ffb68b09424a73548afb53e4f34638663054cf3ca405b6e",
+      "from_v2.9.1": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3",
+      "sha256": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3"
+    },
+    "game/static/game/item-antidote.webp": {
+      "from_v2.9.0": "69ab6d539e8a30b29e87bde46904f90ec147450f0dba84d2e9a50386efce9401",
+      "from_v2.9.1": "abe272fd8230ff4feb87fc1b5bb55ef5be1d36dc5c4f41c5b5612586440c66f2",
+      "sha256": "abe272fd8230ff4feb87fc1b5bb55ef5be1d36dc5c4f41c5b5612586440c66f2"
+    },
+    "game/static/game/item-armor.webp": {
+      "from_v2.9.0": "798d4b395539f21e6b2d4895198e70b5d3d8c8078313fbca89660d657da36757",
+      "from_v2.9.1": "798d4b395539f21e6b2d4895198e70b5d3d8c8078313fbca89660d657da36757",
+      "sha256": "798d4b395539f21e6b2d4895198e70b5d3d8c8078313fbca89660d657da36757"
+    },
+    "game/static/game/item-blade-storm.webp": {
+      "from_v2.9.0": "4b4b37decd6e012f32cdf949e244f9da1405daddb022f90ba4fc97938102eedb",
+      "from_v2.9.1": "4b4b37decd6e012f32cdf949e244f9da1405daddb022f90ba4fc97938102eedb",
+      "sha256": "4b4b37decd6e012f32cdf949e244f9da1405daddb022f90ba4fc97938102eedb"
+    },
+    "game/static/game/item-ether.webp": {
+      "from_v2.9.0": "949ec0850538b513eeecdf5c9ff0a2aeec9c75967c3c844b4d3d03bfd9d1e85c",
+      "from_v2.9.1": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba",
+      "sha256": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba"
+    },
+    "game/static/game/item-excalibur.webp": {
+      "from_v2.9.0": "67b1166bece26f3008018ef9824d9826e2fa1f941c576c91a5f9ddcdac509285",
+      "from_v2.9.1": "67b1166bece26f3008018ef9824d9826e2fa1f941c576c91a5f9ddcdac509285",
+      "sha256": "67b1166bece26f3008018ef9824d9826e2fa1f941c576c91a5f9ddcdac509285"
+    },
+    "game/static/game/item-light-armor.webp": {
+      "from_v2.9.0": "7ea926d68b5f35c409e426a909224a29a1f62949f91e7637a8705d598a0a3612",
+      "from_v2.9.1": "7ea926d68b5f35c409e426a909224a29a1f62949f91e7637a8705d598a0a3612",
+      "sha256": "7ea926d68b5f35c409e426a909224a29a1f62949f91e7637a8705d598a0a3612"
+    },
+    "game/static/game/item-materia.webp": {
+      "from_v2.9.0": "3e4c12ac4752dd1ace2e73db758e7144e6a57b6ac50f9d5b0ce59bf2acff4060",
+      "from_v2.9.1": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba",
+      "sha256": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba"
+    },
+    "game/static/game/item-phoenix-down.webp": {
+      "from_v2.9.0": "8bac5235502be394c0c1654368e9d3554db0a98f183ef739ce134471d549780b",
+      "from_v2.9.1": "90b8723b1471ff6e6c80e1e4bcb59e9001270aedb61f7c24f067217948c3fb67",
+      "sha256": "90b8723b1471ff6e6c80e1e4bcb59e9001270aedb61f7c24f067217948c3fb67"
+    },
+    "game/static/game/item-potion.webp": {
+      "from_v2.9.0": "a1d2f887b5b87229b21b1d99635219fc5d142eb33e0d76a3d6429ced19609558",
+      "from_v2.9.1": "9251083ed667b9da5b001a3908d5f92e1b9181c968e5885a28ac17ee13ac6370",
+      "sha256": "9251083ed667b9da5b001a3908d5f92e1b9181c968e5885a28ac17ee13ac6370"
+    },
+    "game/static/game/item-ring.webp": {
+      "from_v2.9.0": "e2483a39b456cdcfadb27de03d643e0775a8c0b06c93b2ef3076de8c4c3bc3be",
+      "from_v2.9.1": "e2483a39b456cdcfadb27de03d643e0775a8c0b06c93b2ef3076de8c4c3bc3be",
+      "sha256": "e2483a39b456cdcfadb27de03d643e0775a8c0b06c93b2ef3076de8c4c3bc3be"
+    },
+    "game/static/game/item-sand-storm.webp": {
+      "from_v2.9.0": "1bf98720d54498aee66f1a599f58904568dc607fab7bffddce2bcb5e0af8be41",
+      "from_v2.9.1": "1bf98720d54498aee66f1a599f58904568dc607fab7bffddce2bcb5e0af8be41",
+      "sha256": "1bf98720d54498aee66f1a599f58904568dc607fab7bffddce2bcb5e0af8be41"
+    },
+    "game/static/game/item-serpent-ring.webp": {
+      "from_v2.9.0": "f19d0c5448bd8b7f9b400ce338b31d54ce289af57e26d09b5c2c6dee8ee93a6a",
+      "from_v2.9.1": "f19d0c5448bd8b7f9b400ce338b31d54ce289af57e26d09b5c2c6dee8ee93a6a",
+      "sha256": "f19d0c5448bd8b7f9b400ce338b31d54ce289af57e26d09b5c2c6dee8ee93a6a"
+    },
+    "game/static/game/item-silver-dust.webp": {
+      "from_v2.9.0": "d77b1db66889d3d087a7390d63e929323f94a631aa365b934d842e53421aaa4e",
+      "from_v2.9.1": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086",
+      "sha256": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086"
+    },
+    "game/static/game/item-supplies.webp": {
+      "from_v2.9.0": "d1d4e8571f7e50f452e566eb40607cd1a3ccc620ca3240fedd2c20a1c90f5a74",
+      "from_v2.9.1": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086",
+      "sha256": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086"
+    },
+    "game/static/game/item-sword.webp": {
+      "from_v2.9.0": "93d67e62fa438c49c79885d24a0eb6a7cc4944ce314e5f2cec7db598c9484906",
+      "from_v2.9.1": "93d67e62fa438c49c79885d24a0eb6a7cc4944ce314e5f2cec7db598c9484906",
+      "sha256": "93d67e62fa438c49c79885d24a0eb6a7cc4944ce314e5f2cec7db598c9484906"
+    },
+    "game/static/game/item-tent.webp": {
+      "from_v2.9.0": "da0431c16c57af9932a90d8380de7a9034c3f4f7222b6897d2b3bcf45226e240",
+      "from_v2.9.1": "a1ca103ac8d5cb750b1df39226a7ea4a9b8238eda520b0f9ed1872cbfc6acde1",
+      "sha256": "a1ca103ac8d5cb750b1df39226a7ea4a9b8238eda520b0f9ed1872cbfc6acde1"
+    },
+    "game/static/game/item-wind-storm.webp": {
+      "from_v2.9.0": "aa528168d82e8cfbcdb96184fcf37bc5d9a911630eef7a833b23d2f67a4616f2",
+      "from_v2.9.1": "aa528168d82e8cfbcdb96184fcf37bc5d9a911630eef7a833b23d2f67a4616f2",
+      "sha256": "aa528168d82e8cfbcdb96184fcf37bc5d9a911630eef7a833b23d2f67a4616f2"
+    },
+    "game/static/game/landscape.webp": {
+      "from_v2.9.0": "1d6ece8a52037dc8b571fa4c6f7fc328e1fda2a0004618c39f35272a84303956",
+      "from_v2.9.1": "1d6ece8a52037dc8b571fa4c6f7fc328e1fda2a0004618c39f35272a84303956",
+      "sha256": "1d6ece8a52037dc8b571fa4c6f7fc328e1fda2a0004618c39f35272a84303956"
+    },
+    "game/static/game/library.webp": {
+      "from_v2.9.0": "98607eadae2915ce857b21c6382673b6f8af4fe0dbf9254fd2ab3da5103d5ba3",
+      "from_v2.9.1": "98607eadae2915ce857b21c6382673b6f8af4fe0dbf9254fd2ab3da5103d5ba3",
+      "sha256": "98607eadae2915ce857b21c6382673b6f8af4fe0dbf9254fd2ab3da5103d5ba3"
+    },
+    "game/static/game/materia-shop.webp": {
+      "from_v2.9.0": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18",
+      "from_v2.9.1": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18",
+      "sha256": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18"
+    },
+    "game/static/game/monster-dragon.webp": {
+      "from_v2.9.0": "14a5e6bc64c8cad1f1ee355d7e0fae7181cb54d337bea09191da8143f466f41c",
+      "from_v2.9.1": "70a4cfeb08262349c1cf0dd8a14884429d87ddfc26b796ee44180df5459d6b77",
+      "sha256": "70a4cfeb08262349c1cf0dd8a14884429d87ddfc26b796ee44180df5459d6b77"
+    },
+    "game/static/game/monster-giant.webp": {
+      "from_v2.9.0": "2807bad74c61cdae3c059db7f46a590783b004267d0bc483209425bfa1997132",
+      "from_v2.9.1": "f2eeab7127e5e223bc3d332228087637deab56ae65d67a9e208fb05337fad8b6",
+      "sha256": "f2eeab7127e5e223bc3d332228087637deab56ae65d67a9e208fb05337fad8b6"
+    },
+    "game/static/game/monster-lizard.webp": {
+      "from_v2.9.0": "7b5a714cd1aef346c6bfa8fe89505dc9998f5f345bf0d708779df0612cc64eb5",
+      "from_v2.9.1": "87a85ab88097e3bda2182257329b4e0d23ae910e6307fea36842c392f7812593",
+      "sha256": "87a85ab88097e3bda2182257329b4e0d23ae910e6307fea36842c392f7812593"
+    },
+    "game/static/game/monster-snake.webp": {
+      "from_v2.9.0": "fef5251173f6e33a657e3534f0dfb7716c77ce2a5c05d75b86829b8344af56a5",
+      "from_v2.9.1": "5461fb8bd42186a1113dd0a19ca48dcda2a7b1828943c981a66d0022e9f7e96a",
+      "sha256": "5461fb8bd42186a1113dd0a19ca48dcda2a7b1828943c981a66d0022e9f7e96a"
+    },
+    "game/static/game/monster-spider.webp": {
+      "from_v2.9.0": "802490d27578231a75a880af2785bfce82cf9fef6cabc51f1fc789ef2be74f8c",
+      "from_v2.9.1": "5b16ef592663ed7bc5858da8f9153ecb1445b5e580bccb7a4c94727629bbc9e5",
+      "sha256": "5b16ef592663ed7bc5858da8f9153ecb1445b5e580bccb7a4c94727629bbc9e5"
+    },
+    "game/static/game/mountain.svg": {
+      "from_v2.9.0": "fc75f75f1c26b07deb5446b67c862292c7cf282c97bbad66d897e66dfc47f8ac",
+      "from_v2.9.1": "fc75f75f1c26b07deb5446b67c862292c7cf282c97bbad66d897e66dfc47f8ac",
+      "sha256": "fc75f75f1c26b07deb5446b67c862292c7cf282c97bbad66d897e66dfc47f8ac"
+    },
+    "game/static/game/navigation.js": {
+      "from_v2.9.0": "05ac2fea706dcc3455a549a262281d91a0ac22dc01a299af1caf2d37b0c423a0",
+      "from_v2.9.1": "05ac2fea706dcc3455a549a262281d91a0ac22dc01a299af1caf2d37b0c423a0",
+      "sha256": "05ac2fea706dcc3455a549a262281d91a0ac22dc01a299af1caf2d37b0c423a0"
+    },
+    "game/static/game/npc-lisa.webp": {
+      "from_v2.9.0": "8793696bd96616f459e887b99e4c99be3625a3040a8aac2394c5264e7e9076d3",
+      "from_v2.9.1": "8793696bd96616f459e887b99e4c99be3625a3040a8aac2394c5264e7e9076d3",
+      "sha256": "8793696bd96616f459e887b99e4c99be3625a3040a8aac2394c5264e7e9076d3"
+    },
+    "game/static/game/npc-michelle.webp": {
+      "from_v2.9.0": "0b3c9eee766aabc50d5fa41103b3e81a79f22a3e4dd675a6b1c1d6fc744ab6c2",
+      "from_v2.9.1": "0b3c9eee766aabc50d5fa41103b3e81a79f22a3e4dd675a6b1c1d6fc744ab6c2",
+      "sha256": "0b3c9eee766aabc50d5fa41103b3e81a79f22a3e4dd675a6b1c1d6fc744ab6c2"
+    },
+    "game/static/game/npc-mystica.webp": {
+      "from_v2.9.0": "612a8d1989f9f7d17c40dee1c67bd9d9653ab6b2114d2d4ca4fef0f597eec0fd",
+      "from_v2.9.1": "612a8d1989f9f7d17c40dee1c67bd9d9653ab6b2114d2d4ca4fef0f597eec0fd",
+      "sha256": "612a8d1989f9f7d17c40dee1c67bd9d9653ab6b2114d2d4ca4fef0f597eec0fd"
+    },
+    "game/static/game/npc-ophelia.webp": {
+      "from_v2.9.0": "1623ea2e8f839e18b876fcfb82159e5178ac30819e2d5bb26e9c0cac0a6dcb2b",
+      "from_v2.9.1": "1623ea2e8f839e18b876fcfb82159e5178ac30819e2d5bb26e9c0cac0a6dcb2b",
+      "sha256": "1623ea2e8f839e18b876fcfb82159e5178ac30819e2d5bb26e9c0cac0a6dcb2b"
+    },
+    "game/static/game/panels.js": {
+      "from_v2.9.0": "3cb560ec8d4f35b50e913255d0de5c56ddd775cb3b3e0a8978ad9bd388c43235",
+      "from_v2.9.1": "3cb560ec8d4f35b50e913255d0de5c56ddd775cb3b3e0a8978ad9bd388c43235",
+      "sha256": "3cb560ec8d4f35b50e913255d0de5c56ddd775cb3b3e0a8978ad9bd388c43235"
+    },
+    "game/static/game/portal.webp": {
+      "from_v2.9.0": "c685cd4d54b038c7f75927204e7bf282a26336d9f826d6d4f48a15d0ebf06ccd",
+      "from_v2.9.1": "c685cd4d54b038c7f75927204e7bf282a26336d9f826d6d4f48a15d0ebf06ccd",
+      "sha256": "c685cd4d54b038c7f75927204e7bf282a26336d9f826d6d4f48a15d0ebf06ccd"
+    },
+    "game/static/game/prologue.js": {
+      "from_v2.9.0": "b178394e7087828f90b7c1d85b5a262e921a942c4766268f5df66a3abc170008",
+      "from_v2.9.1": "b178394e7087828f90b7c1d85b5a262e921a942c4766268f5df66a3abc170008",
+      "sha256": "b178394e7087828f90b7c1d85b5a262e921a942c4766268f5df66a3abc170008"
+    },
+    "game/static/game/region-map.svg": {
+      "from_v2.9.0": "4dd6701607a9e581da7ceeee082e7b7fa3264dc0ae259d96bf43dc88da1e4189",
+      "from_v2.9.1": "4dd6701607a9e581da7ceeee082e7b7fa3264dc0ae259d96bf43dc88da1e4189",
+      "sha256": "4dd6701607a9e581da7ceeee082e7b7fa3264dc0ae259d96bf43dc88da1e4189"
+    },
+    "game/static/game/region-map.webp": {
+      "from_v2.9.0": "a0e74f2cc4df5d8117203ca5e8191cdaa84ed44263e9f667a4c026ed54f189e7",
+      "from_v2.9.1": "a0e74f2cc4df5d8117203ca5e8191cdaa84ed44263e9f667a4c026ed54f189e7",
+      "sha256": "a0e74f2cc4df5d8117203ca5e8191cdaa84ed44263e9f667a4c026ed54f189e7"
+    },
+    "game/static/game/scene-alley.webp": {
+      "from_v2.9.0": "5ca63fcde6ee370fffc087ed714c109b92743df0594e5ffaee91f343dba61a62",
+      "from_v2.9.1": "5ca63fcde6ee370fffc087ed714c109b92743df0594e5ffaee91f343dba61a62",
+      "sha256": "5ca63fcde6ee370fffc087ed714c109b92743df0594e5ffaee91f343dba61a62"
+    },
+    "game/static/game/scene-basement.webp": {
+      "from_v2.9.0": "9c4af0d269d1fbd3fec95d128e5dcbbe7246f4d48914951225e021f84ed247ec",
+      "from_v2.9.1": "9c4af0d269d1fbd3fec95d128e5dcbbe7246f4d48914951225e021f84ed247ec",
+      "sha256": "9c4af0d269d1fbd3fec95d128e5dcbbe7246f4d48914951225e021f84ed247ec"
+    },
+    "game/static/game/scene-battle-crossing.webp": {
+      "from_v2.9.0": "69d54b048b23a8baffce576965211a1e36b4eafd22aeba3b530898081160d157",
+      "from_v2.9.1": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/scene-bedroom.webp": {
+      "from_v2.9.0": "e0d6514664b10b5414a33085da67596cabab17243f06eacf83e9a5e7db1d187d",
+      "from_v2.9.1": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3",
+      "sha256": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3"
+    },
+    "game/static/game/scene-cave.webp": {
+      "from_v2.9.0": "01a03aca441b5f35e2d0a2a55855e6aa0711edb4e038f02299ae2c14ac4546cc",
+      "from_v2.9.1": "01a03aca441b5f35e2d0a2a55855e6aa0711edb4e038f02299ae2c14ac4546cc",
+      "sha256": "01a03aca441b5f35e2d0a2a55855e6aa0711edb4e038f02299ae2c14ac4546cc"
+    },
+    "game/static/game/scene-chest.webp": {
+      "from_v2.9.0": "ccecf2d7ffb909c81af2f29bb1da007b03bc234f54922b2fd6997354cc08c3ce",
+      "from_v2.9.1": "f56604e20916f4ce35eb84f9f8fd81c66fa510e41922d9e07f21260bf3949abb",
+      "sha256": "f56604e20916f4ce35eb84f9f8fd81c66fa510e41922d9e07f21260bf3949abb"
+    },
+    "game/static/game/scene-crossing.webp": {
+      "from_v2.9.0": "ec076c9ec3fdc95f2f886799fb4d957456d80d6b005a68d459ac09ec41d0994f",
+      "from_v2.9.1": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/scene-dark-alley.webp": {
+      "from_v2.9.0": "f4e8c89cfec64d8539a65484d6b7d12a3b816c85d20cf0ef79b51110dcffa69a",
+      "from_v2.9.1": "f4e8c89cfec64d8539a65484d6b7d12a3b816c85d20cf0ef79b51110dcffa69a",
+      "sha256": "f4e8c89cfec64d8539a65484d6b7d12a3b816c85d20cf0ef79b51110dcffa69a"
+    },
+    "game/static/game/scene-forest.webp": {
+      "from_v2.9.0": "6d6a86bb061e17c67840f4c123a77b25fc5da4cf942a623bd78e8380a1394192",
+      "from_v2.9.1": "35c13a9d25ada27630c483b0b4ebb41b244d2befb885b3d80a0c8d71d58f261d",
+      "sha256": "35c13a9d25ada27630c483b0b4ebb41b244d2befb885b3d80a0c8d71d58f261d"
+    },
+    "game/static/game/scene-inn.webp": {
+      "from_v2.9.0": "ba41d9bfcd29e298296c7bca75d83b98409fab103e8ff0f3e032c2d5a6289142",
+      "from_v2.9.1": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3",
+      "sha256": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3"
+    },
+    "game/static/game/scene-item-shop.webp": {
+      "from_v2.9.0": "f6cde29b13ca10b44cd38328d3c6630b0eae6e042cb5c84c29c6606971948fe4",
+      "from_v2.9.1": "f6cde29b13ca10b44cd38328d3c6630b0eae6e042cb5c84c29c6606971948fe4",
+      "sha256": "f6cde29b13ca10b44cd38328d3c6630b0eae6e042cb5c84c29c6606971948fe4"
+    },
+    "game/static/game/scene-library.webp": {
+      "from_v2.9.0": "723775be3f616c192ea0bc12d30423d8eca0c91a44ea703de180fdec16da8368",
+      "from_v2.9.1": "723775be3f616c192ea0bc12d30423d8eca0c91a44ea703de180fdec16da8368",
+      "sha256": "723775be3f616c192ea0bc12d30423d8eca0c91a44ea703de180fdec16da8368"
+    },
+    "game/static/game/scene-materia-shop.webp": {
+      "from_v2.9.0": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18",
+      "from_v2.9.1": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18",
+      "sha256": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18"
+    },
+    "game/static/game/scene-mountains.webp": {
+      "from_v2.9.0": "e53a6347ebc88c793ce82610d6c85ef56a71b19d0215a7eab42250883ba571d5",
+      "from_v2.9.1": "d0f358abe6be30fd7c746885c0aea858168d8ab48fed1da7f02e10f3cf0c2835",
+      "sha256": "d0f358abe6be30fd7c746885c0aea858168d8ab48fed1da7f02e10f3cf0c2835"
+    },
+    "game/static/game/scene-round-room.webp": {
+      "from_v2.9.0": "0c571ab2d4984246e6a77e9d37d31f6b069606f4d94459c55baf416eba5e039b",
+      "from_v2.9.1": "0c571ab2d4984246e6a77e9d37d31f6b069606f4d94459c55baf416eba5e039b",
+      "sha256": "0c571ab2d4984246e6a77e9d37d31f6b069606f4d94459c55baf416eba5e039b"
+    },
+    "game/static/game/scene-snow.webp": {
+      "from_v2.9.0": "199dd906f2a1e855c345007debd4b5dc0167679ca7e4b4a6db9ff79aabbe81ce",
+      "from_v2.9.1": "8a9c767208c2c601a0f7a5fcf13d33064c0e0416e16b7931ca22a376faec5336",
+      "sha256": "8a9c767208c2c601a0f7a5fcf13d33064c0e0416e16b7931ca22a376faec5336"
+    },
+    "game/static/game/scene-town.webp": {
+      "from_v2.9.0": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80",
+      "from_v2.9.1": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80",
+      "sha256": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80"
+    },
+    "game/static/game/scene-weapon-shop.webp": {
+      "from_v2.9.0": "67db800cd5f52d40ac8f9586f93918fff95a2781fd08e23644b460ffae512e65",
+      "from_v2.9.1": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8",
+      "sha256": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8"
+    },
+    "game/static/game/shop.webp": {
+      "from_v2.9.0": "eb16a767564e64c0fe4fefebdcb8fcdcc30d685f153098184c46f6a59b5c77e8",
+      "from_v2.9.1": "eb16a767564e64c0fe4fefebdcb8fcdcc30d685f153098184c46f6a59b5c77e8",
+      "sha256": "eb16a767564e64c0fe4fefebdcb8fcdcc30d685f153098184c46f6a59b5c77e8"
+    },
+    "game/static/game/snow.svg": {
+      "from_v2.9.0": "3fc58153ef8e78e3cdc608f40ce8d96dcacaed169d010680f0bb104499132ee2",
+      "from_v2.9.1": "3fc58153ef8e78e3cdc608f40ce8d96dcacaed169d010680f0bb104499132ee2",
+      "sha256": "3fc58153ef8e78e3cdc608f40ce8d96dcacaed169d010680f0bb104499132ee2"
+    },
+    "game/static/game/style.css": {
+      "from_v2.9.0": "38ef031280fcb78e81219443965973a92927d918bf79c2ec8ee4f937616d8e9f",
+      "from_v2.9.1": "54c31a7fe6acfc12f1fd638b89a4f7c7cfb02e085cb7d36d80fd6433cba3816b",
+      "sha256": "54c31a7fe6acfc12f1fd638b89a4f7c7cfb02e085cb7d36d80fd6433cba3816b"
+    },
+    "game/static/game/town.webp": {
+      "from_v2.9.0": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80",
+      "from_v2.9.1": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80",
+      "sha256": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80"
+    },
+    "game/static/game/treasure-chest.webp": {
+      "from_v2.9.0": "60f3d6e2208df754c098bc6b23947cebffc2b8216005fa1cb845984ad6864322",
+      "from_v2.9.1": "3543e0b6832beba656ad060e062e8bde67c9b8d415c1e987c4455b553cf50997",
+      "sha256": "3543e0b6832beba656ad060e062e8bde67c9b8d415c1e987c4455b553cf50997"
+    },
+    "game/static/game/weapon-shop.webp": {
+      "from_v2.9.0": "67db800cd5f52d40ac8f9586f93918fff95a2781fd08e23644b460ffae512e65",
+      "from_v2.9.1": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8",
+      "sha256": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8"
+    },
+    "game/templates/game/base.html": {
+      "from_v2.9.0": "0c271e315f20e18ae3fe0c5faea5f2f15ee4b813710530b7a2c902857c23cedf",
+      "from_v2.9.1": "0c271e315f20e18ae3fe0c5faea5f2f15ee4b813710530b7a2c902857c23cedf",
+      "sha256": "4d3089ebac5a136398f77550f835070a6a4f6da88db28bb0c688f1cbec1044f8"
+    },
+    "game/templates/game/character_sheets.html": {
+      "from_v2.9.0": "465c016c020d67ad293a79ff8f53e7bd302d85c7ae7d5faffbf19b6bea958467",
+      "from_v2.9.1": "465c016c020d67ad293a79ff8f53e7bd302d85c7ae7d5faffbf19b6bea958467",
+      "sha256": "465c016c020d67ad293a79ff8f53e7bd302d85c7ae7d5faffbf19b6bea958467"
+    },
+    "game/templates/game/csrf_failure.html": {
+      "from_v2.9.0": "72c6126bbdf407c1efe5ca75b5018baf56a651ded109115a6f9ea2f47ca7b3b9",
+      "from_v2.9.1": "72c6126bbdf407c1efe5ca75b5018baf56a651ded109115a6f9ea2f47ca7b3b9",
+      "sha256": "72c6126bbdf407c1efe5ca75b5018baf56a651ded109115a6f9ea2f47ca7b3b9"
+    },
+    "game/templates/game/home.html": {
+      "from_v2.9.0": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b",
+      "from_v2.9.1": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b",
+      "sha256": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b"
+    },
+    "game/templates/game/lobby.html": {
+      "from_v2.9.0": "f01effa1ad681e4377ca844c8c61787cb2ccfbcfb82fc091e8b83640527a5022",
+      "from_v2.9.1": "f01effa1ad681e4377ca844c8c61787cb2ccfbcfb82fc091e8b83640527a5022",
+      "sha256": "f01effa1ad681e4377ca844c8c61787cb2ccfbcfb82fc091e8b83640527a5022"
+    },
+    "game/templates/game/play.html": {
+      "from_v2.9.0": "beadbe4fc34ee34b39e7d858b02ee62efd1f7a03bbb7ebd22779a52b9fce0794",
+      "from_v2.9.1": "4a55f5305dfa988eec32cc076136961a8fabf82423318f6088be6a1b44afc482",
+      "sha256": "0b67963ea76a19167d6fb21f4c1615cf24a931ea2f90c89291207fea01217a92"
+    },
+    "game/templates/game/prologue.html": {
+      "from_v2.9.0": "93cd5f58cc57343d689a65d7ad83fced81fdd0719f73026dac9170335b6dbc3d",
+      "from_v2.9.1": "93cd5f58cc57343d689a65d7ad83fced81fdd0719f73026dac9170335b6dbc3d",
+      "sha256": "93cd5f58cc57343d689a65d7ad83fced81fdd0719f73026dac9170335b6dbc3d"
+    },
+    "game/templates/registration/login.html": {
+      "from_v2.9.0": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc",
+      "from_v2.9.1": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc",
+      "sha256": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc"
+    },
+    "game/templates/registration/signup.html": {
+      "from_v2.9.0": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b",
+      "from_v2.9.1": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b",
+      "sha256": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b"
+    },
+    "game/test_runner.py": {
+      "from_v2.9.0": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e",
+      "from_v2.9.1": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e",
+      "sha256": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e"
+    },
+    "game/tests.py": {
+      "from_v2.9.0": "a82705f731a6ccc588b4feaeb29fd5f3fb9683683e5dca68d154bb5e16f9d024",
+      "from_v2.9.1": "a82705f731a6ccc588b4feaeb29fd5f3fb9683683e5dca68d154bb5e16f9d024",
+      "sha256": "4153f5e871825beb9f28fa554832079eb6948f90c2d43ac17c2c6b8f0a07a4ef"
+    },
+    "game/urls.py": {
+      "from_v2.9.0": "a55318606336a53d9488ad3df49516a510ffd93486ddad4e8ac399dee4b99bef",
+      "from_v2.9.1": "a55318606336a53d9488ad3df49516a510ffd93486ddad4e8ac399dee4b99bef",
+      "sha256": "a55318606336a53d9488ad3df49516a510ffd93486ddad4e8ac399dee4b99bef"
+    },
+    "game/views.py": {
+      "from_v2.9.0": "bdd6e6bddb1e27282c4e825c7b707752ee2789d4e6da2dc6c441c431bc2aef60",
+      "from_v2.9.1": "bdd6e6bddb1e27282c4e825c7b707752ee2789d4e6da2dc6c441c431bc2aef60",
+      "sha256": "bdd6e6bddb1e27282c4e825c7b707752ee2789d4e6da2dc6c441c431bc2aef60"
+    },
+    "lost_shadows/__init__.py": {
+      "from_v2.9.0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "from_v2.9.1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lost_shadows/settings.py": {
+      "from_v2.9.0": "0013ee434e27ddbbcd8ad36bcb6a191aeea855f6aeb10d3dc3c5d873d3533fe9",
+      "from_v2.9.1": "0013ee434e27ddbbcd8ad36bcb6a191aeea855f6aeb10d3dc3c5d873d3533fe9",
+      "sha256": "0013ee434e27ddbbcd8ad36bcb6a191aeea855f6aeb10d3dc3c5d873d3533fe9"
+    },
+    "lost_shadows/urls.py": {
+      "from_v2.9.0": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251",
+      "from_v2.9.1": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251",
+      "sha256": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251"
+    },
+    "lost_shadows/wsgi.py": {
+      "from_v2.9.0": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc",
+      "from_v2.9.1": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc",
+      "sha256": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc"
+    },
+    "manage.py": {
+      "from_v2.9.0": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605",
+      "from_v2.9.1": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605",
+      "sha256": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605"
+    },
+    "private_assets/music/For all/sleep_song.mp3": {
+      "from_v2.9.0": "73a43c218e2cd77aed4090d3fb0d259cbaa3ea138611698a0041c88d460c44f1",
+      "from_v2.9.1": "73a43c218e2cd77aed4090d3fb0d259cbaa3ea138611698a0041c88d460c44f1",
+      "sha256": "73a43c218e2cd77aed4090d3fb0d259cbaa3ea138611698a0041c88d460c44f1"
+    },
+    "private_assets/music/For all/sleeping_at_in.mp3": {
+      "from_v2.9.0": "8e883301265b25510b5df391032a112f7ec0e2743a562b186d48bd72e2514970",
+      "from_v2.9.1": "8e883301265b25510b5df391032a112f7ec0e2743a562b186d48bd72e2514970",
+      "sha256": "8e883301265b25510b5df391032a112f7ec0e2743a562b186d48bd72e2514970"
+    },
+    "private_assets/music/battle/battle_one.mp3": {
+      "from_v2.9.0": "79188baf448c4e6eff7956596493c1f5f3559dfa870abbf5cee2ab568807ed5f",
+      "from_v2.9.1": "79188baf448c4e6eff7956596493c1f5f3559dfa870abbf5cee2ab568807ed5f",
+      "sha256": "79188baf448c4e6eff7956596493c1f5f3559dfa870abbf5cee2ab568807ed5f"
+    },
+    "private_assets/music/battle/battle_win.mp3": {
+      "from_v2.9.0": "de2018dc7bee80580386c08aab38aeb6f9a0cc36ee86920d96bac905afcd6d5d",
+      "from_v2.9.1": "de2018dc7bee80580386c08aab38aeb6f9a0cc36ee86920d96bac905afcd6d5d",
+      "sha256": "de2018dc7bee80580386c08aab38aeb6f9a0cc36ee86920d96bac905afcd6d5d"
+    },
+    "private_assets/music/chapter_1/chapter_1_abreheim_inn.mp3": {
+      "from_v2.9.0": "cfbcf71f51f46adb575bff64c01ce69f828903f5c38496cf2cdd84de7b9c8c1f",
+      "from_v2.9.1": "cfbcf71f51f46adb575bff64c01ce69f828903f5c38496cf2cdd84de7b9c8c1f",
+      "sha256": "cfbcf71f51f46adb575bff64c01ce69f828903f5c38496cf2cdd84de7b9c8c1f"
+    },
+    "private_assets/music/chapter_1/chapter_1_abrehiem_ally.mp3": {
+      "from_v2.9.0": "128af7d0a493e369302d9e6bada69519b28fa01b0bfaf0b8ec78f91db65ea3c5",
+      "from_v2.9.1": "128af7d0a493e369302d9e6bada69519b28fa01b0bfaf0b8ec78f91db65ea3c5",
+      "sha256": "128af7d0a493e369302d9e6bada69519b28fa01b0bfaf0b8ec78f91db65ea3c5"
+    },
+    "private_assets/music/chapter_1/chapter_1_abrehiem_ally_dark.mp3": {
+      "from_v2.9.0": "c9e83d01741e97a462c44963aff81645a9c2aa3a7a33e5849114a1399d1b0914",
+      "from_v2.9.1": "c9e83d01741e97a462c44963aff81645a9c2aa3a7a33e5849114a1399d1b0914",
+      "sha256": "c9e83d01741e97a462c44963aff81645a9c2aa3a7a33e5849114a1399d1b0914"
+    },
+    "private_assets/music/chapter_1/chapter_1_basement.mp3": {
+      "from_v2.9.0": "f74526b46ff544e136c8a978a734e71af124aa0c6fd74ef74ea7e4d2914e2219",
+      "from_v2.9.1": "f74526b46ff544e136c8a978a734e71af124aa0c6fd74ef74ea7e4d2914e2219",
+      "sha256": "f74526b46ff544e136c8a978a734e71af124aa0c6fd74ef74ea7e4d2914e2219"
+    },
+    "private_assets/music/chapter_1/chapter_1_forest.mp3": {
+      "from_v2.9.0": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97",
+      "from_v2.9.1": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97",
+      "sha256": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97"
+    },
+    "private_assets/music/chapter_1/chapter_1_item_shop.mp3": {
+      "from_v2.9.0": "7d79e311b25c81a1b1baa05e3c86dab661edc2fce498f9903effc0612ca963bb",
+      "from_v2.9.1": "7d79e311b25c81a1b1baa05e3c86dab661edc2fce498f9903effc0612ca963bb",
+      "sha256": "7d79e311b25c81a1b1baa05e3c86dab661edc2fce498f9903effc0612ca963bb"
+    },
+    "private_assets/music/chapter_1/chapter_1_materia_shop.mp3": {
+      "from_v2.9.0": "5c19198e3c64f42465cf40542247330e4541110a2729e8e6928493cd3faa96dd",
+      "from_v2.9.1": "5c19198e3c64f42465cf40542247330e4541110a2729e8e6928493cd3faa96dd",
+      "sha256": "5c19198e3c64f42465cf40542247330e4541110a2729e8e6928493cd3faa96dd"
+    },
+    "private_assets/music/chapter_1/chapter_1_mountain.mp3": {
+      "from_v2.9.0": "c4eea7eaa8721bfad656e0bad0e4f17616bde9746f21f5272548aff95f528ed9",
+      "from_v2.9.1": "c4eea7eaa8721bfad656e0bad0e4f17616bde9746f21f5272548aff95f528ed9",
+      "sha256": "c4eea7eaa8721bfad656e0bad0e4f17616bde9746f21f5272548aff95f528ed9"
+    },
+    "private_assets/music/chapter_1/chapter_1_round_room.mp3": {
+      "from_v2.9.0": "00e5f537e5e188ad3e3114476b7ca2c7c535a53da0cfba716e783a6a8643912e",
+      "from_v2.9.1": "00e5f537e5e188ad3e3114476b7ca2c7c535a53da0cfba716e783a6a8643912e",
+      "sha256": "00e5f537e5e188ad3e3114476b7ca2c7c535a53da0cfba716e783a6a8643912e"
+    },
+    "private_assets/music/chapter_1/chapter_1_snow_area.mp3": {
+      "from_v2.9.0": "91bb039c5c4e52b4c3d9def4ad50a8925901f924f445c9664c3201c65e48a44d",
+      "from_v2.9.1": "91bb039c5c4e52b4c3d9def4ad50a8925901f924f445c9664c3201c65e48a44d",
+      "sha256": "91bb039c5c4e52b4c3d9def4ad50a8925901f924f445c9664c3201c65e48a44d"
+    },
+    "private_assets/music/chapter_1/chapter_1_the_crossing.mp3": {
+      "from_v2.9.0": "54ddca9f50834781edee4f85568617cf8b6d5c754291d9a37cc79e84794b4013",
+      "from_v2.9.1": "54ddca9f50834781edee4f85568617cf8b6d5c754291d9a37cc79e84794b4013",
+      "sha256": "54ddca9f50834781edee4f85568617cf8b6d5c754291d9a37cc79e84794b4013"
+    },
+    "private_assets/music/chapter_1/chapter_1_town_abreheim.mp3": {
+      "from_v2.9.0": "2657861d5107d4a3c01ef81cb6a4d61ddd5e7a054b6da57e658373d79d0c3466",
+      "from_v2.9.1": "2657861d5107d4a3c01ef81cb6a4d61ddd5e7a054b6da57e658373d79d0c3466",
+      "sha256": "2657861d5107d4a3c01ef81cb6a4d61ddd5e7a054b6da57e658373d79d0c3466"
+    },
+    "private_assets/music/chapter_1/chapter_1_weapon_shop.mp3": {
+      "from_v2.9.0": "a4eaa31e1352d990155cf43b41e2aa0f18bf7f844a3e63d8afdc7412688f8217",
+      "from_v2.9.1": "a4eaa31e1352d990155cf43b41e2aa0f18bf7f844a3e63d8afdc7412688f8217",
+      "sha256": "a4eaa31e1352d990155cf43b41e2aa0f18bf7f844a3e63d8afdc7412688f8217"
+    },
+    "private_assets/music/main_intro/intro.mp3": {
+      "from_v2.9.0": "4b59377b6863813b30420116ab1d905c2db6ca0557d49093ac97ebb05d8a79f4",
+      "from_v2.9.1": "4b59377b6863813b30420116ab1d905c2db6ca0557d49093ac97ebb05d8a79f4",
+      "sha256": "4b59377b6863813b30420116ab1d905c2db6ca0557d49093ac97ebb05d8a79f4"
+    },
+    "private_assets/music/main_intro/prologue.mp3": {
+      "from_v2.9.0": "53d36059f2af6884572f002a0153aa8b394b68b7d4a2adb7ffdd2a2e701820ea",
+      "from_v2.9.1": "53d36059f2af6884572f002a0153aa8b394b68b7d4a2adb7ffdd2a2e701820ea",
+      "sha256": "53d36059f2af6884572f002a0153aa8b394b68b7d4a2adb7ffdd2a2e701820ea"
+    },
+    "private_assets/music/main_intro/sleeping_at_in.mp3": {
+      "from_v2.9.0": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97",
+      "from_v2.9.1": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97",
+      "sha256": "d9820118c9c9691beba64158b3430c8ebf3bfb6d31c5e8db5b8a2dc791951c97"
+    },
+    "requirements.in": {
+      "from_v2.9.0": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75",
+      "from_v2.9.1": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75",
+      "sha256": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75"
+    },
+    "scripts/release-v2.1-manifest.json": {
+      "from_v2.9.0": "7b5cbfffd9a40c1a457518f49898d5f682ab931244457f96bb8c0eb137fa38e8",
+      "from_v2.9.1": "7b5cbfffd9a40c1a457518f49898d5f682ab931244457f96bb8c0eb137fa38e8",
+      "sha256": "7b5cbfffd9a40c1a457518f49898d5f682ab931244457f96bb8c0eb137fa38e8"
+    },
+    "scripts/release-v2.2-manifest.json": {
+      "from_v2.9.0": "2edc0b39d69e064febe56c056086db3ac07260362f44949d48d598144af293d2",
+      "from_v2.9.1": "2edc0b39d69e064febe56c056086db3ac07260362f44949d48d598144af293d2",
+      "sha256": "2edc0b39d69e064febe56c056086db3ac07260362f44949d48d598144af293d2"
+    },
+    "scripts/release-v2.7-manifest.json": {
+      "from_v2.9.0": "a9a0b783029d72e5625432bc12b14a115e995e66031af7ff58e5eab0170bcea8",
+      "from_v2.9.1": "a9a0b783029d72e5625432bc12b14a115e995e66031af7ff58e5eab0170bcea8",
+      "sha256": "a9a0b783029d72e5625432bc12b14a115e995e66031af7ff58e5eab0170bcea8"
+    },
+    "scripts/release-v2.7.1-manifest.json": {
+      "from_v2.9.0": "c0f9f30acfdb3da1b8cb09274e39b6c1ac32b2368198de82514632adc740c01f",
+      "from_v2.9.1": "c0f9f30acfdb3da1b8cb09274e39b6c1ac32b2368198de82514632adc740c01f",
+      "sha256": "c0f9f30acfdb3da1b8cb09274e39b6c1ac32b2368198de82514632adc740c01f"
+    },
+    "scripts/release-v2.8-manifest.json": {
+      "from_v2.9.0": "4e00f670e9a40f4c71c2d81c84ab89d80339270702751d60b488190e99f6c1d7",
+      "from_v2.9.1": "4e00f670e9a40f4c71c2d81c84ab89d80339270702751d60b488190e99f6c1d7",
+      "sha256": "4e00f670e9a40f4c71c2d81c84ab89d80339270702751d60b488190e99f6c1d7"
+    },
+    "scripts/release-v2.8.1-manifest.json": {
+      "from_v2.9.0": "e3add894811ef2a6d09842301df120636b5113bf2040ed3d4738a40737d421a8",
+      "from_v2.9.1": "e3add894811ef2a6d09842301df120636b5113bf2040ed3d4738a40737d421a8",
+      "sha256": "e3add894811ef2a6d09842301df120636b5113bf2040ed3d4738a40737d421a8"
+    },
+    "scripts/release-v2.9-manifest.json": {
+      "from_v2.9.0": "141f1c417a7d821526fc10f431e24c7585315156f2d088afe54b4cc7f9fe35f6",
+      "from_v2.9.1": "141f1c417a7d821526fc10f431e24c7585315156f2d088afe54b4cc7f9fe35f6",
+      "sha256": "141f1c417a7d821526fc10f431e24c7585315156f2d088afe54b4cc7f9fe35f6"
+    },
+    "scripts/release-v2.9.1-manifest.json": {
+      "from_v2.9.1": "8706b7d29df10ff985ec75d3e53854775d54e240770a69748205e9df21652d6d",
+      "sha256": "8706b7d29df10ff985ec75d3e53854775d54e240770a69748205e9df21652d6d"
+    },
+    "scripts/run-v2.0.sh": {
+      "from_v2.9.0": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc",
+      "from_v2.9.1": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc",
+      "sha256": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc"
+    },
+    "scripts/run-v2.1.sh": {
+      "from_v2.9.0": "2c2d54a38f073e29c9c80683f0646fd98bdaa6059be21ace9558bbb91914c276",
+      "from_v2.9.1": "2c2d54a38f073e29c9c80683f0646fd98bdaa6059be21ace9558bbb91914c276",
+      "sha256": "2c2d54a38f073e29c9c80683f0646fd98bdaa6059be21ace9558bbb91914c276"
+    },
+    "scripts/run-v2.2.sh": {
+      "from_v2.9.0": "90df5c2797b2078944e2a092a6b748440afdd0e49525633f31d00ec7b5f0a4d8",
+      "from_v2.9.1": "90df5c2797b2078944e2a092a6b748440afdd0e49525633f31d00ec7b5f0a4d8",
+      "sha256": "90df5c2797b2078944e2a092a6b748440afdd0e49525633f31d00ec7b5f0a4d8"
+    },
+    "scripts/run-v2.7.1.sh": {
+      "from_v2.9.0": "7ac81a946fc57046fac107ae2d820a570518b8c85c3c9ba3a89c5698619f8752",
+      "from_v2.9.1": "7ac81a946fc57046fac107ae2d820a570518b8c85c3c9ba3a89c5698619f8752",
+      "sha256": "7ac81a946fc57046fac107ae2d820a570518b8c85c3c9ba3a89c5698619f8752"
+    },
+    "scripts/run-v2.7.sh": {
+      "from_v2.9.0": "3709b0a9761dae1e95f5fc76fd40430321854224fa05e429220c8419d24cfc35",
+      "from_v2.9.1": "3709b0a9761dae1e95f5fc76fd40430321854224fa05e429220c8419d24cfc35",
+      "sha256": "3709b0a9761dae1e95f5fc76fd40430321854224fa05e429220c8419d24cfc35"
+    },
+    "scripts/run-v2.8.1.sh": {
+      "from_v2.9.0": "8e158123da4ba648e5e431ee71f931ea5fc520c72cb4062e4e883de91862bc10",
+      "from_v2.9.1": "8e158123da4ba648e5e431ee71f931ea5fc520c72cb4062e4e883de91862bc10",
+      "sha256": "8e158123da4ba648e5e431ee71f931ea5fc520c72cb4062e4e883de91862bc10"
+    },
+    "scripts/run-v2.8.sh": {
+      "from_v2.9.0": "8c3f2e351b1b3243eb6d691d32dd7441070b390c8a86d9935a78b7b4a1934d8a",
+      "from_v2.9.1": "8c3f2e351b1b3243eb6d691d32dd7441070b390c8a86d9935a78b7b4a1934d8a",
+      "sha256": "8c3f2e351b1b3243eb6d691d32dd7441070b390c8a86d9935a78b7b4a1934d8a"
+    },
+    "scripts/run-v2.9.1.sh": {
+      "from_v2.9.1": "b4432b399f498eec4b5b94c17d2962668057c4e3bab2939e4e3cb8ef55878741",
+      "sha256": "b4432b399f498eec4b5b94c17d2962668057c4e3bab2939e4e3cb8ef55878741"
+    },
+    "scripts/run-v2.9.2.sh": {
+      "sha256": "b8abc89051e1879f20fba6422199aa20da8cbd4e5f6a96dfa8f4ed1651a20e89"
+    },
+    "scripts/run-v2.9.sh": {
+      "from_v2.9.0": "d80cb99e656941d2c4e94186f4877a58810874a39c4f5497d9ecc1e4d9d44c99",
+      "from_v2.9.1": "d80cb99e656941d2c4e94186f4877a58810874a39c4f5497d9ecc1e4d9d44c99",
+      "sha256": "d80cb99e656941d2c4e94186f4877a58810874a39c4f5497d9ecc1e4d9d44c99"
+    },
+    "scripts/test_browser_navigation.py": {
+      "from_v2.9.0": "ae141fd200de5028d3680a23326a6425b9af24a7853510c0b356018e1f48b4ef",
+      "from_v2.9.1": "ae141fd200de5028d3680a23326a6425b9af24a7853510c0b356018e1f48b4ef",
+      "sha256": "ae141fd200de5028d3680a23326a6425b9af24a7853510c0b356018e1f48b4ef"
+    },
+    "scripts/test_browser_panels.py": {
+      "from_v2.9.0": "a440c5d71cfa9f03a0d669f7e710c6ddec33ce64a3443037a09b599144e6f78b",
+      "from_v2.9.1": "a440c5d71cfa9f03a0d669f7e710c6ddec33ce64a3443037a09b599144e6f78b",
+      "sha256": "a440c5d71cfa9f03a0d669f7e710c6ddec33ce64a3443037a09b599144e6f78b"
+    },
+    "scripts/test_live_browser.py": {
+      "from_v2.9.0": "3ee1ab1129b6b90d72d484d3e9184f422256769c9067f78ebdfadb50b4ff3bc1",
+      "from_v2.9.1": "3ee1ab1129b6b90d72d484d3e9184f422256769c9067f78ebdfadb50b4ff3bc1",
+      "sha256": "3ee1ab1129b6b90d72d484d3e9184f422256769c9067f78ebdfadb50b4ff3bc1"
+    },
+    "scripts/test_v29_browser.py": {
+      "from_v2.9.0": "182ba32f0a00d800cfc8a764c955479e0b16902cf5b3d52348d9d86b5ef7d2f8",
+      "from_v2.9.1": "182ba32f0a00d800cfc8a764c955479e0b16902cf5b3d52348d9d86b5ef7d2f8",
+      "sha256": "182ba32f0a00d800cfc8a764c955479e0b16902cf5b3d52348d9d86b5ef7d2f8"
+    }
+  },
+  "generated_at": "2026-12-07T11:25:36.275762+00:00",
+  "version": "v2.9.2"
+}
