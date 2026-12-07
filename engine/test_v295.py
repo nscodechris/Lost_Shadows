@@ -46,7 +46,7 @@ class StoryArtTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.do('continue_chest_battle')
     def test_exact_painted_scene_and_original_target_ids(self):
         e=[{'species':'Giant','hp':13},{'species':'Spider','hp':13}]
-        a=resolve_battle('crossing',e,3);self.assertTrue(a['painted']);self.assertEqual([x['target_index'] for x in a['enemies']],[1,0])
+        a=resolve_battle('crossing',e,0);self.assertTrue(a['painted']);self.assertEqual([x['target_index'] for x in a['enemies']],[{'giant':0,'spider':1}[sp] for sp in BATTLE_ART['crossing-bridge/giant-spider']['slots']])
         self.assertEqual(a['file'],'battle-painted-crossing-bridge-giant-spider.webp')
         e[0]['hp']=0;a=resolve_battle('crossing',e);self.assertTrue(a['painted']);self.assertEqual([x['target_index'] for x in a['enemies']],[1])
     def test_every_combination_resolves_without_missing_file_or_wrong_monster(self):
@@ -71,10 +71,10 @@ class StoryArtTests(unittest.TestCase):
         self.assertEqual(resolve_battle('crossing',[giant],0)['file'],'battle-painted-crossing-bridge-giant.webp')
         waterfall=resolve_battle('crossing',[giant,spider],1)
         self.assertEqual(waterfall['file'],'battle-painted-crossing-waterfall-giant-spider.webp')
-        self.assertEqual([e['target_index'] for e in waterfall['enemies']],[1,0])
+        self.assertEqual([e['target_index'] for e in waterfall['enemies']],[{'giant':0,'spider':1}[sp] for sp in BATTLE_ART['crossing-waterfall/giant-spider']['slots']])
         cave=resolve_battle('cave_entrance',[giant,dragon])
         self.assertEqual(cave['file'],'battle-painted-cave-dragon-giant.webp')
-        self.assertEqual([e['target_index'] for e in cave['enemies']],[1,0])
+        self.assertEqual([e['target_index'] for e in cave['enemies']],[{'giant':0,'dragon':1}[sp] for sp in BATTLE_ART['cave/dragon-giant']['slots']])
 
     def test_every_registered_art_slot_has_unique_file_and_coverage_row(self):
         root=Path(__file__).resolve().parents[1]

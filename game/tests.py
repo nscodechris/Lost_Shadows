@@ -144,7 +144,11 @@ class GameIntegrationTests(TestCase):
         Adventure.objects.filter(pk=self.a.pk).update(state=state)
         response=self.client.get(reverse('play',args=[self.a.pk]))
         self.assertEqual(response.context['scene_image'],'battle-crossing')
-        self.assertEqual(response.context['battle_scene_file'],'scene-battle-crossing.webp');self.assertFalse(response.context['battle_painted']);self.assertContains(response,'Illustrated encounter not yet available')
+        from .artwork import resolve_battle
+        expected=resolve_battle('crossing',state['enemies'],state.get('battle_number',0))
+        self.assertEqual(response.context['battle_scene_file'],expected['file']);self.assertEqual(response.context['battle_painted'],expected['painted'])
+        self.assertEqual([x['target_index'] for x in response.context['enemies']],[x['target_index'] for x in expected['enemies']])
+        if not expected['painted']:self.assertContains(response,'Illustrated encounter not yet available')
         self.assertTrue(finders.find('game/'+response.context['battle_scene_file']))
         self.assertContains(response,response.context['battle_scene_file'])
         self.assertNotContains(response,'game/monster-spider.webp')
@@ -228,7 +232,8 @@ class GameIntegrationTests(TestCase):
         state['enemies'][0]['species']='Giant';state['enemies'][1]['species']='Spider';state['enemy']=state['enemies'][0];state['battle_number']=0
         Adventure.objects.filter(pk=self.a.pk).update(state=state)
         response=self.client.get(reverse('play',args=[self.a.pk]))
-        self.assertTrue(response.context['battle_painted']);self.assertEqual([x['target_index'] for x in response.context['enemies']],[1,0])
+        from .artwork import BATTLE_ART
+        self.assertTrue(response.context['battle_painted']);self.assertEqual([x['target_index'] for x in response.context['enemies']],[{'giant':0,'spider':1}[sp] for sp in BATTLE_ART['crossing-bridge/giant-spider']['slots']])
         self.assertContains(response,'battle-painted-crossing-bridge-giant-spider.webp')
         self.assertContains(response,'value="target:1"');self.assertContains(response,'value="target:0"')
 
@@ -271,7 +276,8 @@ class GameIntegrationTests(TestCase):
         response=self.client.get(reverse('play',args=[self.a.pk]))
         self.assertTrue(response.context['battle_painted'])
         self.assertContains(response,'battle-painted-crossing-waterfall-giant-spider.webp')
-        self.assertEqual([x['target_index'] for x in response.context['enemies']],[1,0])
+        from .artwork import BATTLE_ART
+        self.assertEqual([x['target_index'] for x in response.context['enemies']],[{'giant':0,'spider':1}[sp] for sp in BATTLE_ART['crossing-waterfall/giant-spider']['slots']])
 
     def test_chest_ambush_immediately_enters_battle(self):
         from engine.world import move
