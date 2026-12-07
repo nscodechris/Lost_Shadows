@@ -272,3 +272,37 @@ class GameIntegrationTests(TestCase):
         self.assertTrue(response.context['battle_painted'])
         self.assertContains(response,'battle-painted-crossing-waterfall-giant-spider.webp')
         self.assertEqual([x['target_index'] for x in response.context['enemies']],[1,0])
+
+    def test_chest_ambush_immediately_enters_battle(self):
+        from engine.world import move
+        state=create_adventure();move(state,'chest');state['story_flags']={'chest_count':2}
+        Adventure.objects.filter(pk=self.a.pk).update(state=state)
+        url=reverse('play',args=[self.a.pk]);action=reverse('game_action',args=[self.a.pk])
+        response=self.client.post(action,{'revision':0,'action':'open_chest'},follow=True)
+        self.a.refresh_from_db();before=self.a.state
+        self.assertEqual(self.a.revision,1);self.assertEqual(before['phase'],'battle')
+        self.assertTrue(response.context['battle_view']);self.assertEqual(response.context['track'],'battle')
+        self.assertContains(response,'value="attack"');self.assertContains(response,'value="target:0"')
+        self.assertContains(response,'A sudden threat closes in!')
+        self.assertNotContains(response,'continue_chest_battle');self.assertNotContains(response,'treasure-discovery treasure-button')
+        self.assertNotContains(response,'reward-chest-empty.webp')
+        response=self.client.get(url);self.a.refresh_from_db()
+        self.assertEqual(self.a.state,before);self.assertEqual(self.a.revision,1)
+        self.client.post(action,{'revision':0,'action':'open_chest'})
+        self.a.refresh_from_db();self.assertEqual(self.a.state,before);self.assertEqual(self.a.revision,1)
+        self.client.post(action,{'revision':1,'action':'target:0'});self.a.refresh_from_db()
+        self.assertEqual(self.a.revision,2);self.assertEqual(self.a.state['enemies'],before['enemies'])
+        self.assertNotIn('chest_result',self.a.state)
+
+    def test_saved_legacy_ambush_renders_combat_without_mutating_save(self):
+        from engine.rules import act
+        from engine.test_rules import FixedRandom
+        from .views import get_catalogue
+        state=create_adventure();act(state,'encounter',get_catalogue(),FixedRandom())
+        state['chest_result']={'kind':'ambush','quantity':0,'message':'Ambush from an older save!'}
+        Adventure.objects.filter(pk=self.a.pk).update(state=state,revision=8)
+        response=self.client.get(reverse('play',args=[self.a.pk]))
+        self.assertTrue(response.context['battle_view']);self.assertEqual(response.context['track'],'battle')
+        self.assertContains(response,'Ambush from an older save!');self.assertContains(response,'value="attack"')
+        self.assertNotContains(response,'continue_chest_battle')
+        self.a.refresh_from_db();self.assertEqual(self.a.state,state);self.assertEqual(self.a.revision,8)

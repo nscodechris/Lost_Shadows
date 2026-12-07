@@ -8,6 +8,14 @@
     ],
     "source": "a_cinematic_ultra_detailed_fantasy_battle_illustr.png"
   },
+  "crossing-bridge/dragon": {
+    "file": "battle-painted-crossing-bridge-dragon.webp",
+    "provenance": "AI-generated complete scene, visually inspected, native resolution",
+    "slots": [
+      "dragon"
+    ],
+    "source": "a_cinematic_highly_detailed_fantasy_digital_paint.png"
+  },
   "crossing-bridge/dragon-giant": {
     "file": "battle-painted-crossing-bridge-dragon-giant.webp",
     "provenance": "AI-generated complete scene",

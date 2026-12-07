@@ -75,12 +75,15 @@ def play(request,pk):
         return render(request,'game/prologue.html',{'adventure':a,'s':s,'passages':PASSAGES,'chapter_text':CHAPTER_TEXT,'track':'intro' if s['phase']=='prologue' else 'prologue'})
     phase=s['phase']; scene=current_scene(s); title,scene_track,art,description=SCENES[scene]; track={'battle':'battle','victory':'victory'}.get(phase,scene_track)
     chest_result=s.get('chest_result')
-    chest_reveal=phase=='battle' and bool(chest_result and chest_result.get('kind')=='ambush')
-    battle_view=phase=='battle' and not chest_reveal
-    scene_image = get_scene_image(scene, 'explore' if chest_reveal else phase, s)
-    if chest_reveal: track=scene_track
-    if chest_result:
-        chest_result=dict(chest_result, art={'potion':'reward-chest-potion.webp','empty':'reward-chest-empty.webp','ambush':'reward-chest-empty.webp','gil':'reward-chest-gil.webp'}.get(chest_result.get('kind'),'treasure-chest.webp'))
+    battle_view=phase=='battle'
+    # Old saves may still contain an ambush presentation event. Combat was
+    # already created by the original action; render it without another POST.
+    ambush_message=(chest_result.get('message','') or 'The empty chest was an ambush!') if battle_view and chest_result and chest_result.get('kind')=='ambush' else ''
+    scene_image = get_scene_image(scene, phase, s)
+    if battle_view:
+        chest_result=None
+    elif chest_result:
+        chest_result=dict(chest_result, art={'potion':'reward-chest-potion.webp','empty':'reward-chest-empty.webp','gil':'reward-chest-gil.webp'}.get(chest_result.get('kind'),'treasure-chest.webp'))
     shop=[]; browse=[]
     if phase=='town' and scene=='item_shop':
         for d in Definition.objects.filter(category='abreheim'):
@@ -153,11 +156,10 @@ def play(request,pk):
                     ('snow','south','Southern Snow','go:snow','❄','Deep snow')]]
     enemies=[dict(e, art=monster_image(e)) for e in (s.get('enemies') or ([s['enemy']] if s.get('enemy') else []))]
     battle=resolve_battle(scene,enemies,s.get('battle_number',0)) if battle_view else None
-    if chest_reveal: choices=[('continue_chest_battle','Face the approaching monsters')]
     chest_open_action = next((action for action, _ in choices if action in ('open_chest', 'trap:loot')), '') if not chest_result else ''
     if battle: enemies=battle['enemies']
     battle_scene=battle['file'] if battle else ''
-    return render(request,'game/play.html',{'adventure':a,'s':s,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'chest_reveal':chest_reveal,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
+    return render(request,'game/play.html',{'adventure':a,'s':s,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
 
 @login_required
 @require_POST

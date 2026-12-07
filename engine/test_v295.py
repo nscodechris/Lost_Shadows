@@ -85,3 +85,25 @@ class StoryArtTests(unittest.TestCase):
         for key,entry in BATTLE_ART.items():
             self.assertEqual(key.split('/')[-1],'-'.join(sorted(entry['slots'])))
             self.assertTrue((root/'game'/'static'/'game'/entry['file']).is_file())
+
+    def test_all_chest_ambush_outcomes_allow_direct_attack(self):
+        for count in (2,4,5):
+            with self.subTest(count=count):
+                self.setUp();self.do('explore');self.s['story_flags']['chest_count']=count
+                self.do('open_chest');self.assertEqual(self.s['phase'],'battle')
+                self.assertEqual(self.s['battle_number'],1)
+                self.assertEqual(self.s['gil'],200)
+                self.assertEqual(self.s['inventory']['potion'],3)
+                enemies=copy.deepcopy(self.s['enemies'])
+                self.do('target:0');self.assertEqual(self.s['enemies'],enemies)
+                self.assertEqual(self.s['battle_number'],1);self.assertNotIn('chest_result',self.s)
+                self.do('attack');self.assertLess(self.s['enemies'][0]['hp'],enemies[0]['hp'])
+                self.assertEqual(self.s['battle_number'],1)
+    def test_direct_attack_clears_legacy_ambush_marker(self):
+        self.do('explore');self.s['story_flags']['chest_count']=2;self.do('open_chest')
+        self.do('magic');self.assertEqual(self.s['phase'],'victory');self.assertNotIn('chest_result',self.s)
+        self.assertEqual(self.s['battle_number'],1);self.assertEqual(self.s['victories'],1)
+    def test_new_dragon_scene_matches_living_group(self):
+        result=resolve_battle('crossing',[{'species':'Dragon','hp':13}],0)
+        self.assertTrue(result['painted']);self.assertEqual(result['file'],'battle-painted-crossing-bridge-dragon.webp')
+        self.assertEqual(result['enemies'][0]['target_index'],0)

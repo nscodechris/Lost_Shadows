@@ -72,6 +72,8 @@ def start_battle(s,catalogue,rng):
 def act(s,action,catalogue,rng=None):
     """Consume the presentation event after a successful action, not after a refresh."""
     old=s.get('chest_result')
+    # Legacy clients may still submit the old reveal action. New clients
+    # render combat immediately and clear the event on their first real action.
     if action=='continue_chest_battle':
         if s['phase']!='battle' or not old or old.get('kind')!='ambush':
             raise ValueError('There is no pending chest encounter.')

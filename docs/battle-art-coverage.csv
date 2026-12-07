@@ -1,5 +1,5 @@
 environment,existing_battle_trigger,monster_group,status,asset,art_direction
-crossing-bridge,True,dragon,MISSING,battle-painted-crossing-bridge-dragon.webp,"Moonlit stone bridge, lanterns and water; exactly dragon; physically integrated, no UI, no lettering, 16:9"
+crossing-bridge,True,dragon,READY,battle-painted-crossing-bridge-dragon.webp,"Moonlit stone bridge, lanterns and water; exactly dragon; physically integrated, no UI, no lettering, 16:9"
 crossing-bridge,True,giant,READY,battle-painted-crossing-bridge-giant.webp,"Moonlit stone bridge, lanterns and water; exactly giant; physically integrated, no UI, no lettering, 16:9"
 crossing-bridge,True,lizard,MISSING,battle-painted-crossing-bridge-lizard.webp,"Moonlit stone bridge, lanterns and water; exactly lizard; physically integrated, no UI, no lettering, 16:9"
 crossing-bridge,True,snake,MISSING,battle-painted-crossing-bridge-snake.webp,"Moonlit stone bridge, lanterns and water; exactly snake; physically integrated, no UI, no lettering, 16:9"
