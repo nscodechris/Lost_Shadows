@@ -1,0 +1,66 @@
+{
+  "item-armor.webp": {
+    "sha256": "5b8376f7f1ddd247f3128f3c9e40250e4eed6879e168104c4c72f7fba0fc1d3d",
+    "source": "req_a97d05c4852e416a9223fe36684f46c0"
+  },
+  "item-blade-storm.webp": {
+    "sha256": "7e6346eea6abacc95c54dbe3f60fc16ced94a7102aa7fea1f67bf2f78ebb431f",
+    "source": "req_5f3875cc4fff472ab6287ad1d2f12a2b"
+  },
+  "item-excalibur.webp": {
+    "sha256": "95fba546b6d0558239c17a90cd3bd7af8b049d79df23589c11450d5e93378c4d",
+    "source": "req_464d4ce24181434fbee5eabc22ca7c08"
+  },
+  "item-light-armor.webp": {
+    "sha256": "862a0e260ada3954da14056c07c56022127eddb6478b28bfac091f215fb84111",
+    "source": "req_a372a0db45f84eb7b5e1551fe6dcd079"
+  },
+  "item-ring.webp": {
+    "sha256": "db9c8a170945de716ca8f20dbebb5f34c16fa1e0ef0b4a13c2b025d25a3ac9fd",
+    "source": "req_5a4ba0869c324350a20bff139fb55955"
+  },
+  "item-sand-storm.webp": {
+    "sha256": "cc9947d0257c0636250871cda60f470aed8ce7e36c4689c25b08b9e32d781ff7",
+    "source": "req_30d0321006054a159e171a0b6de634af"
+  },
+  "item-serpent-ring.webp": {
+    "sha256": "9a4e9ccb5d65aa14b549bfd4106f095da5fb2fabbee388e37fa1095b89c00998",
+    "source": "req_95af3b25d776452bbce9fd44f48038e0"
+  },
+  "item-sword.webp": {
+    "sha256": "c6b5191571d9e19882093873a718aecfe997b2e2b75d7809260e1910d557e922",
+    "source": "req_65553f5c294e4636842ae2b399f40f61"
+  },
+  "item-wind-storm.webp": {
+    "sha256": "862ab740327cc75ea11b5bb8e9fdcd2d16f5c22f9b90c690ecebf6568a5e4a71",
+    "source": "req_fc8714cf524e4e40b26acb825a300ddb"
+  },
+  "scene-alley.webp": {
+    "sha256": "5454f2c98e662876535a34ef8ff5b1f221523d31c1394fe7ccc3720d5a8176ef",
+    "source": "req_9e1abf3d2f74412cbb471af393dd94a8"
+  },
+  "scene-basement.webp": {
+    "sha256": "8077e25e3c2935d0fd073702e88614e0c96dcb776401e3e038a79e2c5899ca26",
+    "source": "req_450fb1669e4a43afa8f9779bcda8df45"
+  },
+  "scene-cave.webp": {
+    "sha256": "0ae86604bf389b53276b7c1360f268a98a3be92e7128b0764fbf7e29a340b53b",
+    "source": "req_00b2144bef774325892c740e19a02cae"
+  },
+  "scene-dark-alley.webp": {
+    "sha256": "e35a703c653db26aecbf432aaf4acb7ed2f64e3bcf34123e8f81b7c9466eae63",
+    "source": "req_6278b49f4bcc4183bc121707c560f1b7"
+  },
+  "scene-inn.webp": {
+    "sha256": "0437f03263e851b3717e41c468c12a5561406ac7b2cc3e1b99c679ed7fb7d383",
+    "source": "req_c57536484dc84d7aa0bd90f90c148326"
+  },
+  "scene-item-shop.webp": {
+    "sha256": "4b7491b8b70b04d4205287685eeedde9240c9ee5e10b9c7e2f225996f29f631c",
+    "source": "req_c1a3af8e16804a74a75e5d95c7d062bc"
+  },
+  "scene-library.webp": {
+    "sha256": "61f9b888ccde42c8cdaa37ff4777b5582a5ea15fc8be65f88c2d11205628aae6",
+    "source": "req_c0045da2e57845a79dab379ea033ebf3"
+  }
+}

@@ -3,6 +3,7 @@
 import argparse
 import csv
 import itertools
+import hashlib
 import json
 from pathlib import Path
 from collections import Counter
@@ -27,7 +28,7 @@ def audit(require_complete=False, active_only=False, show_missing=False):
     if set(observed)!=expected: raise ValueError('Coverage does not enumerate every required environment and monster group.')
     ready = {k:r for k,r in observed.items() if r['status']=='READY'}
     if set(ready)!=set(registry): raise ValueError('Registry and approved coverage rows differ.')
-    files = set()
+    files = set(); digests = set()
     for key, entry in registry.items():
         if key.split('/')[1] != '-'.join(sorted(entry['slots'])): raise ValueError(f'Wrong species slots: {key}')
         filename = entry['file']
@@ -36,7 +37,10 @@ def audit(require_complete=False, active_only=False, show_missing=False):
         if not path.is_file(): raise ValueError(f'Missing file: {filename}')
         with path.open('rb') as f: header = f.read(12)
         if header[:4] != b'RIFF' or header[8:12] != b'WEBP': raise ValueError(f'Invalid WebP signature: {filename}')
-        files.add(filename)
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        if entry.get('sha256') and entry['sha256']!=digest: raise ValueError(f'Artwork differs from approved content: {filename}')
+        if digest in digests: raise ValueError(f'Duplicate image content: {filename}')
+        digests.add(digest);files.add(filename)
     selected = [r for r in rows if not active_only or r['existing_battle_trigger']=='True']
     missing = [r for r in selected if r['status']=='MISSING']
     counts = Counter(r['environment'] for r in selected if r['status']=='READY')
