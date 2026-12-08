@@ -300,6 +300,10 @@ def package(output,baseline):
             if sha(z.read(name))!=info['sha256']:raise ValueError('Baseline hash mismatch: '+name)
     files=set(base['files'])|{manifest_name,'docs/art-refresh-approved.json'}|{'game/static/game/'+e['file'] for e in registry().values()}|{'game/static/game/'+name for name in refresh_ledger()}
     files.update({'scripts/artwork_studio.py','scripts/artwork_studio.html','scripts/test_artwork_studio.py','docs/ARTWORK_STUDIO.md'})
+    if (ROOT/'engine/puzzles.py').is_file():
+        files.update({'engine/puzzles.py','engine/presentation.py','engine/test_experience.py','game/test_experience.py','game/templates/game/puzzle_tools.html','game/static/game/presentation.js','docs/RELEASE-v3.0.0.md','scripts/test_presentation.js'})
+        files={name for name in files if not name.startswith('private_assets/')}
+
     final_manifest='scripts/release-v3.0.0-manifest.json'; final_run='scripts/run-v3.0.0.sh'
     template=(ROOT/'scripts/run-v2.9.9.sh').read_text().replace('v2.9.9','v3.0.0').replace('python scripts/audit_battle_art.py\n','python scripts/audit_battle_art.py --require-complete\n')
     template=template.replace('python scripts/test_art_workers.py\n','python scripts/test_art_workers.py\npython scripts/test_artwork_studio.py\n')

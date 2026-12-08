@@ -1,0 +1,57 @@
+{
+  "brass_disc": {
+    "filename": "clue-brass-disc.webp",
+    "label": "Brass disc",
+    "prompt": "Single inventory item: Brass disc. A worn disc with a shallow groove across its face. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "banner_rubbing": {
+    "filename": "clue-banner-rubbing.webp",
+    "label": "Banner rubbing",
+    "prompt": "Single inventory item: Banner rubbing. A tracing of the old roadside emblem. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "aligned_seal": {
+    "filename": "clue-aligned-seal.webp",
+    "label": "Travellers’ seal",
+    "prompt": "Single inventory item: Travellers’ seal. The disc and tracing reveal a matching star pattern. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "cloth": {
+    "filename": "clue-cloth.webp",
+    "label": "Soft cloth",
+    "prompt": "Single inventory item: Soft cloth. A clean cloth borrowed from the library desk. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "note": {
+    "filename": "clue-note.webp",
+    "label": "Folded note",
+    "prompt": "Single inventory item: Folded note. The writing mentions fire. The paper feels unusually thick. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "rectangle_half": {
+    "filename": "clue-rectangle-half.webp",
+    "label": "Serpent fragment · head",
+    "prompt": "Single inventory item: Serpent fragment · head. A curved piece of metal from the rectangular box. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "triangle_half": {
+    "filename": "clue-triangle-half.webp",
+    "label": "Serpent fragment · tail",
+    "prompt": "Single inventory item: Serpent fragment · tail. A metal fragment with a small matching notch. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "serpent_key": {
+    "filename": "clue-serpent-key.webp",
+    "label": "Key of the Serpent",
+    "prompt": "Single inventory item: Key of the Serpent. Two fragments joined to form a serpent-shaped key. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "knife": {
+    "filename": "clue-knife.webp",
+    "label": "Small utility knife",
+    "prompt": "Single inventory item: Small utility knife. A short blade borrowed from Ophelia. Not a combat weapon. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "tree_key": {
+    "filename": "clue-tree-key.webp",
+    "label": "Key of the Tree",
+    "prompt": "Single inventory item: Key of the Tree. A key with the outline of a tree. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  },
+  "lion_rod": {
+    "filename": "clue-lion-rod.webp",
+    "label": "Iron Rod of Lions",
+    "prompt": "Single inventory item: Iron Rod of Lions. An iron rod bearing the symbol of a lion. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects."
+  }
+}

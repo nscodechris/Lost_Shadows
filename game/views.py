@@ -10,10 +10,11 @@ from django.shortcuts import render,redirect,get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_POST,require_safe
 from .models import Adventure,Definition
-from engine.rules import act,create_adventure,xp_threshold,weapon_damage
+from . import scene_ui, reward_ui, soundtrack
+from engine.rules import act,create_adventure,xp_threshold,weapon_damage,balanced_strike
 from engine.prologue import start_prologue,PASSAGES,CHAPTER_TEXT
 from engine.world import current_scene, options, SCENES, TOWN_SCENES
-from engine import gear
+from engine import gear, puzzles, presentation, chapter_one, balance
 from engine.quest import SCENES as QUEST_SCENES
 from .artwork import scene_image as get_scene_image, monster_image, item_image, resolve_battle
 
@@ -33,7 +34,27 @@ def signup(request):
 
 @login_required
 def lobby(request):
-    return render(request,'game/lobby.html',{'adventures':request.user.adventures.all()})
+    if request.method == 'POST':
+        if request.POST.get('operation') != 'delete_save' or request.POST.get('confirm') != 'yes':
+            return HttpResponseBadRequest('Explicit deletion confirmation required.')
+        try:
+            pk=int(request.POST.get('slot',''))
+            revision=int(request.POST.get('revision',''))
+        except ValueError:
+            return HttpResponseBadRequest('Missing save identifier or revision.')
+        # Owner restriction and revision check apply to the delete itself.
+        slot=get_object_or_404(Adventure,pk=pk,owner=request.user)
+        deleted,_=Adventure.objects.filter(pk=pk,owner=request.user,revision=revision).delete()
+        if deleted:
+            request.session.pop(f'action_feedback:{pk}',None)
+            messages.success(request,f'Deleted save slot: {slot.name}.')
+        else:
+            messages.warning(request,'The save changed. Review it before deleting.')
+        return redirect(request.path+'?manage=1')
+    if request.method != 'GET' and request.method != 'HEAD':
+        return HttpResponseBadRequest('Unsupported request.')
+    return render(request,'game/manage_saves.html' if request.GET.get('manage')=='1' else 'game/lobby.html',
+                  {'adventures':request.user.adventures.all()})
 
 @login_required
 @require_POST
@@ -41,7 +62,7 @@ def new_game(request):
     name=request.POST.get('name','').strip()[:80] or 'The Crossing'
     cloud=request.POST.get('hero1','').strip()[:30] or 'Cloud'
     elena=request.POST.get('hero2','').strip()[:30] or 'Elena'
-    a=Adventure.objects.create(owner=request.user,name=name,state=start_prologue(create_adventure(cloud,elena)))
+    a=Adventure.objects.create(owner=request.user,name=name,state=start_prologue(puzzles.enable(create_adventure(cloud,elena))))
     return redirect('play',pk=a.pk)
 
 def get_catalogue():
@@ -58,7 +79,7 @@ def _build_journal_groups(entries):
     ]
     for entry in entries:
         text = entry.lower()
-        if any(word in text for word in ('encounter', 'victory', 'damage', 'casts', 'hits', 'strikes', 'appears', 'gil', 'xp', 'level')):
+        if any(word in text for word in ('encounter', 'victory', 'damage', 'casts', 'hits', 'strikes', 'misses', 'immune', 'poison', 'paraly', 'defend', 'steals', 'escapes', 'appears', 'gil', 'xp', 'level')):
             groups[2]['entries'].append(entry)
         elif any(word in text for word in ('clue', 'secret', 'key', 'door', 'library', 'statue', 'rumor', 'searched', 'rested', 'wake', 'room', 'drawer', 'window', 'closet', 'chest')):
             groups[3]['entries'].append(entry)
@@ -70,10 +91,13 @@ def _build_journal_groups(entries):
 @login_required
 def play(request,pk):
     a=get_object_or_404(Adventure,pk=pk,owner=request.user)
-    s=a.state
+    s=puzzles.enable(copy.deepcopy(a.state))
+    feedback=request.session.pop(f"action_feedback:{pk}", None)
+    if not feedback or feedback.get("revision")!=a.revision: feedback=None
     if s['phase'] in ('prologue','chapter_intro'):
         return render(request,'game/prologue.html',{'adventure':a,'s':s,'passages':PASSAGES,'chapter_text':CHAPTER_TEXT,'track':'intro' if s['phase']=='prologue' else 'prologue'})
-    phase=s['phase']; scene=current_scene(s); title,scene_track,art,description=SCENES[scene]; track={'battle':'battle','victory':'victory'}.get(phase,scene_track)
+    phase=s['phase']; scene=current_scene(s); title,scene_track,art,description=SCENES[scene]; track=soundtrack.select_track(settings.BASE_DIR,scene,phase,scene_track,s.get('chapter1_boss'))
+    if scene=='snow' and s.get('story_flags',{}).get('snow_boots'):description='With Snow Boots, the southern snow can now be crossed. Follow the frozen pass.'
     chest_result=s.get('chest_result')
     battle_view=phase=='battle'
     # Old saves may still contain an ambush presentation event. Combat was
@@ -100,17 +124,21 @@ def play(request,pk):
     for idx,h in enumerate(s['party']):
         weapon=catalogue.get(('weapon_powers',h['weapon']))
         spell=catalogue.get(('magic','fire'),['fire',8,4])
-        equipped=[{'key':k,'label':gear.spell_name(k,v,catalogue).title(),'ap':v,'cost':catalogue['magic',gear.spell_name(k,v,catalogue)][2]} for k,v in gear.spells(h).items()]
+        equipped=[{'key':k,'label':gear.spell_name(k,v,catalogue).title(),'ap':v,'cost':(balance.mana_cost(h,gear.spell_name(k,v,catalogue),catalogue['magic',gear.spell_name(k,v,catalogue)][2]) if not battle_view or (s.get('enemy') or {}).get('balance_version') else catalogue['magic',gear.spell_name(k,v,catalogue)][2])} for k,v in gear.spells(h).items()]
+        cast_options=[{'key':'cast:'+rank,'label':rank.title(),'cost':(balance.mana_cost(h,rank,catalogue['magic',rank][2]) if not battle_view or (s.get('enemy') or {}).get('balance_version') else catalogue['magic',rank][2])} for _,rank in gear.available_casts(h,catalogue)]
         bag=[{'key':k,'label':k.title(),'qty':v} for k,v in h.get('gear_bag',{}).items() if v>0]
         reserve=[{'key':k,'label':k.title(),'ap':v} for k,v in h.get('materia_bag',{}).items()]
         biography=('A swordsman who remembers the warmth of a small home before the planet changed. He enters the portal to protect what remains, but must learn that courage is not simply strength.' if h['portrait']=='cloud' else 'A traveller drawn to the mysteries of the changing world. She sees connections that others overlook and hopes the journey through time will reveal how their home can heal.')
-        party.append(dict(h, index=idx, biography=biography, equipped=equipped, bag=bag, reserve=reserve, slots=gear.slots(h,catalogue), xp_next=xp_threshold(h['level']) if h['level']<20 else None, weapon_power=weapon[1] if weapon else None, weapon_slots=weapon[3] if weapon else None, physical_damage=weapon_damage(h,weapon[1]) if weapon else h['attack'], spell_power=spell[1], spell_cost=spell[2]))
+        party.append(dict(h, index=idx, biography=biography, cast_options=cast_options, equipped=equipped, bag=bag, reserve=reserve, slots=gear.slots(h,catalogue), xp_next=xp_threshold(h['level']) if h['level']<20 else None, weapon_power=weapon[1] if weapon else None, weapon_slots=weapon[3] if weapon else None, physical_damage=(weapon_damage(h,weapon[1]) if battle_view and not (s.get('enemy') or {}).get('balance_version') else balanced_strike(h,weapon[1])) if weapon else h['attack'], spell_power=spell[1], spell_cost=spell[2]))
     inventory_entries = []
     for key, qty in s['inventory'].items():
         if qty <= 0:
             continue
         label = key.replace('_', ' ').title()
         art = item_image(key)
+        if key==chapter_one.RELIC:
+            label='Travellers’ relic'
+        special_art={'travellers_relic':'clue-aligned-seal.webp','snow_boots':'clue-snow-boots.webp'}.get(key,'')
         targets = []
         for hero in party:
             enabled = False
@@ -131,6 +159,10 @@ def play(request,pk):
             'label': label,
             'qty': qty,
             'art': art,
+            'relic': key==chapter_one.RELIC,
+            'special': key in (chapter_one.RELIC,'snow_boots'),
+            'boots': key=='snow_boots',
+            'art_file': (special_art if special_art and (Path(__file__).parent/'static'/'game'/special_art).is_file() else ''),
             'usable': key in USABLE_ITEMS and phase in ('explore', 'town', 'victory', 'escaped') and scene != 'sleeping',
             'targets': targets,
         })
@@ -144,7 +176,9 @@ def play(request,pk):
     if scene in TOWN_SCENES or scene in ('round_room','basement','tic_tac_toe','basement_trap','basement_chest'):
         region='town'
     elif scene in ('crossing','chest'): region='crossing'
-    elif scene in ('forest','snow'): region=scene
+    elif scene in ('forest','forest_gate','forest_depths'): region='forest'
+    elif scene in ('snow','snow_pass'): region='snow'
+    elif scene=='castle_approach': region='castle'
     else: region='mountains'
     map_nodes=[dict(position=position,label=label,action=action,icon=icon,region=subtitle,
                     current=region==key,enabled=action in allowed and region!=key)
@@ -159,7 +193,29 @@ def play(request,pk):
     chest_open_action = next((action for action, _ in choices if action in ('open_chest', 'trap:loot')), '') if not chest_result else ''
     if battle: enemies=battle['enemies']
     battle_scene=battle['file'] if battle else ''
-    return render(request,'game/play.html',{'adventure':a,'s':s,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
+    puzzle=puzzles.context(s,scene)
+    for item in puzzle['items']:
+        filename='clue-'+item['key'].replace('_','-')+'.webp'
+        if (Path(__file__).parent/'static'/'game'/filename).is_file(): item['art']=filename
+    map_art='region-map-castle.webp' if (Path(__file__).parent/'static'/'game'/'region-map-castle.webp').is_file() else 'region-map.webp'
+    discoveries=copy.deepcopy(feedback.get('discoveries',[])) if feedback else []
+    for reward in discoveries:
+        if reward.get('item'):
+            reward['art']={'travellers_relic':'clue-aligned-seal.webp','snow_boots':'clue-snow-boots.webp'}.get(reward['key'],'item-'+item_image(reward['key'])+'.webp')
+        if reward.get('art') and not (Path(__file__).parent/'static'/'game'/reward['art']).is_file():
+            reward.pop('art',None)
+    navigation_points, remaining_choices=scene_ui.context(scene,phase,choices,puzzle,bool(shop or browse))
+    chapter_trial=None
+    if scene in chapter_one.SEQUENCES and phase=='explore':
+        f=s.get('story_flags',{}); done=f.get({'tree_door':'root_trial','forest_gate':'winter_gate','snow_pass':'snow_cache','forest_depths':'moonwell'}[scene]); key=scene+'_sequence'
+        chapter_trial=dict(title=title,hint=puzzles.data(s).get('clues',{}).get(scene,description),progress=len(chapter_one.SEQUENCES[scene]) if done else f.get(key,0),total=len(chapter_one.SEQUENCES[scene]),status='Complete' if done else (s.get('dialogue') or 'Examine the inscription.'))
+    box_cards=[]
+    if scene=='round_room':
+        for shape in ('rectangle','triangle'):
+            opened=bool(s.get('story_flags',{}).get(shape+'_opened'))
+            filename=f'lock-{shape}-'+('open' if opened else 'closed')+'.webp'
+            box_cards.append(dict(shape=shape,opened=opened,art=filename if (Path(__file__).parent/'static'/'game'/filename).is_file() else '',field=shape+'_code'))
+    return render(request,'game/play.html',{'adventure':a,'s':s,'box_cards':box_cards,'chapter_trial':chapter_trial,'feedback':feedback,'discoveries':discoveries,'clue_cards':reward_ui.clue_cards(s),'puzzle':puzzle,'map_art':map_art,'navigation_points':navigation_points,'remaining_choices':remaining_choices,'conversation_scene':scene in scene_ui.DIALOGUE_SCENES,'victory_report':s.get('victory_report') if phase=='victory' else None,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'music_version':soundtrack.track_version(settings.BASE_DIR,track),'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
 
 @login_required
 @require_POST
@@ -169,19 +225,44 @@ def game_action(request,pk):
     except ValueError: return HttpResponseBadRequest('Missing revision.')
     if revision!=a.revision:
         messages.warning(request,'The game has changed. Your action was not repeated.'); return redirect('play',pk=pk)
-    state=copy.deepcopy(a.state)
+    state=puzzles.enable(copy.deepcopy(a.state))
     action=request.POST.get('action','')
     if action in ('rectangle_code','triangle_code'):
         code=request.POST.get(action,'').strip()
         if len(code)!=4 or not code.isascii() or not code.isdigit():
             messages.warning(request,'Enter four digits.'); return redirect('play',pk=pk)
         action=action.removesuffix('_code')+':'+code
-    try: act(state,action,get_catalogue())
+    if action in ('puzzle_use','puzzle_combine'):
+        names=('puzzle_item','puzzle_target') if action=='puzzle_use' else ('combine_first','combine_second')
+        values=[request.POST.get(name,'') for name in names]
+        if any(not value or not value.isascii() or not value.replace('_','').isalnum() or len(value)>40 for value in values):
+            messages.warning(request,'Select two objects first.');return redirect('play',pk=pk)
+        action='puzzle:'+('use' if action=='puzzle_use' else 'combine')+':'+':'.join(values)
+    try:
+        with presentation.capture() as events:
+            act(state,action,get_catalogue())
     except ValueError as exc:
         messages.warning(request,str(exc)); return redirect('play',pk=pk)
+    if a.state.get('phase')=='battle' and events:
+        state['combat_history']=(state.get('combat_history',[])+[event['text'] for event in events])[-250:]
+    if state['phase']=='victory' and a.state.get('phase')=='battle':
+        state['victory_report']=scene_ui.victory(a.state,state)
+    elif state['phase']!='victory':
+        state.pop('victory_report',None)
     # Single atomic compare-and-swap prevents double submissions and stale tabs.
     changed=Adventure.objects.filter(pk=pk,owner=request.user,revision=revision).update(state=state,revision=revision+1,updated=timezone.now())
     if not changed: messages.warning(request,'Another action was saved first. Please try again.')
+    elif not action.startswith('target:'):
+        before=a.state
+        old_scene=current_scene(before); new_scene=current_scene(state)
+        if not events and old_scene!=new_scene:
+            events.append({'kind':'travel','text':f'Arrived at {SCENES[new_scene][0]}','actor':'','target':''})
+        elif not events and action.startswith('ttt:'):
+            result=state.get('story_flags',{}).get('ttt',{}).get('result')
+            events.append({'kind':'info','text':result or 'Your opponent considers the board.','actor':'','target':''})
+        discoveries=reward_ui.discoveries(before,state,action)
+        if events or discoveries:
+            request.session[f'action_feedback:{pk}']={'revision':revision+1,'discoveries':discoveries,'events':events,'combat':before['phase']=='battle','encounter':state['phase']=='battle' and before['phase']!='battle'}
     return redirect('play',pk=pk)
 
 @login_required
@@ -220,12 +301,14 @@ def overwrite_save(request, pk, target_pk):
 @login_required
 @require_safe
 def music(request,track):
-    rel=TRACKS.get(track)
-    if not rel: raise Http404
-    path=Path(settings.BASE_DIR)/'private_assets'/'music'/rel
+    path=soundtrack.generated_path(settings.BASE_DIR,track)
+    if path is None:
+        rel=TRACKS.get(track)
+        if not rel: raise Http404
+        path=Path(settings.BASE_DIR)/'private_assets'/'music'/rel
     if not path.is_file(): raise Http404
     response=FileResponse(path.open('rb'),content_type='audio/mpeg')
-    response['Cache-Control']='private, max-age=3600'
+    response['Cache-Control']='private, no-cache'
     return response
 
 def csrf_failure(request, reason=''):

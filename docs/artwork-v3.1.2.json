@@ -1,0 +1,155 @@
+{
+  "brass_disc": {
+    "filename": "clue-brass-disc.webp",
+    "label": "Brass disc",
+    "prompt": "Single inventory item: Brass disc. A worn disc with a shallow groove across its face. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "banner_rubbing": {
+    "filename": "clue-banner-rubbing.webp",
+    "label": "Banner rubbing",
+    "prompt": "Single inventory item: Banner rubbing. A tracing of the old roadside emblem. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "aligned_seal": {
+    "filename": "clue-aligned-seal.webp",
+    "label": "Travellers’ seal",
+    "prompt": "Single inventory item: Travellers’ seal. The disc and tracing reveal a matching star pattern. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "brass_disc",
+      "banner_rubbing"
+    ]
+  },
+  "cloth": {
+    "filename": "clue-cloth.webp",
+    "label": "Soft cloth",
+    "prompt": "Single inventory item: Soft cloth. A clean cloth borrowed from the library desk. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "note": {
+    "filename": "clue-note.webp",
+    "label": "Folded note",
+    "prompt": "Single inventory item: Folded note. The writing mentions fire. The paper feels unusually thick. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "rectangle_half": {
+    "filename": "clue-rectangle-half.webp",
+    "label": "Serpent fragment · head",
+    "prompt": "Single inventory item: Serpent fragment · head. A curved piece of metal from the rectangular box. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size. Bronze snake head curving left, with a clean rectangular mating notch at its right edge.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "triangle_half": {
+    "filename": "clue-triangle-half.webp",
+    "label": "Serpent fragment · tail",
+    "prompt": "Single inventory item: Serpent fragment · tail. A metal fragment with a small matching notch. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size. Bronze snake tail curving right, with a matching projection at its left edge.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "rectangle_half"
+    ]
+  },
+  "serpent_key": {
+    "filename": "clue-serpent-key.webp",
+    "label": "Key of the Serpent",
+    "prompt": "Single inventory item: Key of the Serpent. Two fragments joined to form a serpent-shaped key. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size. The assembled bronze snake head on the left and tail on the right, with a visible joined seam.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "rectangle_half",
+      "triangle_half"
+    ]
+  },
+  "knife": {
+    "filename": "clue-knife.webp",
+    "label": "Small utility knife",
+    "prompt": "Single inventory item: Small utility knife. A short blade borrowed from Ophelia. Not a combat weapon. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "tree_key": {
+    "filename": "clue-tree-key.webp",
+    "label": "Key of the Tree",
+    "prompt": "Single inventory item: Key of the Tree. A key with the outline of a tree. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "lion_rod": {
+    "filename": "clue-lion-rod.webp",
+    "label": "Iron Rod of Lions",
+    "prompt": "Single inventory item: Iron Rod of Lions. An iron rod bearing the symbol of a lion. Dark high-fantasy RPG painted item portrait, rich antique gold accents, warm cinematic lighting, realistic hand-painted texture, isolated centered on a dark navy background, square composition, no lettering or UI, visually distinguish from other objects. Use the reference only for the existing item portrait style and lighting; depict the specified object, never a potion. Preserve a clear silhouette at tiny inventory size.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "town_lisa": {
+    "filename": "scene-town-lisa.webp",
+    "label": "Abreheim with Lisa",
+    "group": "scenes",
+    "size": "1536x864",
+    "references": [
+      "scene-town.webp",
+      "scene-item-shop.webp"
+    ],
+    "prompt": "Edit the FIRST image only. Keep the exact Abreheim town composition, architecture, pathways, camera and all other characters unchanged. Replace the blonde potion merchant at the left outdoor stall (x 15%, y 46%) with the dark-haired blue-clad witch Lisa from the second reference, with her distinctive pointed navy hat, facial features and attire. Keep the left stall and all other hotspot landmarks in precisely their original positions. Do not copy the shop interior into town. No UI, no lettering. Match the first image painting style."
+  },
+  "alley_departed": {
+    "filename": "scene-alley-departed.webp",
+    "label": "Alley after the green-hat woman leaves",
+    "group": "scenes",
+    "size": "1536x864",
+    "references": [
+      "scene-alley.webp"
+    ],
+    "prompt": "Edit the reference painting: remove ONLY the foreground woman wearing a green hat and green cloak on the left. Fill her place naturally with the same ivy-covered stone alley wall and cobblestones. Keep the woman facing the wall, the two women on the right, small wooden door, distant mist and architecture exactly where they are. Preserve lighting and perspective. Do not introduce any new person, text or UI."
+  },
+  "map_castle": {
+    "filename": "region-map-castle.webp",
+    "label": "Abreheim region with distant castle",
+    "group": "scenes",
+    "size": "1536x864",
+    "references": [
+      "region-map.webp",
+      "scene-crossing.webp"
+    ],
+    "prompt": "Edit the FIRST map painting, preserve exact geography and screen coordinates: village west, snowy region south, forest east, northern mountains north, Crossing at center. Add a distant magnificent blue-roofed stone castle on a high rocky ridge northeast of the Crossing centered near x=68%, y=17%, in the visual style of the distant castle seen in the game. Keep paths, landscape silhouettes and existing town unchanged. Castle is a small uncharted landmark, not a new road or village. No labels, icons, UI or text. Match original painterly style and map perspective."
+  }
+}

@@ -570,8 +570,8 @@ progress::-moz-progress-bar{background:#619b6d}
 /* Battle stage and reward presentation */
 .rpg-page .battle-scene{display:grid;grid-template-columns:minmax(150px,18%) minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:0;min-height:0;background:#101a25;isolation:isolate;overflow:hidden}
 .rpg-page .battle-scene .scene-top{grid-column:1/-1;grid-row:1}
-.rpg-page .battle-stage{grid-column:2;grid-row:2;position:relative;min-width:0;background:#0a121b;display:grid;place-items:center;overflow:hidden}
-.rpg-page .battle-terrain{width:100%;height:auto;max-height:61vh;object-fit:contain;display:block;position:static;filter:none}
+.rpg-page .battle-stage{grid-column:2;grid-row:2;position:relative;min-width:0;height:clamp(250px,calc(100dvh - 345px),760px);background:#0a121b;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.rpg-page .battle-terrain{width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;display:block;position:absolute;inset:0;filter:none}.rpg-page .battle-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(24px) brightness(.42);transform:scale(1.09);z-index:-1;pointer-events:none}
 .rpg-page .battle-art-status{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 12px;margin:0;background:#101b28e8;color:#f1d09a;font-size:.82rem;border:1px solid #ac925e;border-radius:4px}
 .rpg-page .battle-actions{grid-column:1;grid-row:2/4;position:static;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:12px;border-right:1px solid #80673f;width:auto;min-width:0}
 .rpg-page .battle-actions button{width:100%;min-height:36px;text-align:left;font-size:.9rem}
@@ -597,5 +597,615 @@ progress::-moz-progress-bar{background:#619b6d}
 .rpg-page .chest-stage .chest-result figcaption{width:100%;display:grid;gap:5px;padding:12px 16px;font-size:.95rem;color:var(--text);text-align:center;background:#101d2a}
 .rpg-page .chest-stage .chest-result figcaption strong{font:600 1.35rem var(--serif);color:var(--gold)}
 @media(max-width:650px){.rpg-page .scene.world-scene[data-scene] .scene-illustration.chest-stage{min-height:300px;padding:10px}.rpg-page .scene.world-scene[data-scene] .chest-stage .treasure-discovery img,.rpg-page .scene.world-scene[data-scene] .chest-stage .chest-result img{max-height:300px}}
-@media(max-width:650px){.rpg-page .battle-scene{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto}.rpg-page .battle-stage{grid-column:1;grid-row:2}.rpg-page .battle-terrain{max-height:48vh}.rpg-page .enemy-hud.enemy-lineup{grid-column:1;grid-row:3;padding:6px;gap:5px}.rpg-page .enemy-target{width:30%;min-width:85px}.rpg-page .battle-actions{grid-column:1;grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:7px}.rpg-page .scene-caption{grid-row:5}.rpg-page .battle-art-status{font-size:.7rem}}
+@media(max-width:650px){.rpg-page .battle-scene{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto}.rpg-page .battle-stage{grid-column:1;grid-row:2}.rpg-page .battle-stage{height:auto;aspect-ratio:16/9;min-height:0}.rpg-page .enemy-hud.enemy-lineup{grid-column:1;grid-row:3;padding:6px;gap:5px}.rpg-page .enemy-target{width:30%;min-width:85px}.rpg-page .battle-actions{grid-column:1;grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:7px}.rpg-page .scene-caption{grid-row:5}.rpg-page .battle-art-status{font-size:.7rem}}
 
+
+/* Action presentation and adventure object workbench (v3.0). */
+.rpg-page .turn-card{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:7px;border:1px solid #ac925e;border-radius:6px;background:linear-gradient(145deg,#2c3c4d,#101b28);min-width:0}
+.rpg-page .turn-card img{width:44px;height:53px;object-fit:cover;border-radius:4px;border:1px solid #ae925d}
+.rpg-page .turn-card div{min-width:0;display:grid;gap:2px}.rpg-page .turn-card small,.feedback-kicker{font:600 .68rem var(--sans);text-transform:uppercase;letter-spacing:.14em;color:#e5c181}.rpg-page .turn-card strong{font:600 1.15rem var(--serif);overflow-wrap:anywhere;color:#f8e1ae}.rpg-page .turn-card span{font-size:.72rem;color:#c3ceda}
+.battle-feedback{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,3vw,34px);background:linear-gradient(180deg,#06101d73 0%,transparent 55%)}
+.battle-feedback-card{max-width:min(660px,92%);display:grid;gap:5px;text-align:center;padding:12px 24px;border:1px solid #d5b278;border-radius:7px;background:linear-gradient(135deg,#102035f7,#0b1421ed);box-shadow:0 10px 38px #0008;color:#f9e3b0}.feedback-title{font:600 clamp(1rem,2.1vw,1.55rem)/1.3 var(--serif);overflow-wrap:anywhere}.feedback-detail{font-size:.85rem;color:#d4dfeb}.feedback-detail:empty{display:none}
+.battle-feedback-card[data-kind="enemy_turn"],.battle-feedback-card[data-kind="enemy_hit"],.battle-feedback-card[data-kind="defeat"]{border-color:#e48c82;color:#ffb5a8}.battle-feedback-card[data-kind="magic"]{border-color:#91bfec;color:#c9e6ff}.battle-feedback-card[data-kind="heal"],.battle-feedback-card[data-kind="victory"],.battle-feedback-card[data-kind="reward"]{border-color:#93cba8;color:#bceac7}.battle-feedback-card[data-kind="status"]{border-color:#be9ce0;color:#e4c9ff}.battle-feedback-card[data-kind="miss"]{border-color:#a6afbd;color:#e1e4ea}
+.feedback-skip{position:absolute;bottom:12px;right:12px;pointer-events:auto;font-size:.75rem;min-height:34px;background:#0a1725e8}.feedback-count{position:absolute;bottom:20px;left:15px;color:#fff;font-size:.75rem;text-shadow:0 1px 5px #000}.presenting-battle #game-actions button:not(.feedback-skip){pointer-events:none;opacity:.68}.presenting-battle #game-actions .battle-actions{opacity:.7}.feedback-pop{animation:feedback-pop .2s ease-out}.feedback-impact .battle-terrain{animation:feedback-strike .24s ease-out}@keyframes feedback-pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}@keyframes feedback-strike{50%{filter:brightness(1.17)}}
+.adventure-toast{position:fixed;top:76px;right:16px;z-index:90;width:min(410px,calc(100vw - 32px));padding:14px 37px 14px 16px;border:1px solid #c4a56a;border-radius:8px;background:#102033f5;box-shadow:0 9px 35px #0009;color:#f4e3bf;animation:feedback-pop .2s ease-out}.adventure-toast p{margin:5px 0;font-size:.9rem;line-height:1.4}.toast-close{position:absolute;right:7px;top:7px;min-height:28px;padding:3px 8px}
+.puzzle-tools{padding:10px;border:1px solid #8e7750;border-radius:6px;background:#0e1a28;display:grid;gap:8px;margin-top:8px}.puzzle-title{display:flex;justify-content:space-between;gap:5px;color:#e4c183;font-size:.72rem;letter-spacing:.07em}.puzzle-title small{color:#b4c3d1;letter-spacing:normal}.pouch-list{display:grid;gap:5px}.pouch-list article{padding:7px 9px;border-left:2px solid #bba06a;background:#192a3a;display:grid;gap:3px}.pouch-list strong{font-size:.85rem;color:#f1d49a}.pouch-list small{font-size:.73rem;line-height:1.4;color:#c4cdd6}.puzzle-workbench{border:1px solid #647080;border-radius:5px;padding:7px;display:grid;gap:6px}.puzzle-workbench summary{cursor:pointer;color:#ecd1a2;font-size:.86rem}.puzzle-workbench label{display:grid;gap:3px;margin:6px 0;font-size:.75rem;color:#c5d0dc}.puzzle-workbench select{width:100%;min-width:0;padding:7px;color:#f1e4d1;background:#17283a;border:1px solid #a68a54;border-radius:4px}.puzzle-workbench p{font-size:.8rem;margin:5px 0;line-height:1.4}.puzzle-workbench button{width:100%;min-height:34px}
+@media(max-width:650px){.rpg-page .turn-card{grid-column:1/-1}.rpg-page .turn-card img{height:40px;width:34px}.battle-feedback{padding:9px}.battle-feedback-card{padding:7px 11px}.feedback-skip{bottom:5px;right:5px}.feedback-count{bottom:12px}.adventure-toast{top:12px}}
+@media(prefers-reduced-motion:reduce){.feedback-pop,.feedback-impact .battle-terrain,.adventure-toast{animation:none}}
+
+.rpg-page .scene.world-scene[data-scene="round_room"] .scene-illustration:has(.puzzle-map){display:grid;place-items:center;background:#101b28}
+.puzzle-map{position:relative;width:100%;aspect-ratio:1672/941;isolation:isolate}.rpg-page .scene.world-scene[data-scene="round_room"] .puzzle-map>img{width:100%;height:100%;object-fit:contain;display:block;max-width:none;box-shadow:none;border:0;border-radius:0}
+.puzzle-hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;gap:3px;min-height:0;padding:5px 8px;border:1px solid #e6c37e;border-radius:6px;background:#102134e6;color:#ffdf9a;box-shadow:0 2px 15px #000b;font-size:.85rem;white-space:nowrap}.puzzle-hotspot span{font-size:1.15rem;line-height:1}.puzzle-hotspot small{font-size:.68rem}.puzzle-hotspot:hover,.puzzle-hotspot:focus-visible{background:#e5c181;color:#172131;outline:2px solid #fff0bd}.feedback-fallen{opacity:.5}
+@media(max-width:650px){.puzzle-hotspot small{display:none}.puzzle-hotspot{padding:5px;min-width:28px;min-height:28px}}
+
+.rpg-page .battle-party{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px}.rpg-page .battle-party-member{display:grid;gap:3px;padding:6px;border:1px solid #536576;border-radius:4px;background:#0d1926;min-width:0}.rpg-page .battle-party-member.current{border-color:#d5b278}.rpg-page .battle-party-member>div:first-child{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.rpg-page .battle-party-member strong{font:600 .85rem var(--serif);color:#e9d4a9;overflow-wrap:anywhere}.rpg-page .battle-party-member small{font-size:.64rem;color:#d9b7f4}.rpg-page .battle-party-member .meter-label{display:flex;justify-content:space-between;gap:2px;font-size:.65rem;line-height:1.15;color:#d2dce5}.rpg-page .battle-party-member progress{width:100%;height:6px;min-width:0}.rpg-page .battle-party-member progress.hp{accent-color:#6dbe8a}.rpg-page .battle-party-member progress.mp{accent-color:#82b5e5}
+@media(min-width:651px) and (max-width:1050px){.rpg-page .battle-party{grid-template-columns:1fr}}
+@media(max-width:650px){.rpg-page .battle-party{grid-column:1/-1}}
+
+/* Adventure Edition: art-first battle stage and tactile inventory. */
+.rpg-page .battle-stage{height:auto;aspect-ratio:16/9;min-height:0}
+.rpg-page .battle-terrain{object-fit:cover}
+body[data-battle-art="original"] .battle-terrain{object-fit:contain}
+@media(min-width:651px){
+ body[data-battle-art="immersive"] .rpg-page .battle-scene, body.rpg-page[data-battle-art="immersive"] .battle-scene{grid-template-columns:minmax(155px,19%) minmax(0,1fr)}
+ body.rpg-page[data-battle-art="immersive"] .battle-stage{grid-column:1/-1;grid-row:2}
+ body.rpg-page[data-battle-art="immersive"] .battle-actions{grid-column:1;grid-row:2;z-index:3;align-self:start;max-height:100%;overflow:auto;background:#101b28d9;border:1px solid #80673f}
+ body.rpg-page[data-battle-art="immersive"] .enemy-hud.enemy-lineup{grid-column:1/-1}
+}
+.feedback-next{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);pointer-events:auto;background:#101b28}
+.presenting-battle #game-actions button.feedback-next{pointer-events:auto;opacity:1}
+.feedback-amount{font-size:clamp(1.2rem,4vw,2.4rem);color:#ffc0ac}.feedback-amount:empty{display:none}.feedback-amount[data-kind="heal"]{color:#bceac7}
+.adventure-settings{display:grid;gap:14px}.adventure-settings label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.adventure-settings input{width:auto}.adventure-settings select{background:#192a3a;color:#f5e1bc;padding:7px;border:1px solid #a68a54}
+.adventure-pouch{grid-column:1/-1;grid-row:auto;position:sticky;bottom:0;z-index:4;padding:8px 12px;background:#101b29f5;border-top:1px solid #957a4b;display:grid;gap:5px}
+.adventure-pouch .puzzle-title{align-items:center}.adventure-pouch button{min-height:30px}
+.pouch-instruction,.pouch-status{margin:0;font-size:.78rem;color:#d9c6a0}
+.pouch-cards{display:flex;gap:8px;overflow-x:auto;padding:3px}
+.pouch-card{position:relative;flex:0 0 106px;min-width:0}
+.pouch-object{display:grid;justify-items:center;align-content:center;gap:4px;width:100%;min-height:76px!important;padding:5px 16px 5px 5px;background:#18283a;border:1px solid #8e7750;border-radius:6px;cursor:grab;white-space:normal}
+.pouch-object strong{font-size:.72rem;line-height:1.15;text-align:center}.pouch-object[aria-pressed=true]{border-color:#ffe4a8;box-shadow:0 0 12px #f4ca7a;background:#50432d;cursor:grabbing}
+.pouch-symbol{display:block;color:#edd09a;font:2rem Georgia;line-height:1}.pouch-symbol:before{content:"◇"}
+.pouch-symbol[data-symbol=note]:before,.pouch-symbol[data-symbol=banner_rubbing]:before{content:"▤"}
+.pouch-symbol[data-symbol=cloth]:before{content:"▧"}.pouch-symbol[data-symbol=knife]:before{content:"†"}
+.pouch-symbol[data-symbol=brass_disc]:before,.pouch-symbol[data-symbol=aligned_seal]:before{content:"✺"}
+.pouch-symbol[data-symbol=rectangle_half]:before{content:"◖"}.pouch-symbol[data-symbol=triangle_half]:before{content:"◗"}
+.pouch-symbol[data-symbol=serpent_key]:before,.pouch-symbol[data-symbol=tree_key]:before{content:"⚿"}
+.pouch-symbol[data-symbol=lion_rod]:before{content:"♜"}
+.pouch-info{position:absolute;top:3px;right:3px;padding:0 4px;min-height:22px!important;font-size:.75rem}
+.rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.puzzle-map){display:grid;place-items:center;background:#101b28}
+.rpg-page .scene.world-scene[data-scene] .puzzle-map>img{width:100%;height:100%;object-fit:contain;display:block;max-width:none;box-shadow:none;border:0;border-radius:0;position:static}
+.puzzle-hotspot{background:#101b291c;border:1px solid transparent;box-shadow:none;color:transparent;min-width:36px;min-height:36px}
+.puzzle-hotspot small{display:none}.puzzle-hotspot:hover,.puzzle-hotspot:focus-visible,.show-puzzle-hotspots .puzzle-hotspot,.pouch-selected .puzzle-hotspot{background:#102134d9;color:#ffdf9a;border-color:#e6c37e}
+.puzzle-hotspot:hover small,.puzzle-hotspot:focus-visible small,.show-puzzle-hotspots .puzzle-hotspot small{display:block}
+.pouch-selected [data-puzzle-target]{cursor:crosshair}
+@media(max-width:650px){.adventure-pouch{position:sticky;bottom:0;grid-row:3}.rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .world-copy{grid-row:4}.pouch-card{flex-basis:90px}}
+
+.rpg-page .scene.world-scene[data-scene]:has(.puzzle-map){grid-template-rows:auto auto auto}
+.rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.puzzle-map){min-height:0;aspect-ratio:auto;align-content:center}
+.rpg-page .scene.world-scene[data-scene] .puzzle-map>img{max-height:none;object-fit:contain}
+@media(min-width:651px){.rpg-page .scene.world-scene[data-scene]:has(.puzzle-map) .world-copy{max-height:clamp(340px,65vh,680px)}}
+
+.adventure-pouch [hidden],.battle-feedback [hidden]{display:none!important}
+.adventure-pouch .puzzle-title button{font-size:.72rem}
+.rpg-dialog .adventure-pouch{position:static}
+
+/* v3.1.1 — scene-first layout. The art plane is a stable 16:9 coordinate space. */
+.rpg-page .scene.world-scene[data-scene]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:0;min-height:0}
+.rpg-page .scene.world-scene[data-scene] .scene-illustration,
+.rpg-page .scene.world-scene[data-scene] .scene-illustration.chest-stage,
+.rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.puzzle-map){
+ grid-column:1;grid-row:2;display:grid;place-items:center;position:relative;padding:0;min-height:0;height:auto;max-height:none;aspect-ratio:auto;background:#0b1520;overflow:hidden;isolation:isolate
+}
+.rpg-page .scene.world-scene[data-scene] .puzzle-map{width:min(100%,calc(69vh * 16 / 9));max-width:100%;aspect-ratio:16/9;position:relative;grid-area:1/1}
+.rpg-page .scene.world-scene[data-scene] .puzzle-map>img{width:100%;height:100%;object-fit:contain;display:block;position:static;max-height:none;max-width:none}
+.rpg-page .scene.world-scene[data-scene] .world-copy,
+.rpg-page .scene.world-scene[data-scene]:has(.puzzle-map) .world-copy{
+ grid-column:1;grid-row:4;display:block;padding:7px 12px;max-height:none;border:0;border-top:1px solid #6d593c;background:#111e2c
+}
+.rpg-page .scene.world-scene[data-scene] .world-copy>h2,.rpg-page .scene.world-scene[data-scene] .world-copy>p,.rpg-page .scene.world-scene[data-scene] .world-copy>.npc-badge,.rpg-page .scene.world-scene[data-scene] .world-copy>.discovery-feedback{display:none}
+.rpg-page .scene.world-scene[data-scene] .adventure-pouch{grid-column:1;grid-row:3;position:relative;bottom:auto}
+.scene-fallback>summary{cursor:pointer;color:#d9bd87;font-size:.8rem;padding:5px}
+.scene-fallback .destination-menu{display:flex;flex-flow:row wrap}
+.scene-fallback .destination-menu .destination{width:auto;flex:0 1 auto}
+.scene-quick-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.scene-nav-point{min-width:44px;min-height:44px}
+.scene-nav-point:not(.scene-exit):not(:hover):not(:focus-visible){color:#e6c77e;border-color:#a88b5355;background:#10213460}
+.scene-nav-point:not(.scene-exit) small{display:none}
+.scene-nav-point:hover small,.scene-nav-point:focus-visible small,.show-puzzle-hotspots .scene-nav-point small{display:block}
+.scene-nav-point.scene-exit{background:#102134e6;color:#ffdf9a;border-color:#e6c37e;z-index:3}
+.scene-nav-point.scene-exit small{display:block}
+.rpg-page .chest-stage .treasure-discovery,.rpg-page .chest-stage .chest-result{
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;max-height:92%;overflow:auto
+}
+.rpg-page .chest-stage .chest-result.chest-panorama{width:min(86%,850px)}
+.rpg-page .scene.world-scene[data-scene] .chest-stage .chest-result img{max-height:36vh}
+.scene-notice.adventure-toast,.scene-conversation,.victory-overlay{
+ position:absolute;z-index:6;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);
+ width:min(88%,510px);max-height:94%;overflow:auto;animation:none;
+ border:1px solid #c4a56a;border-radius:8px;background:#102033f5;box-shadow:0 9px 35px #000b;padding:16px;color:#f4e3bf
+}
+.scene-conversation{top:auto;bottom:7%;transform:translateX(-50%);width:min(83%,620px);max-height:60%}
+.scene-conversation p{margin:5px 0}
+.conversation-options{display:flex;flex-wrap:wrap;gap:6px}
+.scene-result-close{display:block;margin:10px auto 0}
+.victory-overlay{width:min(88%,590px);padding:16px 22px}
+.victory-card>h2{font-size:2rem;color:#ffe1a0;margin:4px 0}
+.victory-gil{color:#f4d296;font-weight:bold}
+.victory-hero{display:grid;grid-template-columns:52px 1fr;gap:10px;margin:12px 0;align-items:center}
+.victory-hero img{width:52px;height:66px;object-fit:cover;border:1px solid #a68a54;border-radius:4px}
+.victory-hero p{margin:3px 0}.victory-hero small{font-size:.75rem}
+.victory-xp{background:#08111c;height:9px;border-radius:8px;overflow:hidden}
+.victory-xp span{display:block;height:100%;background:linear-gradient(90deg,#ac7937,#ffe1a0)}
+.level-up{display:block;color:#ffdf8b;font-size:.85rem;font-weight:bold}
+.castle-landmark{position:absolute;left:68%;top:17%;z-index:2;transform:translate(-50%,-50%);background:#102134d9;color:#ffe1a0;border:1px dashed #c4a56a;padding:5px 8px;border-radius:5px;font-size:.8rem;text-align:center;pointer-events:none}
+.castle-landmark small{display:block;font-size:.65rem}
+.hero-selector button span{display:grid;gap:5px;text-align:left}.hero-selector button small{display:block;font-size:.72rem;color:#c9d5df}
+.scene-enter{animation:none!important}
+@media(max-width:650px){.rpg-page .scene.world-scene[data-scene] .puzzle-map{width:100%}.scene-notice.adventure-toast,.victory-overlay{width:94%;padding:8px;max-height:96%}.victory-card>h2{font-size:1.3rem}.victory-hero{grid-template-columns:30px 1fr;margin:5px 0}.victory-hero img{width:30px;height:40px}.scene-nav-point{min-width:30px;min-height:30px}.scene-conversation{max-height:85%;bottom:3%;padding:7px}.scene-conversation button{font-size:.75rem}.castle-landmark{font-size:.62rem}.castle-landmark small{display:none}}
+.pouch-art{width:62px;height:62px;object-fit:contain;border-radius:4px;pointer-events:none}
+
+/* 3.1.2: all primary responses live in the scene. */
+.rpg-page .scene.world-scene[data-scene] .puzzle-map{width:min(100%,calc(61vh * 16 / 9))}
+.scene-conversation{top:auto;bottom:5%;max-height:82%;z-index:8;overscroll-behavior:contain}
+.scene-conversation .conversation-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.scene-conversation .conversation-options button{min-height:38px;white-space:normal}
+.scene-action-overlay{width:min(86%,680px);padding:10px 14px;bottom:3%}
+.scene-action-overlay .eyebrow{margin:0 0 4px}
+.scene-nav-point.scene-exit{min-width:72px}
+.rpg-page .scene.world-scene[data-scene] .adventure-pouch{padding:5px 10px;gap:3px}
+.pouch-card{flex-basis:94px}.pouch-object{min-height:65px!important}
+.pouch-art{width:58px;height:58px}
+@media(max-width:650px){
+ .rpg-page .scene.world-scene[data-scene] .puzzle-map{width:100%}
+ .scene-conversation{max-height:94%;bottom:2%;padding:7px;overflow:auto}
+ .scene-conversation .conversation-options{gap:4px;margin-top:4px}
+ .scene-conversation .conversation-options button{min-height:30px;font-size:.73rem}
+}
+
+/* 3.1.3 - scene-only interaction, collection and reward polish */
+.rpg-page .scene.world-scene[data-scene]{grid-template-rows:auto auto auto}
+.rpg-page .scene.world-scene[data-scene] .adventure-pouch{padding:10px 14px;gap:6px;min-width:0}
+.pouch-cards{gap:10px;padding:5px 3px 8px;align-items:stretch}
+.pouch-card{flex:0 0 124px;display:flex}
+.pouch-object{min-height:145px!important;padding:7px;gap:5px;align-content:start}
+.pouch-art{width:98px;height:98px;object-fit:contain}
+.pouch-object strong{font:600 .85rem/1.2 var(--serif);overflow-wrap:anywhere}
+.pouch-info{z-index:1;background:#122235e8;border:1px solid #ad8b54}
+.pouch-controls{display:flex;gap:8px;flex-wrap:wrap}
+.rpg-dialog .pouch-cards{flex-wrap:wrap;overflow:visible}
+.rpg-dialog .adventure-pouch{border-top:1px solid #927748;margin-top:12px;padding:12px 0}
+.scene-nav-point[data-open-panel="catalogue-panel"]{background:#102134ad;color:#ffe1a0;border-color:#c4a56a;min-width:56px}
+.scene-nav-point[data-open-panel="catalogue-panel"] small{display:block}
+.scene-action-overlay{max-height:42%;overflow:auto}
+.rpg-page .chest-stage .chest-result{width:min(90%,960px)}
+.rpg-page .scene.world-scene[data-scene] .chest-stage .chest-result img,
+.rpg-page .scene.world-scene[data-scene] .chest-stage .chest-result.chest-panorama img{max-height:min(46vh,510px);width:100%;object-fit:contain}
+.discovery-reward{position:absolute;z-index:10;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90%,680px);max-height:96%;overflow:auto;text-align:center;padding:18px;border:1px solid #c8a265;border-radius:10px;background:#102033fa;box-shadow:0 10px 35px #000b}
+.discovery-reward h2{color:#ffe0a2;margin:5px 0 10px}
+.reward-items{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.reward-item{flex:1 1 155px;max-width:290px;display:grid;justify-items:center;gap:6px}
+.reward-item img{width:min(100%,250px);max-height:30vh;object-fit:contain;border-radius:8px}
+.reward-item p{margin:0;font-size:.86rem}
+.reward-icon{font-size:3rem;color:#ddba78}
+.discovery-reward>small{display:block;margin-top:7px}
+.inventory-discovery{position:relative;transform:none;top:auto;left:auto;width:100%;max-height:none;box-shadow:none;margin-bottom:12px}
+.victory-wallet{border:1px solid #7d693f;border-radius:7px;padding:9px 13px;background:#0b1826;margin:8px 0 12px}
+.victory-wallet small{color:#cfb47d}
+.gil-equation{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.gil-equation strong,.gil-total{color:#f9d48b}
+.gil-total{display:block;font:600 1.5rem var(--serif);text-align:right;font-variant-numeric:tabular-nums}
+.clue-notebook{margin:14px 0;display:grid;gap:8px}
+.clue-notebook h3{margin:0 0 4px;color:#edcf97}
+.clue-entry{border:1px solid #6f6045;border-left:3px solid #c5a36d;border-radius:5px;background:#152536;padding:10px 12px}
+.clue-entry small,.clue-entry strong{display:block}.clue-entry small{color:#c6af82}.clue-entry strong{font-size:1rem;margin-top:3px}.clue-entry p{margin:5px 0;line-height:1.45}
+.map-milestones span{display:inline-block;margin:3px 10px 3px 0;color:#a8d7b4}
+.castle-landmark.castle-painted{left:82%;top:16%}
+.save-manager .slot-list{margin-top:16px}
+.delete-summary,.danger-button{color:#ffc1b5}
+.danger-button{border-color:#b87870;background:#4b282c}
+@media(max-width:650px){.pouch-card{flex-basis:102px}.pouch-art{width:76px;height:76px}.pouch-object{min-height:119px!important}.pouch-object strong{font-size:.77rem}.discovery-reward{padding:8px;width:96%}.reward-item img{max-height:18vh}.reward-item{flex-basis:95px}.victory-wallet{padding:4px 8px}.gil-total{font-size:1.1rem}}
+
+/* v4: visual minigames and Chapter I ending. */
+.scene-challenge,.chapter-ending{position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,520px);max-height:96%;overflow:auto;background:#102033f5;border:1px solid #c4a56a;border-radius:10px;padding:12px 20px;text-align:center;box-shadow:0 10px 35px #000b}
+.scene-challenge .ttt-board{margin:8px auto;max-width:min(100%,240px)}
+.scene-challenge .conversation-options{justify-content:center}
+.scene-challenge p{margin:5px 0}
+.scene-challenge h2,.chapter-ending h2{color:#ffdfa0;margin:6px 0}
+.box-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lock-box{border:1px solid #927748;border-radius:8px;padding:10px;display:grid;align-content:start;gap:8px}
+.lock-box img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}
+.lock-box summary{cursor:pointer;list-style:none;color:#f5d399}
+.lock-box summary span{display:block;text-align:center;padding:8px;border:1px solid #c4a56a;border-radius:4px}
+.lock-box input{width:100%;margin:7px 0}
+.lock-box h3{margin:0}
+.scene-nav-point[data-action*="chapter1"] small{display:block}
+@media(max-width:650px){.scene-challenge{padding:5px;max-height:100%}.scene-challenge .ttt-board{max-width:125px}.scene-challenge .cell{min-height:26px;font-size:1.2rem}.scene-challenge h2{font-size:1rem}.scene-challenge p{font-size:.7rem}.scene-challenge .conversation-options button{font-size:.7rem}.chapter-ending{font-size:.75rem;padding:6px}.box-gallery{grid-template-columns:1fr}}
+
+.chapter-trial{position:absolute;z-index:5;left:50%;top:3%;transform:translateX(-50%);width:min(90%,560px);padding:8px 12px;border:1px solid #c4a56a;border-radius:6px;background:#102033ef;display:grid;gap:4px;text-align:center;color:#e8d5b5}
+.chapter-trial strong{color:#ffdfa0}.chapter-trial small{font-size:.77rem}
+.scene-nav-point.chapter-point{background:#102134e6;color:#ffdf9a;border-color:#c4a56a}
+.scene-nav-point.chapter-point small{display:block}
+.scene-challenge .ttt-board .cell{font-size:clamp(1.2rem,4vh,2.7rem);padding:0}
+.scene-challenge{left:58%}
+@media(max-width:650px){.scene-challenge{left:50%}.scene-challenge .ttt-board{gap:3px;padding:4px}.chapter-trial{font-size:.7rem;padding:3px}.chapter-trial small{font-size:.62rem}.scene-nav-point.chapter-point small{font-size:.63rem}}
+
+/* v4.0.2 — viewport-first layout. The exit rail is outside all scene overlays. */
+.rpg-page { --ls-safe-top:env(safe-area-inset-top,0px); --ls-safe-bottom:env(safe-area-inset-bottom,0px); }
+.rpg-page .game-shell { width:100%; max-width:none; min-width:0; }
+.rpg-page .scene-top { height:auto; min-height:32px; flex-wrap:wrap; gap:4px 10px; padding:3px 8px; }
+.scene-exit-rail { display:flex; flex:0 1 auto; gap:5px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+.scene-exit-rail:empty { display:none; }
+.scene-exit-rail button { min-height:32px; padding:3px 9px; font-size:.8rem; letter-spacing:0; background:#24364a; border-color:#c4a56a; color:#ffe2ab; }
+.rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane) {
+ display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; align-items:stretch; justify-items:stretch; align-content:stretch; min-width:0; min-height:0;
+}
+.scene-art-plane { position:relative; isolation:isolate; display:grid; place-items:center; min-width:0; min-height:0; container-type:size; overflow:hidden; }
+.rpg-page .scene.world-scene[data-scene] .scene-art-plane .puzzle-map { width:min(100cqw,calc(100cqh * 16 / 9)); max-width:100%; height:auto; aspect-ratio:16/9; min-height:0; }
+.scene-context { min-width:0; min-height:0; display:flex; flex-direction:column; gap:4px; background:#101f30; overflow:auto; overscroll-behavior:contain; }
+.scene-context:empty { display:none; }
+.rpg-page .scene-context .scene-conversation,.rpg-page .scene-context .chapter-trial { position:static; transform:none; width:100%; max-height:none; overflow:visible; margin:0; padding:8px 12px; border:0; border-top:1px solid #80673f; border-radius:0; box-shadow:none; background:transparent; text-align:left; }
+.scene-context .conversation-options { margin-top:4px; gap:5px; }
+.scene-context .conversation-options button { min-height:36px; padding:5px 10px; }
+.scene-context .chapter-trial { font-size:.84rem; }
+.scene-context .scene-conversation p { margin:2px 0; }
+.rpg-page .scene-art-plane .victory-overlay,.rpg-page .scene-art-plane .discovery-reward,.rpg-page .scene-art-plane .chest-result,.rpg-page .scene-art-plane .scene-challenge,.rpg-page .scene-art-plane .chapter-ending,.rpg-page .scene-art-plane .scene-notice {
+ box-sizing:border-box; top:50%; left:50%; transform:translate(-50%,-50%); max-height:calc(100% - 12px); max-width:calc(100% - 12px); margin:0; overscroll-behavior:contain;
+}
+.rpg-page .scene-art-plane .victory-overlay { width:min(780px,94%); display:flex; flex-direction:column; overflow:hidden; padding:clamp(7px,2cqh,20px); }
+.victory-card { display:flex; flex-direction:column; min-height:0; gap:5px; }
+.victory-card>p,.victory-card>h2,.victory-body>p { margin:0; }
+.victory-card>h2 { font-size:clamp(1.25rem,6cqh,2rem); }
+.victory-body,.discovery-body { min-height:0; overflow:auto; overscroll-behavior:contain; }
+.victory-wallet { margin:4px 0 7px; padding:5px 9px; }
+.victory-heroes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
+.victory-hero { margin:3px 0; grid-template-columns:40px minmax(0,1fr); gap:7px; }
+.victory-hero img { width:40px; height:50px; }
+.victory-hero p { font-size:.82rem; }
+.victory-card>button,.discovery-reward>button { flex-shrink:0; align-self:center; min-height:40px; }
+.rpg-page .scene-art-plane .discovery-reward:not(.inventory-discovery) { display:flex; flex-direction:column; align-items:stretch; gap:4px; overflow:hidden; padding:clamp(7px,2cqh,18px); }
+.discovery-reward h2,.discovery-reward>p,.discovery-reward>small { margin:0; }
+.discovery-reward h2 { font-size:clamp(1.1rem,5cqh,1.8rem); }
+.scene-art-plane .reward-item img { max-height:min(34cqh,250px); width:auto; max-width:100%; }
+.scene-art-plane .reward-item { flex:1 1 105px; }
+.scene-art-plane .reward-items { gap:8px; }
+.rpg-page .scene-art-plane .chest-result { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:4px; width:min(92%,960px); padding:7px; overflow:hidden; }
+.rpg-page .scene.world-scene[data-scene] .scene-art-plane .chest-result img { width:100%; height:100%; min-height:0; max-height:55cqh; object-fit:contain; }
+.scene-art-plane .chest-result figcaption { display:grid; gap:4px; padding:4px; min-height:0; }
+.scene-art-plane .chest-result figcaption span { overflow:auto; }
+.scene-art-plane .chest-result figcaption button { margin:0 auto; min-height:40px; }
+.rpg-page .scene-art-plane .treasure-discovery { max-height:calc(100% - 12px); max-width:92%; display:grid; grid-template-rows:minmax(0,1fr) auto auto; overflow:hidden; }
+.rpg-page .scene-art-plane .treasure-discovery img { width:auto; max-width:100%; max-height:54cqh; height:auto; object-fit:contain; margin:auto; }
+.rpg-dialog[open] { display:flex; flex-direction:column; max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); overflow:hidden; }
+.rpg-dialog .rpg-dialog-heading { flex:none; position:static; padding:7px 12px; }
+.rpg-dialog .rpg-dialog-content { flex:1 1 auto; min-height:0; max-height:none; overflow:auto; overscroll-behavior:contain; }
+.rpg-dialog .rpg-dialog-heading button { min-height:40px; min-width:40px; }
+.character-sheet[open] { max-height:calc(100dvh - 16px); overscroll-behavior:contain; }
+.character-sheet .sheet-header { position:sticky; top:-14px; z-index:4; background:#142334; padding:6px; }
+.character-sheet .sheet-header h2 { font-size:1.35rem; margin:0; }
+.rpg-dialog .world-map { width:min(100%,calc((100dvh - 155px) * 16 / 9)); margin-inline:auto; }
+.rpg-dialog .lock-box img { max-height:min(32dvh,280px); }
+.music-status { display:flex; justify-content:space-between; gap:12px; font-size:.8rem; color:#e4c78c; }
+@media (min-width:651px) {
+ body.rpg-page:has(.game-shell) { height:100dvh; min-height:0; overflow:hidden; }
+ .rpg-page .container:has(.game-shell) { height:100dvh; min-height:0; margin:0 auto; padding:var(--ls-safe-top) max(6px,env(safe-area-inset-right,0px)) var(--ls-safe-bottom) max(6px,env(safe-area-inset-left,0px)); }
+ .rpg-page .game-shell { height:100%; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:4px; }
+ .rpg-page .rpg-toolbar { position:relative; top:auto; margin:0; padding:5px 8px; gap:6px; }
+ .rpg-page .game-heading { margin:0 4px; min-height:12px; }
+ .rpg-page #game-actions { min-height:0; min-width:0; display:grid; margin:0; grid-template-rows:minmax(0,1fr); }
+ .rpg-page .scene.world-scene[data-scene] { height:100%; min-height:0; grid-template-rows:auto minmax(0,1fr) auto; }
+ .rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane) { max-height:none; height:100%; }
+ .scene-context { max-height:clamp(65px,18dvh,155px); }
+ .rpg-page .scene.world-scene[data-scene] .adventure-pouch { min-height:0; padding:4px 8px; gap:2px; }
+ .rpg-page .scene .pouch-instruction { font-size:.7rem; }
+ .rpg-page .scene .pouch-cards { padding:2px; gap:6px; }
+ .rpg-page .scene .pouch-card { flex-basis:102px; }
+ .rpg-page .scene .pouch-object { min-height:0!important; padding:4px; }
+ .rpg-page .scene .pouch-art { width:clamp(42px,8.5dvh,86px); height:clamp(42px,8.5dvh,86px); }
+ .rpg-page .scene .pouch-object strong { font-size:.73rem; }
+ .rpg-page .compact-hud { margin:0; min-height:0; max-height:104px; overflow:hidden; }
+ .rpg-page .compact-hud .hero,.rpg-page .compact-hud .log,.rpg-page .compact-hud .mini-map { min-height:0; max-height:104px; }
+ .rpg-page .compact-hud .hero-detail,.rpg-page .compact-hud .hero-hint { display:none; }
+ .rpg-page .battle-scene { height:100%; grid-template-rows:auto minmax(0,1fr) auto auto; min-height:0; }
+ .rpg-page .battle-stage { height:100%; min-height:0; aspect-ratio:auto; }
+ .rpg-page .battle-actions { min-height:0; overflow:auto; overscroll-behavior:contain; padding:7px; }
+ .rpg-page .battle-actions button { min-height:36px; padding:4px 7px; }
+ .rpg-page .enemy-hud.enemy-lineup { padding:4px; gap:4px; }
+ .rpg-page .scene-caption { margin:2px 4px; padding:3px 6px; font-size:.78rem; }
+}
+@media (min-width:651px) and (max-height:600px) {
+ .rpg-page .game-shell { grid-template-rows:auto minmax(0,1fr); gap:2px; }
+ .rpg-page .game-heading,.rpg-page .compact-hud { display:none; }
+ .rpg-page .rpg-toolbar { flex-wrap:nowrap; padding:2px 5px; }
+ .rpg-page .rpg-brand { font-size:1rem; gap:3px; white-space:nowrap; }
+ .rpg-page .rpg-brand small,.rpg-page .rpg-brand .brand-crystal { display:none; }
+ .rpg-page .rpg-nav { display:flex; flex-wrap:nowrap; overflow-x:auto; min-width:0; gap:3px; }
+ .rpg-page .rpg-nav button { flex:none; min-height:36px; font-size:.76rem; padding:3px 7px; }
+ .rpg-page .rpg-toolbar .meta { flex:none; margin:0; }
+ .rpg-page .rpg-toolbar .meta>span,.rpg-page .rpg-toolbar .volume-control { display:none; }
+ .rpg-page .rpg-toolbar #audio-toggle { font-size:.7rem; padding:3px 5px; min-height:36px; }
+ .rpg-page .scene-top { min-height:26px; padding:2px 5px; font-size:.64rem; }
+ .rpg-page .scene-top>.eyebrow { display:none; }
+ .scene-exit-rail button { min-height:36px; font-size:.73rem; }
+ .rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-context:not(:empty)) { grid-template-columns:minmax(0,1fr) minmax(130px,26%); grid-template-rows:minmax(0,1fr); }
+ .scene-context { max-height:none; border-left:1px solid #80673f; }
+ .rpg-page .scene-context .scene-conversation,.rpg-page .scene-context .chapter-trial { padding:5px; font-size:.73rem; }
+ .scene-context .conversation-options button { min-height:40px; font-size:.73rem; width:100%; }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) { grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr) 112px; }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .scene-top { grid-column:1/-1; }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .adventure-pouch { grid-column:2; grid-row:2; overflow:auto; align-content:start; border-left:1px solid #80673f; border-top:0; padding:3px; }
+ .rpg-page .scene .puzzle-title { flex-direction:column; align-items:stretch; font-size:.58rem; gap:2px; }
+ .rpg-page .scene .pouch-instruction { display:none; }
+ .rpg-page .scene .pouch-cards { display:flex; flex-direction:column; overflow:visible; gap:4px; }
+ .rpg-page .scene .pouch-card { flex:0 0 auto; }
+ .rpg-page .scene .pouch-art { width:43px; height:43px; }
+ .rpg-page .scene .pouch-object { min-height:64px!important; }
+ .rpg-page .scene .pouch-info { min-width:28px; min-height:28px!important; }
+ .rpg-page .scene .pouch-status { font-size:.68rem; }
+ .rpg-page .scene .puzzle-hotspot { min-width:42px; min-height:42px; padding:3px; }
+ .rpg-page .scene .puzzle-hotspot small { font-size:.64rem; max-width:110px; white-space:normal; }
+ .rpg-page .scene .scene-nav-point small { display:block; }
+ .rpg-page .scene-art-plane .victory-overlay,.rpg-page .scene-art-plane .discovery-reward { padding:6px 9px; font-size:.76rem; }
+ .victory-card>h2 { font-size:1.12rem; }
+ .victory-card { gap:3px; }
+ .victory-wallet { margin:2px 0; padding:3px 6px; display:flex; align-items:center; justify-content:space-between; gap:5px; }
+ .gil-total { font-size:1rem; }
+ .victory-hero { grid-template-columns:28px 1fr; gap:4px; }
+ .victory-hero img { width:28px;height:36px; }
+ .victory-hero p,.victory-hero small { font-size:.67rem; }
+ .victory-card>button,.discovery-reward>button { min-height:36px; font-size:.8rem; padding:4px 9px; }
+ .rpg-page .scene-art-plane .chest-result { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); align-items:center; }
+ .rpg-page .scene.world-scene[data-scene] .scene-art-plane .chest-result img { max-height:84cqh; }
+ .scene-art-plane .chest-result figcaption { font-size:.75rem; }
+ .scene-art-plane .reward-item img { max-height:31cqh; }
+ .rpg-page .battle-scene { grid-template-columns:minmax(150px,27%) minmax(0,1fr); }
+ body.rpg-page[data-battle-art="immersive"] .battle-scene { grid-template-columns:minmax(150px,27%) minmax(0,1fr); }
+ .rpg-page .battle-party { grid-template-columns:1fr 1fr; }
+ .rpg-page .battle-actions .turn-card { padding:3px; }
+ .rpg-page .battle-actions button { min-height:38px; font-size:.78rem; }
+ .rpg-page .enemy-target { min-width:80px; padding:4px; }
+ .rpg-page .enemy-label strong { font-size:.8rem; }
+ .rpg-page .enemy-label small { font-size:.63rem; }
+ .scene-challenge { padding:5px 8px; width:min(94%,650px); font-size:.72rem; }
+ .scene-challenge .ttt-board { max-width:min(36cqh,150px); margin:3px auto; padding:3px; gap:3px; }
+ .scene-challenge .ttt-board .cell { min-height:0; aspect-ratio:1; font-size:1rem; }
+ .scene-challenge h2,.scene-challenge p { margin:2px 0; }
+ .scene-challenge .conversation-options button { min-height:34px; padding:3px 6px; }
+}
+@media (max-width:650px) {
+ .rpg-page .scene.world-scene[data-scene] .scene-art-plane { min-height:clamp(270px,48dvh,520px); }
+ .rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane) { grid-template-rows:auto auto; }
+ .scene-context { max-height:none; }
+ .victory-heroes { grid-template-columns:1fr; gap:3px; }
+ .rpg-page .scene-art-plane .victory-overlay { padding:7px; }
+ .rpg-page .scene .pouch-card { flex-basis:92px; }
+ .rpg-page .scene .pouch-art { width:65px; height:65px; }
+ .rpg-page .scene .pouch-object { min-height:100px!important; }
+ .rpg-page .scene .scene-nav-point { min-width:44px; min-height:44px; }
+}
+@media (pointer:coarse) {
+ .scene-exit-rail button,.scene-context .conversation-options button { min-height:44px; }
+ .puzzle-hotspot { min-width:44px; min-height:44px; touch-action:manipulation; }
+ .puzzle-hotspot:not(.scene-nav-point):not([data-puzzle-target]) { touch-action:manipulation; }
+}
+
+/* Explicit row sizing avoids legacy grid auto-track expansion. */
+.rpg-page .scene-art-plane .chest-result,.rpg-page .scene-art-plane .treasure-discovery { position:absolute; }
+.rpg-page .scene-art-plane { grid-template: minmax(0,1fr) / minmax(0,1fr); }
+.rpg-page .scene-art-plane .puzzle-map { align-self:center; justify-self:center; }
+.rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane) { grid-row:2; grid-column:1; align-self:stretch; }
+@media (min-width:651px) {
+ .rpg-page .game-shell { grid-template-rows:max-content max-content minmax(0,1fr) max-content; }
+ .rpg-page .scene.world-scene[data-scene]:has(.scene-art-plane) { grid-template-rows:max-content minmax(0,1fr) max-content; }
+ .rpg-page .scene.world-scene[data-scene] .adventure-pouch { grid-template-rows:max-content max-content max-content max-content max-content; align-content:start; }
+ .rpg-page .scene .puzzle-title { min-height:0; }
+ .rpg-page .scene .pouch-instruction,.rpg-page .scene .pouch-status { line-height:1.2; }
+ .rpg-page .scene .pouch-controls:has(>button:not([hidden])) { display:flex; }
+ .rpg-page .scene .pouch-controls:not(:has(>button:not([hidden]))),.rpg-page .scene .pouch-status:empty { display:none; }
+}
+@media (min-width:651px) and (max-height:600px) {
+ .rpg-page .game-shell { grid-template-rows:max-content minmax(0,1fr); }
+ .rpg-page .scene.world-scene[data-scene]:has(.scene-art-plane) { grid-template-rows:max-content minmax(0,1fr); }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .adventure-pouch { grid-template-rows:max-content max-content max-content max-content max-content; }
+}
+
+/* Keep discovery cards compact; dedicate horizontal space to the illustration. */
+.scene-art-plane .reward-item { grid-template-columns:auto minmax(0,1fr); align-items:center; justify-items:start; text-align:left; }
+.scene-art-plane .reward-item img,.scene-art-plane .reward-item .reward-icon { grid-row:1 / span 2; }
+.scene-art-plane .reward-item img { max-height:min(32cqh,225px); max-width:min(28cqw,225px); }
+.scene-art-plane .reward-item p { font-size:.78rem; }
+.scene-art-plane .discovery-body>p { margin:4px 0; }
+.scene-art-plane .reward-item { max-width:100%; min-width:0; }
+@media (min-width:1000px) and (min-height:601px) and (max-height:850px) {
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) { grid-template-columns:minmax(0,1fr) 145px; grid-template-rows:max-content minmax(0,1fr); }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .scene-top { grid-column:1/-1; }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .adventure-pouch { grid-column:2; grid-row:2; overflow:auto; align-content:start; border-left:1px solid #80673f; border-top:0; padding:6px; }
+ .rpg-page .scene .puzzle-title { flex-direction:column; align-items:stretch; }
+ .rpg-page .scene .pouch-cards { flex-direction:column; overflow:visible; }
+ .rpg-page .scene .pouch-card { flex:0 0 auto; }
+ .rpg-page .scene .pouch-art { width:78px; height:78px; }
+ .rpg-page .scene .pouch-object { min-height:100px!important; }
+ .rpg-page .compact-hud { max-height:86px; }
+ .rpg-page .compact-hud .hero,.rpg-page .compact-hud .log,.rpg-page .compact-hud .mini-map { max-height:86px; }
+}
+@media (pointer:coarse) {
+ .puzzle-hotspot[data-puzzle-target]:not(:hover):not(:focus-visible) { color:#ffdf9a; border-color:#c4a56a88; background:#10213470; }
+ .show-puzzle-hotspots .puzzle-hotspot[data-puzzle-target] small { display:block; }
+}
+@media (min-width:651px) {
+ .rpg-page .scene-art-plane .victory-overlay { max-height:calc(100% - 8px); }
+}
+
+/* v4.0.3: cinematic dialogue returns. Rail stays outside the scene stacking context. */
+.rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane) {
+ position:relative; isolation:isolate; display:grid;
+ grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr);
+}
+.rpg-page .scene-context {
+ position:absolute; inset:auto 0 0; z-index:6; max-height:72%;
+ display:flex; flex-direction:column; align-items:center; gap:5px;
+ padding:0 6px 8px; background:transparent; border:0; pointer-events:none; overflow:visible;
+}
+.rpg-page .scene-context:empty {display:none}
+.rpg-page .scene-context .scene-conversation,
+.rpg-page .scene-context .chapter-trial {
+ pointer-events:auto; position:static; transform:none; width:min(94%,690px);
+ max-height: min(45dvh,240px); overflow:auto; margin:0; padding:10px 14px;
+ border:1px solid #c4a56a; border-radius:8px; box-shadow:0 8px 26px #0009;
+ background:linear-gradient(145deg,#172b40f5,#0d1d2ff5); text-align:left;
+ overscroll-behavior:contain;
+}
+.rpg-page .scene-context .chapter-trial {max-height:90px; font-size:.78rem}
+.rpg-page .scene-context .scene-conversation .conversation-options {gap:6px; justify-content:flex-start}
+.rpg-page .scene-context .conversation-options button {width:auto; min-height:38px; white-space:normal}
+.rpg-page .scene-exit-rail {position:relative; z-index:12}
+.rpg-page .scene-art-plane {isolation:auto}
+.rpg-page .scene-art-plane .victory-overlay,
+.rpg-page .scene-art-plane .discovery-reward,
+.rpg-page .scene-art-plane .chest-result,
+.rpg-page .scene-art-plane .scene-challenge,
+.rpg-page .scene-art-plane .chapter-ending,
+.rpg-page .scene-art-plane .scene-notice {z-index:10}
+.rpg-page .scene-illustration:has(.victory-overlay,.chest-result:not([hidden]),.discovery-reward:not([hidden]),.scene-challenge,.chapter-ending) .scene-context {visibility:hidden}
+.rpg-page .scene-art-plane .puzzle-map {z-index:1}
+.rpg-page .scene-art-plane .treasure-discovery {z-index:8}
+@media(min-width:1000px) and (min-height:601px){
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) {grid-template-columns:minmax(0,1fr);grid-template-rows:max-content minmax(0,1fr) max-content}
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .adventure-pouch {grid-column:1;grid-row:3; border-left:0;border-top:1px solid #80673f; padding:3px 8px;overflow:hidden}
+ .rpg-page .scene .puzzle-title {flex-direction:row;align-items:center}
+ .rpg-page .scene .pouch-instruction {display:none}
+ .rpg-page .scene .pouch-cards {flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px}
+ .rpg-page .scene .pouch-card {flex:0 0 92px}
+ .rpg-page .scene .pouch-art {width:clamp(43px,7dvh,72px);height:clamp(43px,7dvh,72px)}
+ .rpg-page .scene .pouch-object {min-height:0!important}
+ .rpg-page .compact-hud {max-height:80px}
+}
+@media (min-width:651px) {
+ .rpg-page .game-shell:has(.battle-scene) {grid-template-rows:max-content max-content minmax(0,1fr)}
+ .rpg-page .game-shell:has(.battle-scene) .compact-hud {display:none}
+ .rpg-page .battle-stage {container-type:size}
+ /* Use complete composition in very wide battle stages, with blurred existing backdrop. */
+ @container (min-aspect-ratio: 21/10) {
+  body.rpg-page:not([data-battle-art="immersive"]) .battle-stage .battle-terrain {object-fit:contain}
+ }
+}
+@media (min-width:651px) and (max-height:600px){
+ .rpg-page .game-shell:has(.battle-scene) {grid-template-rows:max-content minmax(0,1fr)}
+ .rpg-page .scene-context {padding:0 4px 4px;max-height:85%}
+ .rpg-page .scene-context .scene-conversation {width:min(97%,630px);padding:5px 8px;max-height:60dvh;font-size:.75rem}
+ .rpg-page .scene-context .conversation-options button {min-height:42px;font-size:.72rem}
+}
+@media(max-width:650px){
+ .rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane) {grid-template-rows:auto}
+ .rpg-page .scene-context .scene-conversation {max-height:180px;padding:7px}
+}
+@media(pointer:coarse){.rpg-page .scene-context .conversation-options button {min-height:44px}}
+
+.rpg-page .scene-art-plane>.scene-ambient {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.42);transform:scale(1.05);z-index:0;pointer-events:none}
+.rpg-page .scene-context[hidden] {display:none!important}
+.rpg-page .scene-dialogue-toggle {min-height:32px;font-size:.73rem;letter-spacing:0;padding:3px 8px;white-space:nowrap;margin-left:auto}
+.rpg-page .scene-dialogue-toggle+.scene-exit-rail {margin-left:0}
+.rpg-page .scene-context:has(.chapter-trial):not(:has(.scene-conversation)) {inset:0 0 auto;padding:5px 6px 0}
+@media(pointer:coarse){.rpg-page .scene-dialogue-toggle{min-height:44px}}
+
+/* v4.0.4 — fill-first artwork; the hotspot coordinate plane travels with the painting.
+   Portrait defaults to an uncropped view. The optional full-painting toggle works
+   in either orientation; no independent stretching of the hotspot coordinate system. */
+.rpg-page .scene.world-scene[data-scene] .scene-art-plane .puzzle-map {
+ position:absolute; inset:auto; left:50%; top:50%; transform:translate(-50%,-50%);
+ width:max(100cqw,calc(100cqh * var(--painting-ratio,1.7777778))); max-width:none; height:auto;
+ aspect-ratio:var(--painting-ratio,1.7777778); grid-area:auto;
+}
+.rpg-page .scene.world-scene[data-scene] .scene-art-plane .puzzle-map>img {
+ width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;
+}
+.rpg-page .scene-art-plane>.scene-ambient {inset:0;max-width:none;max-height:none;}
+.rpg-page .scene-art-plane .puzzle-hotspot {
+ left:var(--framed-x,clamp(calc((100% - 100cqw)/2 + 23px),var(--x),calc((100% + 100cqw)/2 - 23px)));
+ top:var(--framed-y,clamp(calc((100% - 100cqh)/2 + 23px),var(--y),calc((100% + 100cqh)/2 - 23px)));
+}
+.rpg-page .scene-art-plane .puzzle-hotspot.framing-edge {
+ background:#132538e8;border-color:#d6b77c;opacity:1;color:#ffe1a3;
+}
+.rpg-page .scene-art-plane .puzzle-hotspot.framing-edge small {display:block;max-width:118px;white-space:normal;}
+.rpg-page .scene-art-plane .puzzle-hotspot.framing-edge>span::after {content:" ↗";font-size:.72em}
+.rpg-page[data-scene-framing="original"] .scene.world-scene[data-scene] .scene-art-plane .puzzle-map {
+ width:min(100cqw,calc(100cqh * var(--painting-ratio,1.7777778)));max-width:100%;
+}
+.rpg-page[data-scene-framing="original"] .scene-art-plane .puzzle-hotspot {left:var(--framed-x,var(--x));top:var(--framed-y,var(--y));}
+.rpg-page .scene-framing-toggle {min-height:32px;font-size:.73rem;letter-spacing:0;padding:3px 8px;white-space:nowrap;margin-left:auto}
+.rpg-page .scene-framing-toggle+.scene-dialogue-toggle,.rpg-page .scene-framing-toggle+.scene-exit-rail {margin-left:0}
+/* Cinematic means fill. Original is explicitly letterboxed, never forced by aspect ratio. */
+.rpg-page .battle-stage .battle-terrain,
+body.rpg-page[data-battle-art="cinematic"] .battle-stage .battle-terrain,
+body.rpg-page[data-battle-art="immersive"] .battle-stage .battle-terrain {object-fit:cover;}
+body.rpg-page[data-battle-art="original"] .battle-stage .battle-terrain {object-fit:contain;}
+/* More space for the actual painting: use a useful two-column pouch on wide
+   desktop screens instead of a tall empty horizontal strip. */
+@media(min-width:1000px) and (min-height:601px) {
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) {
+  grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:max-content minmax(0,1fr);
+ }
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .scene-top {grid-column:1/-1}
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) .adventure-pouch {
+  grid-column:2;grid-row:2;min-height:0;overflow:auto;align-content:start;
+  border-top:0;border-left:1px solid #80673f;padding:6px;gap:4px;
+ }
+ .rpg-page .scene .puzzle-title {flex-direction:column;align-items:stretch}
+ .rpg-page .scene .pouch-cards {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible;padding:2px;}
+ .rpg-page .scene .pouch-card {min-width:0;width:100%;display:flex;}
+ .rpg-page .scene .pouch-art {width:100px;height:100px;max-width:100%;object-fit:contain;}
+ .rpg-page .scene .pouch-object {min-height:142px!important;padding:6px 4px;gap:6px;}
+ .rpg-page .scene .pouch-object strong {font-size:.82rem;line-height:1.15;}
+ .rpg-page .compact-hud {max-height:88px;}
+ .rpg-page .compact-hud .hero,.rpg-page .compact-hud .log,.rpg-page .compact-hud .mini-map {max-height:88px;}
+}
+@media(min-width:1500px) and (min-height:601px) {
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) {grid-template-columns:minmax(0,1fr) 282px;}
+ .rpg-page .scene .pouch-cards {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .rpg-page .scene .pouch-art {width:104px;height:104px;}
+ .rpg-page .scene .pouch-object {min-height:150px!important;}
+}
+@media(min-width:651px) and (max-height:600px){
+ .rpg-page .scene.world-scene[data-scene]:has(.adventure-pouch) {grid-template-columns:minmax(0,1fr) 106px;}
+ .rpg-page .scene .pouch-art {width:72px;height:72px;max-width:100%;}
+ .rpg-page .scene .pouch-object {min-height:98px!important;padding:4px;}
+ .rpg-page .scene .pouch-object strong {font-size:.69rem;}
+ .rpg-page .scene-framing-toggle {font-size:.65rem;min-height:34px;padding:2px 5px}
+}
+@media(max-width:650px){
+ .rpg-page:not([data-scene-framing="fill"]) .scene.world-scene[data-scene] .scene-art-plane .puzzle-map {
+  width:min(100cqw,calc(100cqh * var(--painting-ratio,1.7777778)));max-width:100%;
+ }
+ .rpg-page .scene .pouch-card {flex:0 0 116px;}
+ .rpg-page .scene .pouch-art {width:90px;height:90px;}
+ .rpg-page .scene .pouch-object {min-height:132px!important;}
+}
+@media(pointer:coarse){.rpg-page .scene-framing-toggle {min-height:44px}}
+/* The modal inventory keeps its original generous card sizing. */
+.rpg-dialog .pouch-card {flex:0 0 132px}
+.rpg-dialog .pouch-art {width:104px;height:104px;max-width:100%}
+.rpg-dialog .pouch-object {min-height:150px!important}
+
+@media(min-width:651px) and (max-height:600px){
+ .rpg-page .scene.world-scene[data-scene] .scene-illustration:has(.scene-art-plane):has(.scene-context:not(:empty)) {
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ }
+}
+
+/* v4.0.5 — composition-safe combat framing. Never crop the enemy painting.
+   On desktop, use the whole battle height for the artwork and put the target
+   cards in the command rail. The rail absorbs spare width, not the painting. */
+.rpg-page .battle-stage .battle-terrain,
+body.rpg-page[data-battle-art="cinematic"] .battle-stage .battle-terrain,
+body.rpg-page[data-battle-art="immersive"] .battle-stage .battle-terrain,
+body.rpg-page[data-battle-art="original"] .battle-stage .battle-terrain {
+ object-fit:contain; object-position:center; width:100%;height:100%;
+}
+.rpg-page .battle-stage .battle-backdrop {filter:blur(20px) brightness(.42);}
+@media(min-width:1000px) and (min-height:601px){
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-scene {
+  grid-template-columns:minmax(0,1fr) minmax(0,var(--battle-fit-width,78%));
+  grid-template-rows:max-content minmax(0,1fr) max-content max-content;
+ }
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-stage {
+  grid-column:2;grid-row:2/4;min-height:0;height:100%;width:100%;
+ }
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-actions {
+  grid-column:1;grid-row:2;min-height:0;overflow:auto;align-content:start;
+ }
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-scene[data-wide-command-rail] .battle-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;
+ }
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-actions .turn-card,
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-actions .battle-party {grid-column:1/-1;}
+ body.rpg-page:not([data-battle-art="immersive"]) .battle-actions button {white-space:normal;}
+ body.rpg-page:not([data-battle-art="immersive"]) .enemy-hud.enemy-lineup {
+  grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));
+  align-items:stretch;gap:4px;padding:5px;max-height:30dvh;overflow:auto;border-right:1px solid #80673f;
+ }
+ body.rpg-page:not([data-battle-art="immersive"]) .enemy-hud .enemy-target {
+  width:100%;min-width:0;max-width:none;padding:0;
+ }
+ body.rpg-page:not([data-battle-art="immersive"]) .enemy-hud .enemy-label {padding:5px;gap:3px;}
+ body.rpg-page:not([data-battle-art="immersive"]) .enemy-hud .enemy-label strong {font-size:clamp(.75rem,1vw,1rem);}
+ body.rpg-page:not([data-battle-art="immersive"]) .enemy-hud .enemy-label small {font-size:.68rem;}
+}

@@ -1,0 +1,219 @@
+{
+  "intro": {
+    "title": "Portal of Time",
+    "brief": "Intimate solo felt grand piano opens with a distinct four-note rising motif, wide pauses, then a small warm string ensemble answers. Slow rubato, distant cathedral reverb. No drums; cinematic main title, not a generic ambient bed.",
+    "bpm": 64,
+    "bars": 16,
+    "seconds": 60
+  },
+  "prologue": {
+    "title": "A dying world",
+    "brief": "A grieving solo cello and low piano in a close studio; minor harmony, broken phrases, a restrained hopeful major chord near the end. No harp, flute, brass or rhythmic percussion.",
+    "bpm": 58,
+    "bars": 16,
+    "seconds": 55
+  },
+  "crossing": {
+    "title": "Four roads under the moon",
+    "brief": "Outdoor adventure theme: lyrical French horn call, answering oboe, sweeping but transparent strings, gentle walking pulse and broad open harmonies. Memorable long melody. No choir or heavy drums.",
+    "bpm": 92,
+    "bars": 16,
+    "seconds": 50
+  },
+  "town": {
+    "title": "Abreheim",
+    "brief": "Lively Celtic village dance in 6/8: acoustic fiddle leads, wooden flute replies, lute and bodhran maintain a buoyant jig. Small dry folk ensemble, no symphony, piano or cinematic pads.",
+    "bpm": 112,
+    "bars": 16,
+    "seconds": 45
+  },
+  "item-shop": {
+    "title": "Lisa’s curiosities",
+    "brief": "Playful chamber scherzo: pizzicato violin and double bass, plucked mandolin, comic bassoon counterpoint. Staccato syncopation, close room recording. No sweeping strings or brass.",
+    "bpm": 106,
+    "bars": 16,
+    "seconds": 38
+  },
+  "weapon-shop": {
+    "title": "Ophelia’s forge",
+    "brief": "Blacksmith workshop rhythmic cue: muscular low cello repeated figure, hand-hammered anvil metallic accents, frame drum, deep baritone bowed bass. Dorian modal riff; no flute, bells, harp or lush pads.",
+    "bpm": 88,
+    "bars": 16,
+    "seconds": 42
+  },
+  "materia-shop": {
+    "title": "Mystica",
+    "brief": "Mystical miniature for celesta, bowed vibraphone and glass harmonica with occasional harp harmonics. Asymmetrical phrases, whole-tone colours, floating pulse; no strings orchestra, horns, or drums.",
+    "bpm": 67,
+    "bars": 16,
+    "seconds": 45
+  },
+  "inn": {
+    "title": "Michelle’s hearth",
+    "brief": "Warm fireside acoustic fingerstyle guitar duet with soft upright piano and occasional cello; intimate room sound, swaying 3/4, understated melodic song without lyrics. No cinematic ensemble.",
+    "bpm": 75,
+    "bars": 16,
+    "seconds": 48
+  },
+  "library": {
+    "title": "The hidden folio",
+    "brief": "Sparse chamber score in very quiet dynamics: solo harp, bass flute and rare viola harmonics, several seconds of silence between motifs. No repeating arpeggio bed, drums, horns or piano.",
+    "bpm": 56,
+    "bars": 16,
+    "seconds": 48
+  },
+  "sleep": {
+    "title": "A moment of peace",
+    "brief": "Very sparse unaccompanied felt piano lullaby. Soft pedalled notes, spacious pauses, no pulse percussion, no additional instruments. Almost silent dynamics.",
+    "bpm": 48,
+    "bars": 16,
+    "seconds": 30
+  },
+  "wake": {
+    "title": "Morning in Abreheim",
+    "brief": "Bright pastoral wooden flute and acoustic guitar, gentle lilting 6/8, birdsong-like flute ornaments, clear sunlight and fresh air. No orchestral strings or synth.",
+    "bpm": 96,
+    "bars": 16,
+    "seconds": 32
+  },
+  "alley": {
+    "title": "The misty alley",
+    "brief": "Suspenseful noir-like acoustic bass clarinet and solo cello sul ponticello, occasional muted pizzicato bass. Irregular broken phrases, minor seconds, close dark acoustics, no beat or pleasant harp.",
+    "bpm": 55,
+    "bars": 16,
+    "seconds": 44
+  },
+  "dark-alley": {
+    "title": "Beyond the lamplight",
+    "brief": "Nearly beatless dark soundscape from contrabass bowing, distant tam-tam and restrained dissonant low pipe organ. Long uneasy textures; no tune, heroic strings or bright chimes.",
+    "bpm": 50,
+    "bars": 16,
+    "seconds": 45
+  },
+  "round-room": {
+    "title": "The iron guardian",
+    "brief": "Baroque chamber puzzle: dry harpsichord counterpoint, viola da gamba, two precise independent melodic lines in minor, subtle ticking metre. No symphonic swell, piano or percussion.",
+    "bpm": 83,
+    "bars": 16,
+    "seconds": 46
+  },
+  "basement": {
+    "title": "Beneath the statue",
+    "brief": "Deep cave acoustics, contrabass drone, bowed metal and distant low frame drum struck only occasionally. Unsettling spacious ambience without melody or orchestral beat.",
+    "bpm": 48,
+    "bars": 16,
+    "seconds": 44
+  },
+  "challenge": {
+    "title": "Three in a row",
+    "brief": "Witty medieval chamber dance in 2/4: recorder, plucked lute, hand drum and nimble bassoon. Bouncy stop-start question-and-answer figures; no grand orchestral textures.",
+    "bpm": 126,
+    "bars": 16,
+    "seconds": 36
+  },
+  "forest": {
+    "title": "The ancient forest",
+    "brief": "Airy organic chamber ensemble: wooden flute solo, harp glissandi, delicate handpan and field-like woodland acoustic space; drifting 6/8, unusual modal harmonies. No brass or epic percussion.",
+    "bpm": 78,
+    "bars": 16,
+    "seconds": 52
+  },
+  "mountain": {
+    "title": "Northern heights",
+    "brief": "Open-air majestic brass choir with French horns and trombones, timpani rolls, long sweeping high string lines. Strong four-square stately melody; no folk instrumentation or celesta.",
+    "bpm": 88,
+    "bars": 16,
+    "seconds": 52
+  },
+  "cave": {
+    "title": "The hidden chamber",
+    "brief": "Sparse bass flute, low resonant stone percussion and bowed double bass, cavernous echoes. Free pulse, mysterious intermittent notes, no lush string ensemble.",
+    "bpm": 52,
+    "bars": 16,
+    "seconds": 42
+  },
+  "root-shrine": {
+    "title": "Roots of memory",
+    "brief": "Earthy bassoon and wooden flute with hammered dulcimer and sparse seed-rattle percussion, ancient ritual in an uneven 5/4 pulse, roots and age. No brass or piano.",
+    "bpm": 73,
+    "bars": 16,
+    "seconds": 45
+  },
+  "lion-sanctuary": {
+    "title": "The lion’s watch",
+    "brief": "Solemn ancient procession: unaccompanied low brass chorale answered by restrained pipe organ and rare low drum. Noble stone cathedral acoustic, no fast strings or harp.",
+    "bpm": 70,
+    "bars": 16,
+    "seconds": 46
+  },
+  "snow": {
+    "title": "Southern snow",
+    "brief": "Cold loneliness: isolated solo concert grand piano, occasional very high string harmonics, frozen spacious reverb. Slow falling melody, almost no accompaniment; no percussion or brass.",
+    "bpm": 58,
+    "bars": 16,
+    "seconds": 48
+  },
+  "snow-pass": {
+    "title": "Frozen bridge",
+    "brief": "Tense winter traverse: rhythmic muted low cello, struck dulcimer and shivering tremolo violins, uneven 5/4 forward motion. No warm horn melody, guitar or major-key folk dance.",
+    "bpm": 96,
+    "bars": 16,
+    "seconds": 45
+  },
+  "winter-gate": {
+    "title": "The winter gate",
+    "brief": "Magical threshold: glass harmonica, celesta and soft bass flute, suspended unresolved chords alternating with a luminous rising phrase. No beat, heavy drums or full orchestra.",
+    "bpm": 66,
+    "bars": 16,
+    "seconds": 46
+  },
+  "moonwell": {
+    "title": "Heart of the forest",
+    "brief": "Serene healing cue: expressive solo harp in flowing arpeggios, sparse soprano flute, occasional soft solo cello. Gentle 3/4, clear water-like resonance, no brass or rhythmic drums.",
+    "bpm": 60,
+    "bars": 16,
+    "seconds": 50
+  },
+  "castle-approach": {
+    "title": "The distant castle",
+    "brief": "Majestic Gothic castle: full cathedral pipe organ with stately low brass chorale and slow timpani, sweeping orchestral answer only at phrase peaks. A sense of scale and unresolved mystery.",
+    "bpm": 72,
+    "bars": 16,
+    "seconds": 52
+  },
+  "battle": {
+    "title": "Stand together",
+    "brief": "Fast tactical combat score: biting spiccato strings, punchy orchestral brass, real taiko and snare, strong rhythmic ostinato and clear hooks from the first second. No long buildup, quiet piano or ambient pads.",
+    "bpm": 148,
+    "bars": 16,
+    "seconds": 35
+  },
+  "boss-lion": {
+    "title": "Lion Sentinel",
+    "brief": "Heavy martial 4/4 march, commanding low brass motif, military snare, massive timpani and rhythmic low strings. Regal relentless guardian, distinct from fast normal battle; no flute or harp.",
+    "bpm": 114,
+    "bars": 16,
+    "seconds": 45
+  },
+  "boss-frost": {
+    "title": "Frost Wyrm",
+    "brief": "Furious irregular 7/8 orchestral assault, high string runs, biting trombones, icy metallic strikes and rapid deep drums. Unstable dissonant harmonies and sharp dynamic contrast; no stately march.",
+    "bpm": 155,
+    "bars": 16,
+    "seconds": 40
+  },
+  "boss-heartwood": {
+    "title": "Heartwood Guardian",
+    "brief": "Emotional final-boss symphonic movement in 6/8: heroic lyrical strings and French horns, layered organic percussion, alternating dark minor and soaring major statements. Tragic grandeur, memorable main melody. Not a generic trailer.",
+    "bpm": 130,
+    "bars": 16,
+    "seconds": 52
+  },
+  "victory": {
+    "title": "A battle won",
+    "brief": "A short bright acoustic brass fanfare with snare flourish and triumphant final resolved chord. A crisp definite ending and natural reverb tail; no loop, no quiet ambient intro.",
+    "bpm": 120,
+    "bars": 4,
+    "seconds": 9
+  }
+}

@@ -1,0 +1,12 @@
+{% load static %}
+{% if puzzle.object_scene or puzzle.items %}
+<section class="adventure-pouch" aria-label="Adventure pouch">
+ <div class="puzzle-title"><span>◇ ADVENTURE POUCH</span>{% if not in_inventory %}<button type="button" data-puzzle-reveal>Show hotspots</button>{% endif %}</div>
+ <p class="pouch-instruction" aria-live="polite">Drag an item onto the scene or another item. On touch, select then tap. Examine with the info button.</p>
+ <div class="pouch-cards">{% for item in puzzle.items %}
+ <div class="pouch-card"><button type="button" class="pouch-object" draggable="true" data-pouch-item="{{ item.key }}" data-label="{{ item.label }}" aria-pressed="false" {% if not puzzle.object_scene %}disabled{% endif %}>{% if item.art %}<img class="pouch-art" src="{% static 'game/'|add:item.art %}" alt="" draggable="false">{% else %}<span class="pouch-symbol" data-symbol="{{ item.key }}" aria-hidden="true"></span>{% endif %}<strong>{{ item.label }}</strong></button><button type="button" class="pouch-info" data-pouch-info="{{ item.description }}" aria-label="Examine {{ item.label }}">ⓘ</button></div>
+ {% empty %}<small>No adventure objects yet. Look around.</small>{% endfor %}</div>
+ <div class="pouch-controls">{% if in_inventory %}<button type="button" data-pouch-scene hidden>Use selected item on scene</button>{% endif %}<button type="button" data-pouch-clear hidden>Put item away</button></div>
+ <output class="pouch-status" role="status"></output>
+</section>
+{% endif %}

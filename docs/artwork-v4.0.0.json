@@ -1,0 +1,163 @@
+{
+  "rectangle_closed": {
+    "filename": "lock-rectangle-closed.webp",
+    "label": "Rectangle lockbox closed",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Single large rectangle shaped antique mahogany and brass puzzle box on a dark blue table, closed lid with four separate blank mechanical number wheels facing viewer. Three-quarter view, fully visible, easy silhouette, no written solution.",
+    "size": "1024x1024",
+    "references": [
+      "scene-round-room.webp"
+    ],
+    "group": "clues"
+  },
+  "rectangle_open": {
+    "filename": "lock-rectangle-open.webp",
+    "label": "Rectangle lockbox opened",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Edit the closed rectangle box from the second reference: identical box, same lighting, dimensions, viewpoint, table; lid now open, interior empty except dark velvet lining. Preserve all design details.",
+    "size": "1024x1024",
+    "references": [
+      "scene-round-room.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "rectangle_closed"
+    ]
+  },
+  "triangle_closed": {
+    "filename": "lock-triangle-closed.webp",
+    "label": "Triangle lockbox closed",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Single large triangle shaped antique mahogany and brass puzzle box on a dark blue table, closed lid with four separate blank mechanical number wheels facing viewer. Three-quarter view, fully visible, easy silhouette, no written solution.",
+    "size": "1024x1024",
+    "references": [
+      "scene-round-room.webp"
+    ],
+    "group": "clues"
+  },
+  "triangle_open": {
+    "filename": "lock-triangle-open.webp",
+    "label": "Triangle lockbox opened",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Edit the closed triangle box from the second reference: identical box, same lighting, dimensions, viewpoint, table; lid now open, interior empty except dark velvet lining. Preserve all design details.",
+    "size": "1024x1024",
+    "references": [
+      "scene-round-room.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "triangle_closed"
+    ]
+  },
+  "challenge": {
+    "filename": "scene-basement-challenge.webp",
+    "label": "The mysterious woman’s challenge",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A secret alcove in the left tunnel of the basement. The mysterious young woman who was facing the wall in the alley sits on the LEFT at a small wooden table lit by candles, looking toward viewer. Reserve the middle-right unobstructed dark tabletop / space for an interactive tic-tac-toe UI overlay; no painted board, no crosses or circles. Wide 16:9.",
+    "size": "1536x864",
+    "references": [
+      "scene-basement.webp",
+      "scene-alley.webp"
+    ],
+    "group": "scenes"
+  },
+  "root_shrine": {
+    "filename": "scene-root-shrine.webp",
+    "label": "Root shrine",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A hidden mountain shrine beyond the Tree door. A stone tablet at upper centre, three clear stone medallions across mid lower foreground: left x27% root motif, centre x50% rain drop, right x73% leaf. Root-covered altar and return passage at lower left. Keep symbols pictorial only.",
+    "size": "1536x864",
+    "references": [
+      "scene-cave.webp"
+    ],
+    "group": "scenes"
+  },
+  "lion_sanctuary": {
+    "filename": "scene-lion-sanctuary.webp",
+    "label": "Lion sanctuary",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A cavern beyond the Lion door with a golden lion relief on a massive arch, a dormant armored lion-shaped stone construct centrally at x50%, ancient amber braziers, lower left return passage. Wide composition.",
+    "size": "1536x864",
+    "references": [
+      "scene-cave.webp"
+    ],
+    "group": "scenes"
+  },
+  "snow_pass": {
+    "filename": "scene-snow-pass.webp",
+    "label": "Southern frozen pass",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A walkable frozen mountain pass. A chest on the left at x22% y75%, lantern on a post near x43% y72%, bridge entrance near x65% y72%, a wide frozen bridge leading to woodland at x55% y43%. The chest bears three small engraved symbols of lantern, bridge and chest, without revealing order. No monsters.",
+    "size": "1536x864",
+    "references": [
+      "scene-snow.webp"
+    ],
+    "group": "scenes"
+  },
+  "winter_gate": {
+    "filename": "scene-winter-gate.webp",
+    "label": "Winter gate",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Deep in the Eastern Forest, the magical arch at center, tablet above it, three visibly separated rune stones in foreground: snowflake at x27% y60%, tree at x50% y60%, star at x73% y60%. Ancient glowing roots and winter mist; path back in lower center. No letters.",
+    "size": "1536x864",
+    "references": [
+      "scene-forest.webp"
+    ],
+    "group": "scenes"
+  },
+  "moonwell": {
+    "filename": "scene-moonwell.webp",
+    "label": "Moonwell clearing",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Enchanted woodland clearing with a moonwell at left-middle, a sleeping stone guardian shape at x65% y42%, road toward the castle visible at x85% y37%. Three rune stones in foreground: moon x25% y74%, water ripple x46% y74%, star x67% y74%; no text.",
+    "size": "1536x864",
+    "references": [
+      "scene-forest.webp"
+    ],
+    "group": "scenes"
+  },
+  "castle_approach": {
+    "filename": "scene-castle-approach.webp",
+    "label": "Castle outer gate",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Reveal the same distant blue-roofed castle from the map in a close sweeping panorama from the enchanted forest's exit. Vast stone gates still closed, waterfall and bridge nearby, majestic sunrise, lower left and right paths for return hotspots. This is a chapter-ending reveal, no characters or UI.",
+    "size": "1536x864",
+    "references": [
+      "region-map-castle.webp",
+      "scene-forest.webp"
+    ],
+    "group": "scenes"
+  },
+  "snow_boots": {
+    "filename": "clue-snow-boots.webp",
+    "label": "Snow Boots",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. Single pair of sturdy dark leather fur-lined mountaineering boots, snow crystals and antique brass buckles, centered against dark navy, same square framed inventory style, no letters.",
+    "size": "1024x1024",
+    "references": [
+      "item-potion.webp"
+    ],
+    "group": "clues"
+  },
+  "lion_sentinel": {
+    "filename": "battle-boss-lion-sentinel.webp",
+    "label": "Lion Sentinel",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A single massive lion-shaped armored stone construct standing on four legs, gold glowing seams and a regal mane. Preserve the reference environment and camera; one enemy only, fully visible in center, no heroes, no UI.",
+    "size": "1536x864",
+    "references": [],
+    "group": "scenes",
+    "candidate_references": [
+      "lion_sanctuary"
+    ]
+  },
+  "frost_wyrm": {
+    "filename": "battle-boss-frost-wyrm.webp",
+    "label": "Frost Wyrm",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A single ice-blue winged dragon with crystalline scales and frost breath on the frozen bridge. Preserve the reference environment and camera; one enemy only, fully visible in center, no heroes, no UI.",
+    "size": "1536x864",
+    "references": [],
+    "group": "scenes",
+    "candidate_references": [
+      "snow_pass"
+    ]
+  },
+  "heartwood_guardian": {
+    "filename": "battle-boss-heartwood-guardian.webp",
+    "label": "Heartwood Guardian",
+    "prompt": "Match the supplied Lost Shadows ornate, richly detailed hand-painted high fantasy realism, blue and antique gold motifs, atmospheric lighting. No text, numbers, UI or watermark. A single towering humanoid ancient tree guardian of bark and roots with luminous amber eyes. Preserve the reference environment and camera; one enemy only, fully visible in center, no heroes, no UI.",
+    "size": "1536x864",
+    "references": [],
+    "group": "scenes",
+    "candidate_references": [
+      "moonwell"
+    ]
+  }
+}

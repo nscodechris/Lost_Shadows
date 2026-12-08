@@ -59,3 +59,20 @@ def handle(s,action,c,scene,log):
         other=s['party'][1-int(parts[1])].setdefault('gear_bag',{});other[name]=other.get(name,0)+1;gear[name]-=1
     h.update(gear_bag=gear,materia=materia,materia_bag=reserve)
     log(s,f'{h["name"]}: {verb} {name}.');return True
+
+def available_casts(h,c):
+    """Every learned rank, not just the highest automatically selected rank."""
+    for name,ap in spells(h).items():
+        for suffix,threshold in (('',0),('2',500),('3',1500)):
+            rank=name+suffix
+            if ap>=threshold and ('magic',rank) in c:
+                yield name,rank
+
+def resolve_cast(h,request,c):
+    if request.startswith('cast:'):
+        rank=request[5:]
+        for name,learned in available_casts(h,c):
+            if learned==rank:return name,rank
+        raise ValueError('This materia rank has not been learned.')
+    if request not in spells(h):raise ValueError('Equip this materia first.')
+    return request,spell_name(request,spells(h)[request],c)

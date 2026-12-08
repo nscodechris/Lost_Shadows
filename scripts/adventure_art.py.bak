@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Offline review + explicitly paid generation of v3.1.2 adventure artwork."""
+import argparse, base64, hashlib, html, io, json, os, re, sys, tempfile, time
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+ASSETS=ROOT/'game/static/game'
+WORK=ROOT/'.art_production/adventure-v3.1.2'
+MANIFEST=ROOT/'docs/artwork-v3.1.2.json'
+
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def atomic(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    fd,name=tempfile.mkstemp(prefix='.tmp-',dir=path.parent)
+    try:
+        with os.fdopen(fd,'wb') as f: f.write(data)
+        os.replace(name,path)
+    finally:
+        if os.path.exists(name): os.unlink(name)
+def write_json(path,value):
+    atomic(path,(json.dumps(value,indent=2,ensure_ascii=False)+'\n').encode())
+def load_jobs():
+    jobs=json.loads(MANIFEST.read_text())
+    for key,job in jobs.items():
+        if not re.fullmatch(r'[a-z0-9_]+',key): raise ValueError('Unsafe job key')
+        if not re.fullmatch(r'[a-z0-9-]+\.webp',job['filename']): raise ValueError('Unsafe filename')
+        for ref in job['references']:
+            if not re.fullmatch(r'[a-z0-9-]+\.webp',ref): raise ValueError('Unsafe reference')
+    return jobs
+def candidate(key): return WORK/'candidates'/f'{key}.webp'
+def receipt(key): return WORK/'candidates'/f'{key}.json'
+def valid(key,job):
+    try:
+        return json.loads(receipt(key).read_text())['sha256']==sha(candidate(key))
+    except (OSError,ValueError,KeyError): return False
+@contextmanager
+def lock():
+    # POSIX lock releases on exit/crash; distinct workspace from battle-art pipeline.
+    import fcntl
+    WORK.mkdir(parents=True,exist_ok=True)
+    with (WORK/'.lock').open('a') as f:
+        try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError: raise SystemExit('Another adventure art process is running.')
+        yield
+def selection(jobs,args):
+    wanted=set(args.keys or [])
+    unknown=wanted-set(jobs)
+    if unknown: raise SystemExit('Unknown keys: '+', '.join(sorted(unknown)))
+    # dependencies must precede combined objects
+    order=['brass_disc','banner_rubbing','cloth','note','rectangle_half','triangle_half','serpent_key','aligned_seal','knife','tree_key','lion_rod','town_lisa','alley_departed','map_castle']
+    return [(k,jobs[k]) for k in order if k in jobs and (not wanted or k in wanted) and (args.group=='all' or jobs[k]['group']==args.group)]
+def review(jobs):
+    cards=[]
+    for key,job in jobs.items():
+        if not valid(key,job): continue
+        cards.append(f'<article><img src="candidates/{key}.webp" alt=""><h2>{html.escape(job["label"])}</h2><code>{key}</code><p>{html.escape(job["filename"])}</p></article>')
+    page='''<!doctype html><meta charset="utf-8"><title>Lost Shadows · Adventure art review</title>
+<style>body{background:#101b28;color:#ead2a2;font:16px system-ui;margin:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}article{padding:10px;border:1px solid #aa8d60;border-radius:8px}img{width:100%;height:220px;object-fit:contain}h2{font-size:18px}</style>
+<h1>Adventure artwork review</h1><p>Inspect candidates before approving them. Check map geometry and character identity; verify the serpent fragments fit together. Open individual images for full resolution. Use the import CLI with explicit keys or --all-approved only after inspecting them.</p><main>'''+''.join(cards)+'</main>'
+    atomic(WORK/'review.html',page.encode())
+    print('Review:',WORK/'review.html')
+def generate(jobs,args):
+    plan=[(k,j) for k,j in selection(jobs,args) if not valid(k,j)]
+    if args.limit is not None: plan=plan[:args.limit]
+    for k,j in plan:
+        print(f'{k:20} {j["size"]:12} {j["filename"]}')
+    print(f'{len(plan)} planned API request(s), one image each. Existing valid candidates skipped.')
+    if not args.execute:
+        print('DRY RUN — no API calls. Add --execute to generate.')
+        return
+    if args.limit is None: raise SystemExit('Specify --limit to bound the number of paid requests.')
+    # Preflight all on-disk input images before first paid call.
+    for k,j in plan:
+        for ref in j['references']:
+            if not (ASSETS/ref).is_file(): raise SystemExit(f'Missing source reference: {ASSETS/ref}')
+    from dotenv import load_dotenv
+    from openai import OpenAI
+    from PIL import Image,ImageOps
+    load_dotenv(ROOT/'.env',override=False)
+    if not os.environ.get('OPENAI_API_KEY'): raise SystemExit('OPENAI_API_KEY not set in environment or .env')
+    model=args.model or os.environ.get('OPENAI_IMAGE_MODEL') or 'gpt-image-2.5-sunburst'
+    client=OpenAI(max_retries=0,timeout=300)
+    ledger=WORK/'attempts.jsonl'
+    def record(data):
+        with ledger.open('a') as f:
+            f.write(json.dumps(data,ensure_ascii=False)+'\n');f.flush();os.fsync(f.fileno())
+    for k,j in plan:
+        # refuse automatic retry of an interrupted/failed request; explicit reset.
+        pending=set()
+        if ledger.exists():
+            for line in ledger.read_text().splitlines():
+                row=json.loads(line)
+                if row.get('key')!=k:continue
+                if row.get('event')=='started':pending.add(row['attempt'])
+                elif row.get('event')=='saved':pending.discard(row['attempt'])
+                elif row.get('event')=='retry_authorized':pending.clear()
+        if pending and not args.retry_uncertain:
+            raise SystemExit(f'{k}: previous request may have been billed. Review ledger, then use --retry-uncertain explicitly.')
+        if pending: record({'key':k,'event':'retry_authorized','time':time.time()})
+        references=[ASSETS/r for r in j['references']]
+        references.extend(candidate(ref) for ref in j.get('candidate_references',[]) if valid(ref,jobs[ref]))
+        prompt=j['prompt']
+        if len(references)>len(j['references']): prompt+=' Additional references show related puzzle objects; maintain matching material, proportions and motif.'
+        attempt=f'{time.time_ns()}'
+        record({'event':'started','key':k,'attempt':attempt,'model':model,'size':j['size'],'quality':args.quality})
+        print('Generating',k,flush=True)
+        try:
+            with ExitStack() as stack:
+                images=[stack.enter_context(ref.open('rb')) for ref in references]
+                response=client.images.edit(model=model,image=images,prompt=prompt,n=1,size=j['size'],quality=args.quality)
+            raw=base64.b64decode(response.data[0].b64_json,validate=True)
+            with Image.open(io.BytesIO(raw)) as im:
+                im.load()
+                im=ImageOps.exif_transpose(im)
+                w,h=map(int,j['size'].split('x'))
+                if abs(im.width/im.height-w/h)>.035 or min(im.size)<min(w,h)*.8:
+                    raise ValueError(f'Unexpected image dimensions {im.size}, expected {j["size"]}')
+                if 'A' in im.getbands() and im.getchannel('A').getextrema()[0]<255:
+                    raise ValueError('Unexpected transparent image')
+                buf=io.BytesIO();im.convert('RGB').save(buf,'WEBP',quality=92,method=6)
+            atomic(candidate(k),buf.getvalue())
+            write_json(receipt(k),{'key':k,'model':model,'quality':args.quality,'sha256':sha(candidate(k)),'references':[r.name for r in references],'prompt':prompt,'request_id':getattr(response,'_request_id',None)})
+            record({'event':'saved','key':k,'attempt':attempt,'sha256':sha(candidate(k))})
+        except Exception as exc:
+            # Never log credentials, request bodies or raw SDK error messages.
+            record({'event':'failed','key':k,'attempt':attempt,'type':type(exc).__name__,'status':getattr(exc,'status_code',None)})
+            print(f'Generation stopped: {k}: {type(exc).__name__}, HTTP {getattr(exc,"status_code","n/a")}',file=sys.stderr)
+            review(jobs)
+            raise SystemExit(1)
+    review(jobs)
+def import_art(jobs,args):
+    from PIL import Image
+    if not args.keys and not args.all_approved: raise SystemExit('Specify reviewed --keys or --all-approved after inspecting every candidate.')
+    chosen=selection(jobs,args)
+    if args.all_approved: chosen=[(k,j) for k,j in chosen if valid(k,j)]
+    if not chosen: raise SystemExit('No reviewed candidates selected.')
+    for k,j in chosen:
+        if not valid(k,j): raise SystemExit(f'Candidate missing or checksum mismatch: {k}')
+        with Image.open(candidate(k)) as im:
+            im.load()
+            w,h=map(int,j['size'].split('x'))
+            if im.format!='WEBP' or im.mode!='RGB' or abs(im.width/im.height-w/h)>.035: raise SystemExit(f'Invalid candidate {k}')
+        dst=ASSETS/j['filename']
+        if dst.is_symlink(): raise SystemExit('Unsafe destination: '+str(dst))
+    backup=WORK/'backups'/str(time.time_ns())
+    for k,j in chosen:
+        dst=ASSETS/j['filename']
+        if dst.exists() and sha(dst)==sha(candidate(k)):
+            print('Already imported',k);continue
+        if dst.exists(): atomic(backup/dst.name,dst.read_bytes())
+        atomic(dst,candidate(k).read_bytes())
+        print('Imported',dst.name)
+    print('Approved art imported. Restart game and collectstatic; original world paintings remain intact.')
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command',choices=['generate','review','status','import'])
+    parser.add_argument('--group',choices=['all','clues','scenes'],default='all')
+    parser.add_argument('--keys',nargs='+')
+    parser.add_argument('--limit',type=int)
+    parser.add_argument('--execute',action='store_true')
+    parser.add_argument('--retry-uncertain',action='store_true')
+    parser.add_argument('--all-approved',action='store_true')
+    parser.add_argument('--quality',choices=['low','medium','high'],default='high')
+    parser.add_argument('--model')
+    args=parser.parse_args()
+    if args.limit is not None and args.limit<1:parser.error('--limit must be positive')
+    jobs=load_jobs()
+    with lock():
+        if args.command=='generate':generate(jobs,args)
+        elif args.command=='review':review(jobs)
+        elif args.command=='import':import_art(jobs,args)
+        else:
+            for k,j in selection(jobs,args):
+                print(k, 'candidate ready' if valid(k,j) else 'missing candidate', 'installed' if (ASSETS/j['filename']).exists() else 'not installed')
+if __name__=='__main__':main()

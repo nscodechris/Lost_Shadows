@@ -1,0 +1,4 @@
+<section class="clue-notebook" aria-label="Discovered clues">
+<h3>Clue journal</h3>
+{% for clue in clue_cards %}<article class="clue-entry"><small>{{ clue.source }}</small><strong>{{ clue.title }}</strong><p>{{ clue.text }}</p>{% if clue.lead %}<small class="clue-lead">Lead: {{ clue.lead }}</small>{% endif %}</article>{% empty %}<p class="muted">No recorded clues yet. Investigate the world and speak to its inhabitants.</p>{% endfor %}
+</section>

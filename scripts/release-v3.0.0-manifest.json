@@ -1,0 +1,3006 @@
+{
+  "baseline_commit": "dc663c868c7b5c0535124a66fc14f34a220a4016",
+  "files": {
+    ".gitignore": {
+      "from_v2_9_10": "376b95ed1842f017857f85b7a55a113e1fb13784fa5687b6c69942a57a5b7ef4",
+      "sha256": "376b95ed1842f017857f85b7a55a113e1fb13784fa5687b6c69942a57a5b7ef4"
+    },
+    "PATCH_NOTES_v2.8.1.txt": {
+      "from_v2_9_10": "0622cd74be65f01a2f85d78e31f2fe3a018cfa93e58b8f4eece575f40e159dbe",
+      "sha256": "0622cd74be65f01a2f85d78e31f2fe3a018cfa93e58b8f4eece575f40e159dbe"
+    },
+    "PATCH_NOTES_v2.9.1.txt": {
+      "from_v2_9_10": "ea03a99db1bfa599a987f300c006a8c8779e308768e12bed804e170b7dfcba09",
+      "sha256": "ea03a99db1bfa599a987f300c006a8c8779e308768e12bed804e170b7dfcba09"
+    },
+    "PATCH_NOTES_v2.9.3.txt": {
+      "from_v2_9_10": "e4339e547f844c63d52fc9f486c5f6b6618841ddd92b44b9936d14a3825bc7c2",
+      "sha256": "e4339e547f844c63d52fc9f486c5f6b6618841ddd92b44b9936d14a3825bc7c2"
+    },
+    "README.md": {
+      "from_v2_9_10": "158038ad5d6f8b743db4da6188fb3f2562a5fb2e7b7bb60bba758245ef5a0489",
+      "sha256": "158038ad5d6f8b743db4da6188fb3f2562a5fb2e7b7bb60bba758245ef5a0489"
+    },
+    "docs/ARTWORK_STUDIO.md": {
+      "from_v2_9_10": "d49e48f10632116afbedb1588a232223d29bd0e0b9dd9ce63bdf5e298d99dccb",
+      "sha256": "d49e48f10632116afbedb1588a232223d29bd0e0b9dd9ce63bdf5e298d99dccb"
+    },
+    "docs/REBORN_V2_0.md": {
+      "from_v2_9_10": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788",
+      "sha256": "c485555a837dfa2ef3c711e419507027033e5dd41cf6a1660be7cc71546b0788"
+    },
+    "docs/REBORN_V2_1.md": {
+      "from_v2_9_10": "f1971728534d9c48b621f4cae440bdbab2a778726eb2b20e20945f795b651dfc",
+      "sha256": "f1971728534d9c48b621f4cae440bdbab2a778726eb2b20e20945f795b651dfc"
+    },
+    "docs/RELEASE-v2.2.md": {
+      "from_v2_9_10": "dd6e54e1e8c6452385d04234e860107cd1bc50b56ca155a2b022da95dce6d3ae",
+      "sha256": "dd6e54e1e8c6452385d04234e860107cd1bc50b56ca155a2b022da95dce6d3ae"
+    },
+    "docs/RELEASE-v2.7.1.md": {
+      "from_v2_9_10": "331c7c115e965a19bb25b119f4624efd39efe34ad7801bc240e26bc95d148f73",
+      "sha256": "331c7c115e965a19bb25b119f4624efd39efe34ad7801bc240e26bc95d148f73"
+    },
+    "docs/RELEASE-v2.7.md": {
+      "from_v2_9_10": "678f19b862671baee5032f8229e1c7a50828db20996777701bb99afb3fbff8af",
+      "sha256": "678f19b862671baee5032f8229e1c7a50828db20996777701bb99afb3fbff8af"
+    },
+    "docs/RELEASE-v2.8.md": {
+      "from_v2_9_10": "ea1ae025852f8ce9f58dcbe6b0e210b36e29cef638fb9b15626c9c4c0016459d",
+      "sha256": "ea1ae025852f8ce9f58dcbe6b0e210b36e29cef638fb9b15626c9c4c0016459d"
+    },
+    "docs/RELEASE-v2.9.1.md": {
+      "from_v2_9_10": "47cc774c65a556d5487e25a473395d0c4efccccc1ee61733b13c869a649c8092",
+      "sha256": "47cc774c65a556d5487e25a473395d0c4efccccc1ee61733b13c869a649c8092"
+    },
+    "docs/RELEASE-v2.9.2.md": {
+      "from_v2_9_10": "5190396ab491ce520a687dba90392f53074ff285bdbf6d3f08706e979659a77b",
+      "sha256": "5190396ab491ce520a687dba90392f53074ff285bdbf6d3f08706e979659a77b"
+    },
+    "docs/RELEASE-v2.9.3.md": {
+      "from_v2_9_10": "a853a095e38da7b251e43b0719f73a23fc6550d2606664248aef945fc50d2a53",
+      "sha256": "a853a095e38da7b251e43b0719f73a23fc6550d2606664248aef945fc50d2a53"
+    },
+    "docs/RELEASE-v2.9.4.md": {
+      "from_v2_9_10": "ee6b5f027b10ed50d3c8c7f1addc1e666b39155a37eb02613b20365dc68b91f2",
+      "sha256": "ee6b5f027b10ed50d3c8c7f1addc1e666b39155a37eb02613b20365dc68b91f2"
+    },
+    "docs/RELEASE-v2.9.5.md": {
+      "from_v2_9_10": "cc7c007a0f85b101f931cf37f94efec6f723fc45da90042efc8cc8cfa263039e",
+      "sha256": "cc7c007a0f85b101f931cf37f94efec6f723fc45da90042efc8cc8cfa263039e"
+    },
+    "docs/RELEASE-v2.9.6.md": {
+      "from_v2_9_10": "9c9ca64c692579206c54ac0478f4366a5a09636274d57a10eb47832bc47e45d0",
+      "sha256": "9c9ca64c692579206c54ac0478f4366a5a09636274d57a10eb47832bc47e45d0"
+    },
+    "docs/RELEASE-v2.9.7.md": {
+      "from_v2_9_10": "e31a7f569fd3705bff096d915fd2dc60c62a0477b5f9b8c0ff1de0f8a6cbebde",
+      "sha256": "e31a7f569fd3705bff096d915fd2dc60c62a0477b5f9b8c0ff1de0f8a6cbebde"
+    },
+    "docs/RELEASE-v2.9.8.md": {
+      "from_v2_9_10": "df9bbecb220684b2d194749101b732005e60fe750047936ed2a3910c7e745850",
+      "sha256": "df9bbecb220684b2d194749101b732005e60fe750047936ed2a3910c7e745850"
+    },
+    "docs/RELEASE-v2.9.9.md": {
+      "from_v2_9_10": "ac3d3f78c6489cef7b1311e80f3851d81c47daf46cfecaae44abe0e9574eab1e",
+      "sha256": "ac3d3f78c6489cef7b1311e80f3851d81c47daf46cfecaae44abe0e9574eab1e"
+    },
+    "docs/RELEASE-v2.9.md": {
+      "from_v2_9_10": "63c6fefd39f3edc0a251350941d252d15efd031d365d5900701bcadfa9164e33",
+      "sha256": "63c6fefd39f3edc0a251350941d252d15efd031d365d5900701bcadfa9164e33"
+    },
+    "docs/RELEASE-v3.0.0.md": {
+      "sha256": "b6a6c1a11b1a53fe7e2220704449e98054aa20fde7613474e9c55511ae8fb304"
+    },
+    "docs/art-refresh-approved.json": {
+      "from_v2_9_10": "1f24a921f4ee03d81e855da1879bd746b78bdf51b5fd3f73076fbe4e894bea62",
+      "sha256": "1f24a921f4ee03d81e855da1879bd746b78bdf51b5fd3f73076fbe4e894bea62"
+    },
+    "docs/battle-art-coverage.csv": {
+      "from_v2_9_10": "747a12490ac8cd43885dc2f707b60d6bda0d0aa7727fcbae423a969d513caf53",
+      "sha256": "747a12490ac8cd43885dc2f707b60d6bda0d0aa7727fcbae423a969d513caf53"
+    },
+    "docs/removed-v2.9.5-assets.txt": {
+      "from_v2_9_10": "0c4be5f6b0e0c0ebc48b6f9385e7f405378ae4039017ea1485a5a518a9878aa6",
+      "sha256": "0c4be5f6b0e0c0ebc48b6f9385e7f405378ae4039017ea1485a5a518a9878aa6"
+    },
+    "engine/__init__.py": {
+      "from_v2_9_10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "engine/gear.py": {
+      "from_v2_9_10": "50f5c377b092eff7107c013fd4a4380de2bb1b9f59b67e60988ff5a6f13266bc",
+      "sha256": "50f5c377b092eff7107c013fd4a4380de2bb1b9f59b67e60988ff5a6f13266bc"
+    },
+    "engine/minigame.py": {
+      "from_v2_9_10": "4da1a7e70e93f5261f65b2c91946e335eead4067ac7bb21ded888f35df69d855",
+      "sha256": "4da1a7e70e93f5261f65b2c91946e335eead4067ac7bb21ded888f35df69d855"
+    },
+    "engine/presentation.py": {
+      "sha256": "3d6004cf88f5b17022e56cada69010ed0d41b661d29bfb2a38e5bc40838c07c7"
+    },
+    "engine/prologue.py": {
+      "from_v2_9_10": "91b86326ddbadd720b7bd6a098b8be7fd4eefda0c4e0a41daf90cd3ed1791e66",
+      "sha256": "91b86326ddbadd720b7bd6a098b8be7fd4eefda0c4e0a41daf90cd3ed1791e66"
+    },
+    "engine/puzzles.py": {
+      "sha256": "b6628411e5a4f318b1835755cfa1cd59ac8d1c17b0375b0d28938eb0a7088947"
+    },
+    "engine/quest.py": {
+      "from_v2_9_10": "bf26ca68f59d4219a91ad1c58bf71ca70dc472228e7dd25aee825bcb15340b90",
+      "sha256": "bf26ca68f59d4219a91ad1c58bf71ca70dc472228e7dd25aee825bcb15340b90"
+    },
+    "engine/rules.py": {
+      "from_v2_9_10": "b1dc1e3fc2926f7c3e01bd095601202c3cf5596743ec4db6f7505e2aba7f8f20",
+      "sha256": "5c8a26e0f62ad0b9ecd4e2c25ddd4d733d296722030e2f4298b6376510cd761e"
+    },
+    "engine/test_experience.py": {
+      "sha256": "b411c18c065325593757502277a38d9aea7914190cb7fa7f1cdabd0544538366"
+    },
+    "engine/test_rules.py": {
+      "from_v2_9_10": "8caf32f99bed774bdd490453573f2af8a5ab050804ad0876b4f661658cf1c3ad",
+      "sha256": "8caf32f99bed774bdd490453573f2af8a5ab050804ad0876b4f661658cf1c3ad"
+    },
+    "engine/test_v27.py": {
+      "from_v2_9_10": "7e1fe82c53cdd8614f1323c9210622136a262ad86f3fdfa5b16353b78997e508",
+      "sha256": "7e1fe82c53cdd8614f1323c9210622136a262ad86f3fdfa5b16353b78997e508"
+    },
+    "engine/test_v29.py": {
+      "from_v2_9_10": "6aa85a7d1a099ba5629ab8f7346c6e43d590014b87e3b3ae6c1cefe6f55a76dd",
+      "sha256": "6aa85a7d1a099ba5629ab8f7346c6e43d590014b87e3b3ae6c1cefe6f55a76dd"
+    },
+    "engine/test_v295.py": {
+      "from_v2_9_10": "0df2732c5f439715ae0d7e8a5495ed106b1b129c0a586140426302303da9f4cf",
+      "sha256": "0df2732c5f439715ae0d7e8a5495ed106b1b129c0a586140426302303da9f4cf"
+    },
+    "engine/test_world.py": {
+      "from_v2_9_10": "c06fd1aace127c4542aa43581291df09bd3fe360852ef04b9c9c19ed9004e80a",
+      "sha256": "c06fd1aace127c4542aa43581291df09bd3fe360852ef04b9c9c19ed9004e80a"
+    },
+    "engine/world.py": {
+      "from_v2_9_10": "37262120e0cae5274980dd176bdf8591e9f4c8531f451cc3fb55f7632cdd88ed",
+      "sha256": "d365f870d57d56f65b9b6d3c960ffbbadcfa184bf795882b622946a88819893e"
+    },
+    "game/__init__.py": {
+      "from_v2_9_10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/admin.py": {
+      "from_v2_9_10": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249",
+      "sha256": "2cb953531515e565f494e5be9419dcd28733d9a464bcee202ae911ee56ac5249"
+    },
+    "game/artwork.py": {
+      "from_v2_9_10": "af571095a0038728f5b84f83907cb15021cfe397107339c56b644da0ccc72cb5",
+      "sha256": "af571095a0038728f5b84f83907cb15021cfe397107339c56b644da0ccc72cb5"
+    },
+    "game/catalogue.json": {
+      "from_v2_9_10": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566",
+      "sha256": "6978baf78c700c3f0c3f699e19ffb0b741c4a0cb50f39623b3d8516ca7d39566"
+    },
+    "game/catalogue.py": {
+      "from_v2_9_10": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7",
+      "sha256": "8f65a632ab455f27bbabd03c06efa2dd2a2fd49c69835e07a2a11fb518b7faf7"
+    },
+    "game/management/__init__.py": {
+      "from_v2_9_10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/commands/__init__.py": {
+      "from_v2_9_10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/management/commands/seed_game.py": {
+      "from_v2_9_10": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42",
+      "sha256": "74bfe071f4b6fad768ae1177a576367fd3ee1557b00e1c1627588b04137a5c42"
+    },
+    "game/migrations/0001_initial.py": {
+      "from_v2_9_10": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728",
+      "sha256": "a8ef36d40e63975f2f60c0d61b51baa05f237508de7d79fce4b80e95ebbb3728"
+    },
+    "game/migrations/__init__.py": {
+      "from_v2_9_10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game/models.py": {
+      "from_v2_9_10": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a",
+      "sha256": "fefd1736dab8513285ec88a0576d1fc23b004d0f0c85e4de61ee9bd201b9604a"
+    },
+    "game/static/game/alley.webp": {
+      "from_v2_9_10": "bd8d90b84029420f5b7067e499ef5bc6a729ad8ce666f38167ec1bc3f2b830d6",
+      "sha256": "bd8d90b84029420f5b7067e499ef5bc6a729ad8ce666f38167ec1bc3f2b830d6"
+    },
+    "game/static/game/audio.js": {
+      "from_v2_9_10": "6de1dd5b39379001dee7a640029106e41ab1e877dfcf6e98cae245497f80d492",
+      "sha256": "6de1dd5b39379001dee7a640029106e41ab1e877dfcf6e98cae245497f80d492"
+    },
+    "game/static/game/battle-art-registry.json": {
+      "from_v2_9_10": "60483b1cd7ae8ec50036f06d673b29c14b95d627961d5be876b41574397db9e4",
+      "sha256": "60483b1cd7ae8ec50036f06d673b29c14b95d627961d5be876b41574397db9e4"
+    },
+    "game/static/game/battle-field.svg": {
+      "from_v2_9_10": "e01a99a39acbd2a5169b369f773ac94681d26981a6ca7b429d647f0321dbd349",
+      "sha256": "e01a99a39acbd2a5169b369f773ac94681d26981a6ca7b429d647f0321dbd349"
+    },
+    "game/static/game/battle-painted-basement-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "35836a26e2fe6d5643863b82fad4548f042fce1511313d9718807e99e17400ce",
+      "sha256": "35836a26e2fe6d5643863b82fad4548f042fce1511313d9718807e99e17400ce"
+    },
+    "game/static/game/battle-painted-basement-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "b71a498a6451c15e84dee6bc1877e86e4d42999487ddcc18633d7aedb1df47a4",
+      "sha256": "b71a498a6451c15e84dee6bc1877e86e4d42999487ddcc18633d7aedb1df47a4"
+    },
+    "game/static/game/battle-painted-basement-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "e0a718416d95b669a2fbf6fc38aca0ab67e9aa120e5c070717f6e87d9f779218",
+      "sha256": "e0a718416d95b669a2fbf6fc38aca0ab67e9aa120e5c070717f6e87d9f779218"
+    },
+    "game/static/game/battle-painted-basement-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "cda4520d7cfdd3c41f6473904acfe5588dffaa0d77f1e738bc710ce8067badf8",
+      "sha256": "cda4520d7cfdd3c41f6473904acfe5588dffaa0d77f1e738bc710ce8067badf8"
+    },
+    "game/static/game/battle-painted-basement-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "b2cb55a52300b8d7b7679a563bb4b6d4e6b0b2462ae4567badf82e2b517d3f9c",
+      "sha256": "b2cb55a52300b8d7b7679a563bb4b6d4e6b0b2462ae4567badf82e2b517d3f9c"
+    },
+    "game/static/game/battle-painted-basement-dragon-dragon.webp": {
+      "from_v2_9_10": "a213e705c137f557b763916ee32f2f1f3c712d95d98b21547fd346aef6f57148",
+      "sha256": "a213e705c137f557b763916ee32f2f1f3c712d95d98b21547fd346aef6f57148"
+    },
+    "game/static/game/battle-painted-basement-dragon-giant-giant.webp": {
+      "from_v2_9_10": "8b366dd1c264ab8c94045f09696d37607043eb986ef407bf7eef9cdc20629b83",
+      "sha256": "8b366dd1c264ab8c94045f09696d37607043eb986ef407bf7eef9cdc20629b83"
+    },
+    "game/static/game/battle-painted-basement-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "af245af3baeeb541a98e22bc3ec9b4291cd34c56d4f5e3749f5e8bf9c75dd56a",
+      "sha256": "af245af3baeeb541a98e22bc3ec9b4291cd34c56d4f5e3749f5e8bf9c75dd56a"
+    },
+    "game/static/game/battle-painted-basement-dragon-giant-snake.webp": {
+      "from_v2_9_10": "a44bde75d0d5b40f2ce6f73296daa390b234a4d41f7f9cbb809903a361826fd7",
+      "sha256": "a44bde75d0d5b40f2ce6f73296daa390b234a4d41f7f9cbb809903a361826fd7"
+    },
+    "game/static/game/battle-painted-basement-dragon-giant-spider.webp": {
+      "from_v2_9_10": "d26832a1b34b67d6fb6febee402fc0929be3f7e97e781542ac659033f470361d",
+      "sha256": "d26832a1b34b67d6fb6febee402fc0929be3f7e97e781542ac659033f470361d"
+    },
+    "game/static/game/battle-painted-basement-dragon-giant.webp": {
+      "from_v2_9_10": "ff872b8d89cb7d97196aaf12a6fc3f4a264957904c8f36e98ebffcce9ddf4b99",
+      "sha256": "ff872b8d89cb7d97196aaf12a6fc3f4a264957904c8f36e98ebffcce9ddf4b99"
+    },
+    "game/static/game/battle-painted-basement-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "8c2d86f4e8e752b19c26d6aaa8f446d22dd6e0eb8e573a316b0c77f2cf25c486",
+      "sha256": "8c2d86f4e8e752b19c26d6aaa8f446d22dd6e0eb8e573a316b0c77f2cf25c486"
+    },
+    "game/static/game/battle-painted-basement-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "d462c0eb9014a4aee56eca314a28f2979fe6705674acd439195a288f993b2838",
+      "sha256": "d462c0eb9014a4aee56eca314a28f2979fe6705674acd439195a288f993b2838"
+    },
+    "game/static/game/battle-painted-basement-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "9700867a28608fc862aa0efdf741494fb8b5338d4831abdd9011c68f8765fb94",
+      "sha256": "9700867a28608fc862aa0efdf741494fb8b5338d4831abdd9011c68f8765fb94"
+    },
+    "game/static/game/battle-painted-basement-dragon-lizard.webp": {
+      "from_v2_9_10": "bedc722c952160f4ee33d4e92230397e303d72bfa7126008aa9ce75a7c87a225",
+      "sha256": "bedc722c952160f4ee33d4e92230397e303d72bfa7126008aa9ce75a7c87a225"
+    },
+    "game/static/game/battle-painted-basement-dragon-snake-snake.webp": {
+      "from_v2_9_10": "ac34da749410a3ab028f8a2c668c78a730c9d271886eebb0f8674ef179be41bb",
+      "sha256": "ac34da749410a3ab028f8a2c668c78a730c9d271886eebb0f8674ef179be41bb"
+    },
+    "game/static/game/battle-painted-basement-dragon-snake-spider.webp": {
+      "from_v2_9_10": "7f986f0813dfb30dc6b94c7c0a6c9fb980b67f9f8848d8f2694528441aae48b3",
+      "sha256": "7f986f0813dfb30dc6b94c7c0a6c9fb980b67f9f8848d8f2694528441aae48b3"
+    },
+    "game/static/game/battle-painted-basement-dragon-snake.webp": {
+      "from_v2_9_10": "c76a77832f4f1d689e8061a8e542f39e188008cc9e421fbe41c81377b2e27206",
+      "sha256": "c76a77832f4f1d689e8061a8e542f39e188008cc9e421fbe41c81377b2e27206"
+    },
+    "game/static/game/battle-painted-basement-dragon-spider-spider.webp": {
+      "from_v2_9_10": "0a1d32792b62bef83e6c05214490d40a9892303b6d5db4783af0d33d3bc74a94",
+      "sha256": "0a1d32792b62bef83e6c05214490d40a9892303b6d5db4783af0d33d3bc74a94"
+    },
+    "game/static/game/battle-painted-basement-dragon-spider.webp": {
+      "from_v2_9_10": "6b28e09da38138e176aee398e7ed3d7c8d8ec971ca991a5b196c81b605d44248",
+      "sha256": "6b28e09da38138e176aee398e7ed3d7c8d8ec971ca991a5b196c81b605d44248"
+    },
+    "game/static/game/battle-painted-basement-dragon.webp": {
+      "from_v2_9_10": "ca351598cdc05702dbfd6d7f5a6778b57e7fd86c739b522f18f4d369001b00b0",
+      "sha256": "ca351598cdc05702dbfd6d7f5a6778b57e7fd86c739b522f18f4d369001b00b0"
+    },
+    "game/static/game/battle-painted-basement-giant-giant-giant.webp": {
+      "from_v2_9_10": "81b16663e8df2229d3a09a4d17dba675e704dcf5d8a86038b230c6adcd7cae3c",
+      "sha256": "81b16663e8df2229d3a09a4d17dba675e704dcf5d8a86038b230c6adcd7cae3c"
+    },
+    "game/static/game/battle-painted-basement-giant-giant-lizard.webp": {
+      "from_v2_9_10": "697aaa75429979392954ca85095c994bce40bedab190be4123d06f91d2e057f9",
+      "sha256": "697aaa75429979392954ca85095c994bce40bedab190be4123d06f91d2e057f9"
+    },
+    "game/static/game/battle-painted-basement-giant-giant-snake.webp": {
+      "from_v2_9_10": "a0b5821ebe89b1799bf38d91de8596fe1301a6c8bbff534ce2a2003cce966553",
+      "sha256": "a0b5821ebe89b1799bf38d91de8596fe1301a6c8bbff534ce2a2003cce966553"
+    },
+    "game/static/game/battle-painted-basement-giant-giant-spider.webp": {
+      "from_v2_9_10": "0c8403526b00bb90e0e9055aebded3272450374dfe021b5b1972895a60d2e4df",
+      "sha256": "0c8403526b00bb90e0e9055aebded3272450374dfe021b5b1972895a60d2e4df"
+    },
+    "game/static/game/battle-painted-basement-giant-giant.webp": {
+      "from_v2_9_10": "d67c76299b03db6e200f9d710a8c9565a27a8b16451921e43673d6d44007724a",
+      "sha256": "d67c76299b03db6e200f9d710a8c9565a27a8b16451921e43673d6d44007724a"
+    },
+    "game/static/game/battle-painted-basement-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "f69d9daf4c73d90a7795d10f654e7069f8ac53cefce96bf3d49bf22e82adb1db",
+      "sha256": "f69d9daf4c73d90a7795d10f654e7069f8ac53cefce96bf3d49bf22e82adb1db"
+    },
+    "game/static/game/battle-painted-basement-giant-lizard-snake.webp": {
+      "from_v2_9_10": "7b39fa08988c3a37559a0532d98a8ddb0889224a54a1701d7e8afc525a91b10a",
+      "sha256": "7b39fa08988c3a37559a0532d98a8ddb0889224a54a1701d7e8afc525a91b10a"
+    },
+    "game/static/game/battle-painted-basement-giant-lizard-spider.webp": {
+      "from_v2_9_10": "af2f10baf0cb0c79b97992acd9eb41166c71e6de6d80d4210cb5588f4de7400b",
+      "sha256": "af2f10baf0cb0c79b97992acd9eb41166c71e6de6d80d4210cb5588f4de7400b"
+    },
+    "game/static/game/battle-painted-basement-giant-lizard.webp": {
+      "from_v2_9_10": "80332f4272615ba770499530bb3906fc162292afcc551cb0ca014d77bd0d0626",
+      "sha256": "80332f4272615ba770499530bb3906fc162292afcc551cb0ca014d77bd0d0626"
+    },
+    "game/static/game/battle-painted-basement-giant-snake-snake.webp": {
+      "from_v2_9_10": "48481fb0eb493745869852d395beaa10d1ca9002a3871933b13c5e27c84e33bf",
+      "sha256": "48481fb0eb493745869852d395beaa10d1ca9002a3871933b13c5e27c84e33bf"
+    },
+    "game/static/game/battle-painted-basement-giant-snake-spider.webp": {
+      "from_v2_9_10": "115f5da7726301b99cf832bdb1c17cd1064c9c23d085577fb24c6c2e5efd98cc",
+      "sha256": "115f5da7726301b99cf832bdb1c17cd1064c9c23d085577fb24c6c2e5efd98cc"
+    },
+    "game/static/game/battle-painted-basement-giant-snake.webp": {
+      "from_v2_9_10": "c2eff9ecc74f2bd75be3b6f4d830b56414e5e3c26d96d337ded5741019171419",
+      "sha256": "c2eff9ecc74f2bd75be3b6f4d830b56414e5e3c26d96d337ded5741019171419"
+    },
+    "game/static/game/battle-painted-basement-giant-spider-spider.webp": {
+      "from_v2_9_10": "6c1fd8c7b59641f895da34125c252ddd48b62dad5926a2b46e3060faf6ee9631",
+      "sha256": "6c1fd8c7b59641f895da34125c252ddd48b62dad5926a2b46e3060faf6ee9631"
+    },
+    "game/static/game/battle-painted-basement-giant-spider.webp": {
+      "from_v2_9_10": "6527e841ba24015267b6f34a148f161dd14e3f5a1d9754061b19521f771de141",
+      "sha256": "6527e841ba24015267b6f34a148f161dd14e3f5a1d9754061b19521f771de141"
+    },
+    "game/static/game/battle-painted-basement-giant.webp": {
+      "from_v2_9_10": "93bd2baea9608bcc208f293d3db1f6b8765f7f658634cc8b0fec15ecef17c441",
+      "sha256": "93bd2baea9608bcc208f293d3db1f6b8765f7f658634cc8b0fec15ecef17c441"
+    },
+    "game/static/game/battle-painted-basement-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "c6e5b0501d0156d952ed0e5f7d67df0b014e01513fd75b7cf04ef84a465fa640",
+      "sha256": "c6e5b0501d0156d952ed0e5f7d67df0b014e01513fd75b7cf04ef84a465fa640"
+    },
+    "game/static/game/battle-painted-basement-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "90a925ef59a7e15edeeb10901b4af3507a316398a79905d09bbadc3fcfe9e483",
+      "sha256": "90a925ef59a7e15edeeb10901b4af3507a316398a79905d09bbadc3fcfe9e483"
+    },
+    "game/static/game/battle-painted-basement-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "e32083773fa6e608df1f73a9fb1075f8a0e7d4603a739ab9e211d64d370ba77d",
+      "sha256": "e32083773fa6e608df1f73a9fb1075f8a0e7d4603a739ab9e211d64d370ba77d"
+    },
+    "game/static/game/battle-painted-basement-lizard-lizard.webp": {
+      "from_v2_9_10": "b8e01d2c3a97ae36a4907c70323f080376e4708048dc8990a766417c4f9e5a21",
+      "sha256": "b8e01d2c3a97ae36a4907c70323f080376e4708048dc8990a766417c4f9e5a21"
+    },
+    "game/static/game/battle-painted-basement-lizard-snake-snake.webp": {
+      "from_v2_9_10": "ccf12488f58e69e21524b09e038e1f81bc70d3cb87f05cc55981dbe289740154",
+      "sha256": "ccf12488f58e69e21524b09e038e1f81bc70d3cb87f05cc55981dbe289740154"
+    },
+    "game/static/game/battle-painted-basement-lizard-snake-spider.webp": {
+      "from_v2_9_10": "7aa8eabd6bd6dff712285d05895047be48a1050ae2f1a1902bfd3dbc57fcbc26",
+      "sha256": "7aa8eabd6bd6dff712285d05895047be48a1050ae2f1a1902bfd3dbc57fcbc26"
+    },
+    "game/static/game/battle-painted-basement-lizard-snake.webp": {
+      "from_v2_9_10": "333366e4c0639765c2f19bb956e8ce55b0fbe4e46a99782503d8bd080bcc3369",
+      "sha256": "333366e4c0639765c2f19bb956e8ce55b0fbe4e46a99782503d8bd080bcc3369"
+    },
+    "game/static/game/battle-painted-basement-lizard-spider-spider.webp": {
+      "from_v2_9_10": "7bc326784ad77f498708b989e97d37b1897b266c9abcba2fd228d49e9b66d03a",
+      "sha256": "7bc326784ad77f498708b989e97d37b1897b266c9abcba2fd228d49e9b66d03a"
+    },
+    "game/static/game/battle-painted-basement-lizard-spider.webp": {
+      "from_v2_9_10": "09ee7e6bec35d02b02868781ab3bb3c17211223d14ebb571727118d3348eb1af",
+      "sha256": "09ee7e6bec35d02b02868781ab3bb3c17211223d14ebb571727118d3348eb1af"
+    },
+    "game/static/game/battle-painted-basement-lizard.webp": {
+      "from_v2_9_10": "b00db7029087188a12b85b52891c3fa766f69d23a102dfc489af94603e4aa0f1",
+      "sha256": "b00db7029087188a12b85b52891c3fa766f69d23a102dfc489af94603e4aa0f1"
+    },
+    "game/static/game/battle-painted-basement-snake-snake-snake.webp": {
+      "from_v2_9_10": "0010a9156fb5fd76fe5b3217255b0a9399869ee92610b50dcf49662f82f43e35",
+      "sha256": "0010a9156fb5fd76fe5b3217255b0a9399869ee92610b50dcf49662f82f43e35"
+    },
+    "game/static/game/battle-painted-basement-snake-snake-spider.webp": {
+      "from_v2_9_10": "a9586edaa635bbbe523a8fdc84ff1385b884fd1b4437495c3b69a7b10d92f534",
+      "sha256": "a9586edaa635bbbe523a8fdc84ff1385b884fd1b4437495c3b69a7b10d92f534"
+    },
+    "game/static/game/battle-painted-basement-snake-snake.webp": {
+      "from_v2_9_10": "2070895159ee842968a85b0e6898d40929935d9462d68bc4e1ba88b77b845cb2",
+      "sha256": "2070895159ee842968a85b0e6898d40929935d9462d68bc4e1ba88b77b845cb2"
+    },
+    "game/static/game/battle-painted-basement-snake-spider-spider.webp": {
+      "from_v2_9_10": "b1a741df9d7aea8861220919ab6e8b8c5761b385802e3255c512cbe846d1b796",
+      "sha256": "b1a741df9d7aea8861220919ab6e8b8c5761b385802e3255c512cbe846d1b796"
+    },
+    "game/static/game/battle-painted-basement-snake-spider.webp": {
+      "from_v2_9_10": "4fa459de5c8c5ab02ecf075eab88ce3f2aecf8474d61635c8b8e798e580d64b8",
+      "sha256": "4fa459de5c8c5ab02ecf075eab88ce3f2aecf8474d61635c8b8e798e580d64b8"
+    },
+    "game/static/game/battle-painted-basement-snake.webp": {
+      "from_v2_9_10": "2e73bbcae4453f914700fec07e8772f264a04c925a4db3df632d84f3eaef0de0",
+      "sha256": "2e73bbcae4453f914700fec07e8772f264a04c925a4db3df632d84f3eaef0de0"
+    },
+    "game/static/game/battle-painted-basement-spider-spider-spider.webp": {
+      "from_v2_9_10": "c9a3f35da5d604309bd332e26ae1498697b4a7290d8752e64921f37df8d146be",
+      "sha256": "c9a3f35da5d604309bd332e26ae1498697b4a7290d8752e64921f37df8d146be"
+    },
+    "game/static/game/battle-painted-basement-spider-spider.webp": {
+      "from_v2_9_10": "0df27bb996c5fc57be1a3779b4386f60f4ad32702747dd6c7549bd5a7088ad29",
+      "sha256": "0df27bb996c5fc57be1a3779b4386f60f4ad32702747dd6c7549bd5a7088ad29"
+    },
+    "game/static/game/battle-painted-basement-spider.webp": {
+      "from_v2_9_10": "9ae8743d6665abdd06851771afba27c8e0f0e4015e6f71b13319ad7c8ccc3bf7",
+      "sha256": "9ae8743d6665abdd06851771afba27c8e0f0e4015e6f71b13319ad7c8ccc3bf7"
+    },
+    "game/static/game/battle-painted-cave-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "4ade329ab2793df2e5fd56b32fce74f2424128655955a9c5a956e2ff7e61ece3",
+      "sha256": "4ade329ab2793df2e5fd56b32fce74f2424128655955a9c5a956e2ff7e61ece3"
+    },
+    "game/static/game/battle-painted-cave-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "fb7bd70e26987a3b9e6d2d4163a2caeb2aac9f9363ccda8824200e2e5329028b",
+      "sha256": "fb7bd70e26987a3b9e6d2d4163a2caeb2aac9f9363ccda8824200e2e5329028b"
+    },
+    "game/static/game/battle-painted-cave-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "078aa67210e48f3990171cbb52490bac2d3b20ab93c06e1aea2168505aa65bf9",
+      "sha256": "078aa67210e48f3990171cbb52490bac2d3b20ab93c06e1aea2168505aa65bf9"
+    },
+    "game/static/game/battle-painted-cave-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "6f497c29cc70f3926cd9549e2263238d80d70e63d997b34a5925aa57255874bb",
+      "sha256": "6f497c29cc70f3926cd9549e2263238d80d70e63d997b34a5925aa57255874bb"
+    },
+    "game/static/game/battle-painted-cave-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "1e28ec5621f763f0c9cd30a9886ad5f9dd07f92768788d0f6ca8e07f8de73ef0",
+      "sha256": "1e28ec5621f763f0c9cd30a9886ad5f9dd07f92768788d0f6ca8e07f8de73ef0"
+    },
+    "game/static/game/battle-painted-cave-dragon-dragon.webp": {
+      "from_v2_9_10": "1c942cb87daaa7dca330721af38cd9a7bd0b9dbc9f5e620d8908bee038349dba",
+      "sha256": "1c942cb87daaa7dca330721af38cd9a7bd0b9dbc9f5e620d8908bee038349dba"
+    },
+    "game/static/game/battle-painted-cave-dragon-giant-giant.webp": {
+      "from_v2_9_10": "1238e20f998763b005609f8300dfaf979e563c4378cd2f26f42fa083cbda2172",
+      "sha256": "1238e20f998763b005609f8300dfaf979e563c4378cd2f26f42fa083cbda2172"
+    },
+    "game/static/game/battle-painted-cave-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "4c24bcdbc543896cb0a0c76145658079cef0921471bf302e636470dc3a0ed579",
+      "sha256": "4c24bcdbc543896cb0a0c76145658079cef0921471bf302e636470dc3a0ed579"
+    },
+    "game/static/game/battle-painted-cave-dragon-giant-snake.webp": {
+      "from_v2_9_10": "b83687843d0f11e2c5afa78b927ab06f45ed570c0fff4ad5233162f4cdb360bf",
+      "sha256": "b83687843d0f11e2c5afa78b927ab06f45ed570c0fff4ad5233162f4cdb360bf"
+    },
+    "game/static/game/battle-painted-cave-dragon-giant-spider.webp": {
+      "from_v2_9_10": "b83ce04f35051f913f1c45e32a68c997eb4198fce897cf4be63b5205bdbf86ce",
+      "sha256": "b83ce04f35051f913f1c45e32a68c997eb4198fce897cf4be63b5205bdbf86ce"
+    },
+    "game/static/game/battle-painted-cave-dragon-giant.webp": {
+      "from_v2_9_10": "37097e8bb4dfc57300cc3c793f7ddc846e52dad82ad946a2f30e1e69fd1144a2",
+      "sha256": "37097e8bb4dfc57300cc3c793f7ddc846e52dad82ad946a2f30e1e69fd1144a2"
+    },
+    "game/static/game/battle-painted-cave-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "ad6e9dbd287aff09d519ad0080868091fbd8364382e1caac7e0570ea49cf6533",
+      "sha256": "ad6e9dbd287aff09d519ad0080868091fbd8364382e1caac7e0570ea49cf6533"
+    },
+    "game/static/game/battle-painted-cave-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "84d74097857867773bc819f9b131133a554aa9fa63b288626a99b2c6d8169425",
+      "sha256": "84d74097857867773bc819f9b131133a554aa9fa63b288626a99b2c6d8169425"
+    },
+    "game/static/game/battle-painted-cave-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "0b45619675009a4b60f01899fe62421ee5e2c2b951703cc1982ba299ed71f01c",
+      "sha256": "0b45619675009a4b60f01899fe62421ee5e2c2b951703cc1982ba299ed71f01c"
+    },
+    "game/static/game/battle-painted-cave-dragon-lizard.webp": {
+      "from_v2_9_10": "a4c006cfbee92d960cc78404634ffa5194c68bd832a1d0d508238deaca17bbe4",
+      "sha256": "a4c006cfbee92d960cc78404634ffa5194c68bd832a1d0d508238deaca17bbe4"
+    },
+    "game/static/game/battle-painted-cave-dragon-snake-snake.webp": {
+      "from_v2_9_10": "dcbd4f9e17d6274d74f00180b37e4fb34b610e3bfaa5c2292c814c3b9666911f",
+      "sha256": "dcbd4f9e17d6274d74f00180b37e4fb34b610e3bfaa5c2292c814c3b9666911f"
+    },
+    "game/static/game/battle-painted-cave-dragon-snake-spider.webp": {
+      "from_v2_9_10": "8cb08040c565d2bc5b55a68eab8c4927a8210d594870d2a7614c665962b79072",
+      "sha256": "8cb08040c565d2bc5b55a68eab8c4927a8210d594870d2a7614c665962b79072"
+    },
+    "game/static/game/battle-painted-cave-dragon-snake.webp": {
+      "from_v2_9_10": "82a321221a7c1756be37616f6865ba99966e15d9d5159d4c75322c4683d3d7aa",
+      "sha256": "82a321221a7c1756be37616f6865ba99966e15d9d5159d4c75322c4683d3d7aa"
+    },
+    "game/static/game/battle-painted-cave-dragon-spider-spider.webp": {
+      "from_v2_9_10": "95fe9b607be1873ab9b70f85736af45795e12da38ca28640826df0db540248da",
+      "sha256": "95fe9b607be1873ab9b70f85736af45795e12da38ca28640826df0db540248da"
+    },
+    "game/static/game/battle-painted-cave-dragon-spider.webp": {
+      "from_v2_9_10": "d7a211724ea4e4d50eae1510c2f4b36f8b1d03b74e524fdad93c010a8716eb64",
+      "sha256": "d7a211724ea4e4d50eae1510c2f4b36f8b1d03b74e524fdad93c010a8716eb64"
+    },
+    "game/static/game/battle-painted-cave-dragon.webp": {
+      "from_v2_9_10": "43bbbcda6afbed2dba463d67eb9edff7710712f9a5728bc16a4dada8be3777f7",
+      "sha256": "43bbbcda6afbed2dba463d67eb9edff7710712f9a5728bc16a4dada8be3777f7"
+    },
+    "game/static/game/battle-painted-cave-giant-giant-giant.webp": {
+      "from_v2_9_10": "4b80efd921d15826638d4d4d4c0f9360828c2ad819cdd0e4d33002e2cdcc87c1",
+      "sha256": "4b80efd921d15826638d4d4d4c0f9360828c2ad819cdd0e4d33002e2cdcc87c1"
+    },
+    "game/static/game/battle-painted-cave-giant-giant-lizard.webp": {
+      "from_v2_9_10": "43cf449a383b4b6c6e4537aa996bb784543f105f05a235a76c6a1f74cad6663c",
+      "sha256": "43cf449a383b4b6c6e4537aa996bb784543f105f05a235a76c6a1f74cad6663c"
+    },
+    "game/static/game/battle-painted-cave-giant-giant-snake.webp": {
+      "from_v2_9_10": "dfc04f747bd6151379b06cb8e6ecf4964471506f0877d44359e6c87cb99c3d02",
+      "sha256": "dfc04f747bd6151379b06cb8e6ecf4964471506f0877d44359e6c87cb99c3d02"
+    },
+    "game/static/game/battle-painted-cave-giant-giant-spider.webp": {
+      "from_v2_9_10": "0e690740379270039c3716f748354db5aeb161d53cae277f0da7a09c2fdde881",
+      "sha256": "0e690740379270039c3716f748354db5aeb161d53cae277f0da7a09c2fdde881"
+    },
+    "game/static/game/battle-painted-cave-giant-giant.webp": {
+      "from_v2_9_10": "179d494beb40203fb257e1cda20e71bb0bfc661df8613f3a1202444938517d91",
+      "sha256": "179d494beb40203fb257e1cda20e71bb0bfc661df8613f3a1202444938517d91"
+    },
+    "game/static/game/battle-painted-cave-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "6038035b7c97ebced26e1eed8fe7a66dae1865ba366c37acae12a63dae85f12e",
+      "sha256": "6038035b7c97ebced26e1eed8fe7a66dae1865ba366c37acae12a63dae85f12e"
+    },
+    "game/static/game/battle-painted-cave-giant-lizard-snake.webp": {
+      "from_v2_9_10": "7a3da04aee670d703fe313096214d1f6eaad455b337ca8221ded21abe3d09450",
+      "sha256": "7a3da04aee670d703fe313096214d1f6eaad455b337ca8221ded21abe3d09450"
+    },
+    "game/static/game/battle-painted-cave-giant-lizard-spider.webp": {
+      "from_v2_9_10": "7bf52195b7a5b2d1157ee08f02771b1a85d274c023892d09f0de59fa506bc0f8",
+      "sha256": "7bf52195b7a5b2d1157ee08f02771b1a85d274c023892d09f0de59fa506bc0f8"
+    },
+    "game/static/game/battle-painted-cave-giant-lizard.webp": {
+      "from_v2_9_10": "9b69e8b671878473be6923a23ec24f655aa304fb0b71b50b99fb32c8a99e52c0",
+      "sha256": "9b69e8b671878473be6923a23ec24f655aa304fb0b71b50b99fb32c8a99e52c0"
+    },
+    "game/static/game/battle-painted-cave-giant-snake-snake.webp": {
+      "from_v2_9_10": "9b5777453ce175944ff5208e763aaa94a3e19b16b0cd594094a1f0232efac7a3",
+      "sha256": "9b5777453ce175944ff5208e763aaa94a3e19b16b0cd594094a1f0232efac7a3"
+    },
+    "game/static/game/battle-painted-cave-giant-snake-spider.webp": {
+      "from_v2_9_10": "1bfcd8f9d719c61049ac87f45b967e4c3270de35ff0d18587df829cf2d7bf4b1",
+      "sha256": "1bfcd8f9d719c61049ac87f45b967e4c3270de35ff0d18587df829cf2d7bf4b1"
+    },
+    "game/static/game/battle-painted-cave-giant-snake.webp": {
+      "from_v2_9_10": "9a18835c00a6e984fa8d0ac0dc458eb7983fb15f2c00d9123ee80ad01d740fa3",
+      "sha256": "9a18835c00a6e984fa8d0ac0dc458eb7983fb15f2c00d9123ee80ad01d740fa3"
+    },
+    "game/static/game/battle-painted-cave-giant-spider-spider.webp": {
+      "from_v2_9_10": "eff1545853ebbc7a264d2d6039c20eece9e792733cc2fb537a8696413623fc34",
+      "sha256": "eff1545853ebbc7a264d2d6039c20eece9e792733cc2fb537a8696413623fc34"
+    },
+    "game/static/game/battle-painted-cave-giant-spider.webp": {
+      "from_v2_9_10": "4d7fc481418b37572d85091441c8706749d4e47404140b9dd7a127b21e6ac51a",
+      "sha256": "4d7fc481418b37572d85091441c8706749d4e47404140b9dd7a127b21e6ac51a"
+    },
+    "game/static/game/battle-painted-cave-giant.webp": {
+      "from_v2_9_10": "a0e54ec64c10132e27087aaee153e2938c0bef6a5899d04e9f2efe7078caf59e",
+      "sha256": "a0e54ec64c10132e27087aaee153e2938c0bef6a5899d04e9f2efe7078caf59e"
+    },
+    "game/static/game/battle-painted-cave-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "3850f48bd5bd0ee63d06ee56619b9cbabdf6e8eb38c500704f8bd1884dd36253",
+      "sha256": "3850f48bd5bd0ee63d06ee56619b9cbabdf6e8eb38c500704f8bd1884dd36253"
+    },
+    "game/static/game/battle-painted-cave-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "6ea50ea0edc46073ffbe37a87107571b1fc7dc261645ea95a57483bd2333b1b3",
+      "sha256": "6ea50ea0edc46073ffbe37a87107571b1fc7dc261645ea95a57483bd2333b1b3"
+    },
+    "game/static/game/battle-painted-cave-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "76eee9a83dbbe252e97199c89fbb51bb2558155f5da451af9dceaa0ff9c6648f",
+      "sha256": "76eee9a83dbbe252e97199c89fbb51bb2558155f5da451af9dceaa0ff9c6648f"
+    },
+    "game/static/game/battle-painted-cave-lizard-lizard.webp": {
+      "from_v2_9_10": "956119c7f44a6ee91cd5647424bc9adb412dd7eb90c8b97f052f73acc72d73aa",
+      "sha256": "956119c7f44a6ee91cd5647424bc9adb412dd7eb90c8b97f052f73acc72d73aa"
+    },
+    "game/static/game/battle-painted-cave-lizard-snake-snake.webp": {
+      "from_v2_9_10": "1d539a1f7cb6862cb116cd0c25a8d1da74bfe5fc27427ad3681d502e2fa53680",
+      "sha256": "1d539a1f7cb6862cb116cd0c25a8d1da74bfe5fc27427ad3681d502e2fa53680"
+    },
+    "game/static/game/battle-painted-cave-lizard-snake-spider.webp": {
+      "from_v2_9_10": "900231255e27a4360f847a358340b77dd3a8efd7d0caabb94016e19b8e397170",
+      "sha256": "900231255e27a4360f847a358340b77dd3a8efd7d0caabb94016e19b8e397170"
+    },
+    "game/static/game/battle-painted-cave-lizard-snake.webp": {
+      "from_v2_9_10": "4b9e90a8f001a87fa380916bd607f5debaf04994d02d52e3d1dfd8e2916879a9",
+      "sha256": "4b9e90a8f001a87fa380916bd607f5debaf04994d02d52e3d1dfd8e2916879a9"
+    },
+    "game/static/game/battle-painted-cave-lizard-spider-spider.webp": {
+      "from_v2_9_10": "5b821554caeff3c463ef43918ea4385dd16dc895ed686b83eaef1b432ce78fa9",
+      "sha256": "5b821554caeff3c463ef43918ea4385dd16dc895ed686b83eaef1b432ce78fa9"
+    },
+    "game/static/game/battle-painted-cave-lizard-spider.webp": {
+      "from_v2_9_10": "74039a98b243f1e34fb31b478eea111d0cc03cb1908a57dcc9ae9e4ce44855fe",
+      "sha256": "74039a98b243f1e34fb31b478eea111d0cc03cb1908a57dcc9ae9e4ce44855fe"
+    },
+    "game/static/game/battle-painted-cave-lizard.webp": {
+      "from_v2_9_10": "c99de49666b938b49192e5706212eedd3271f009bac15d69345e11fc3dafe766",
+      "sha256": "c99de49666b938b49192e5706212eedd3271f009bac15d69345e11fc3dafe766"
+    },
+    "game/static/game/battle-painted-cave-snake-snake-snake.webp": {
+      "from_v2_9_10": "f982208a6cf59536352408bab85801ea9d8de3491958987a232074591160a15e",
+      "sha256": "f982208a6cf59536352408bab85801ea9d8de3491958987a232074591160a15e"
+    },
+    "game/static/game/battle-painted-cave-snake-snake-spider.webp": {
+      "from_v2_9_10": "7b9d0672f249532e333e5189ecce66351560c42a8a6956aa70c8a0d04e8b83cf",
+      "sha256": "7b9d0672f249532e333e5189ecce66351560c42a8a6956aa70c8a0d04e8b83cf"
+    },
+    "game/static/game/battle-painted-cave-snake-snake.webp": {
+      "from_v2_9_10": "f620e9f26ac6d8d47a392b81a702cbecc975a5ee9905740cab88a3dd2811074a",
+      "sha256": "f620e9f26ac6d8d47a392b81a702cbecc975a5ee9905740cab88a3dd2811074a"
+    },
+    "game/static/game/battle-painted-cave-snake-spider-spider.webp": {
+      "from_v2_9_10": "aa8c0962a39ca2837b798fc5b18bb1d11b69ed82cc2aa5dea554810a6aa02b8c",
+      "sha256": "aa8c0962a39ca2837b798fc5b18bb1d11b69ed82cc2aa5dea554810a6aa02b8c"
+    },
+    "game/static/game/battle-painted-cave-snake-spider.webp": {
+      "from_v2_9_10": "9f864e16ab9fa2f5767a866d0dc59798a7f7cd3594a88e05fa5a7af0b8009206",
+      "sha256": "9f864e16ab9fa2f5767a866d0dc59798a7f7cd3594a88e05fa5a7af0b8009206"
+    },
+    "game/static/game/battle-painted-cave-snake.webp": {
+      "from_v2_9_10": "17239813ce4a3fcaeda9df124ddc7fe077a3dac2867bc98d8a84b95cc71dfce3",
+      "sha256": "17239813ce4a3fcaeda9df124ddc7fe077a3dac2867bc98d8a84b95cc71dfce3"
+    },
+    "game/static/game/battle-painted-cave-spider-spider-spider.webp": {
+      "from_v2_9_10": "8c6c7af8b95dfa00d3787b8b906bb01c05a54425fadf7cf7e07771c5c750ec78",
+      "sha256": "8c6c7af8b95dfa00d3787b8b906bb01c05a54425fadf7cf7e07771c5c750ec78"
+    },
+    "game/static/game/battle-painted-cave-spider-spider.webp": {
+      "from_v2_9_10": "72c1751171fa50f5f400c7a460f899d263d686b6b8c513a9a0b9bcb23b684411",
+      "sha256": "72c1751171fa50f5f400c7a460f899d263d686b6b8c513a9a0b9bcb23b684411"
+    },
+    "game/static/game/battle-painted-cave-spider.webp": {
+      "from_v2_9_10": "76d6459376f823c43cc6de11e1e64d19dc8c7b46a41f0d6b1ac655cf93d6d824",
+      "sha256": "76d6459376f823c43cc6de11e1e64d19dc8c7b46a41f0d6b1ac655cf93d6d824"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "098d39b4f3ad0539b93435e0b66a009dd52b8471293f6c4f535dd34c33568518",
+      "sha256": "098d39b4f3ad0539b93435e0b66a009dd52b8471293f6c4f535dd34c33568518"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "7bf7ef716c19d6928c8039ef07ef823812a72e67e7268f9de628a959575c3347",
+      "sha256": "7bf7ef716c19d6928c8039ef07ef823812a72e67e7268f9de628a959575c3347"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "091bed456549ef63824ed730d248deca6261e9a65a9dd3046780d187e41a381b",
+      "sha256": "091bed456549ef63824ed730d248deca6261e9a65a9dd3046780d187e41a381b"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "92de0df1f9d736f3d2b14fcf39b8561a076ed984ab9d027c35665efa1f7596cb",
+      "sha256": "92de0df1f9d736f3d2b14fcf39b8561a076ed984ab9d027c35665efa1f7596cb"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "42229f4a368097de0ea411e4a3d88b3c984af48d056e5be5b122b5457ed6aa72",
+      "sha256": "42229f4a368097de0ea411e4a3d88b3c984af48d056e5be5b122b5457ed6aa72"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-dragon.webp": {
+      "from_v2_9_10": "a553c72c255be4040817c5c881806a74755f1ded6d11ce06014e3611fa13aac5",
+      "sha256": "a553c72c255be4040817c5c881806a74755f1ded6d11ce06014e3611fa13aac5"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-giant-giant.webp": {
+      "from_v2_9_10": "3ae89e584f66993510a994e6f2386850b6b5977b2191bda1fe0ee899c55606a9",
+      "sha256": "3ae89e584f66993510a994e6f2386850b6b5977b2191bda1fe0ee899c55606a9"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "446a683aab7fc859be40155a57b7084089ca7b34c449c2377c67201a22b06ce0",
+      "sha256": "446a683aab7fc859be40155a57b7084089ca7b34c449c2377c67201a22b06ce0"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-giant-snake.webp": {
+      "from_v2_9_10": "d8545c7705a92276fe2ba3e842018f13c0910e281cb9de8a94eaf585487ce632",
+      "sha256": "d8545c7705a92276fe2ba3e842018f13c0910e281cb9de8a94eaf585487ce632"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-giant-spider.webp": {
+      "from_v2_9_10": "08a799af61c35d225ef2cc4d75976cb34dde6c53a9f02bdd8603f49a5baff1da",
+      "sha256": "08a799af61c35d225ef2cc4d75976cb34dde6c53a9f02bdd8603f49a5baff1da"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-giant.webp": {
+      "from_v2_9_10": "1cae672675e7d1338ae2447697a41e2df4be58a318daab3d5711bc918ff62ac3",
+      "sha256": "1cae672675e7d1338ae2447697a41e2df4be58a318daab3d5711bc918ff62ac3"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "e7d41bd9b44f3952169ceecfa0537be10123e0148ac2cdb8d69116b88819ea4a",
+      "sha256": "e7d41bd9b44f3952169ceecfa0537be10123e0148ac2cdb8d69116b88819ea4a"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "32904f028528b4d370000fe8197ed6c191205ba8d0d9ab2bac050a6731164f71",
+      "sha256": "32904f028528b4d370000fe8197ed6c191205ba8d0d9ab2bac050a6731164f71"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "11c6867eacd99a7c7a608ffb20438f8b6cc69d0ed4b834d687d542d3b0a00b93",
+      "sha256": "11c6867eacd99a7c7a608ffb20438f8b6cc69d0ed4b834d687d542d3b0a00b93"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-lizard.webp": {
+      "from_v2_9_10": "756436dee6a4068b19246f97f42aa54b69d4ca4f8011c62764fa31fba84a2df1",
+      "sha256": "756436dee6a4068b19246f97f42aa54b69d4ca4f8011c62764fa31fba84a2df1"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-snake-snake.webp": {
+      "from_v2_9_10": "55b15d9eac9c8b7be3a64384decbc0a51dbaeba4979660ab649a9c5937dabcf2",
+      "sha256": "55b15d9eac9c8b7be3a64384decbc0a51dbaeba4979660ab649a9c5937dabcf2"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-snake-spider.webp": {
+      "from_v2_9_10": "b8f0122da99c3d873b4b91339cd9bd00e1bc9f2535cd2c02ef2e9bf80a9c8ba8",
+      "sha256": "b8f0122da99c3d873b4b91339cd9bd00e1bc9f2535cd2c02ef2e9bf80a9c8ba8"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-snake.webp": {
+      "from_v2_9_10": "23e56ac47523e360062eef37e56847d773a1251d176127b523e1820384ce42f8",
+      "sha256": "23e56ac47523e360062eef37e56847d773a1251d176127b523e1820384ce42f8"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-spider-spider.webp": {
+      "from_v2_9_10": "c6dc74529b21fe563b65f764cedf819ca029c9cbea5313a083e44e7d6cae3e04",
+      "sha256": "c6dc74529b21fe563b65f764cedf819ca029c9cbea5313a083e44e7d6cae3e04"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon-spider.webp": {
+      "from_v2_9_10": "bb216e9a549ecba5e620049f39fe7cfb948e167f4b2c0cf902b44d18ac101f6c",
+      "sha256": "bb216e9a549ecba5e620049f39fe7cfb948e167f4b2c0cf902b44d18ac101f6c"
+    },
+    "game/static/game/battle-painted-crossing-bridge-dragon.webp": {
+      "from_v2_9_10": "225cfe11b1b1b8c20e7450bcddad740ab433b0926ca0647134acea5be927dded",
+      "sha256": "225cfe11b1b1b8c20e7450bcddad740ab433b0926ca0647134acea5be927dded"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-giant-giant.webp": {
+      "from_v2_9_10": "8c31b6f8fd872e90ac9f566f9877ddb2c0a4fac9db428544392110ddebf6c6d0",
+      "sha256": "8c31b6f8fd872e90ac9f566f9877ddb2c0a4fac9db428544392110ddebf6c6d0"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-giant-lizard.webp": {
+      "from_v2_9_10": "f270bae707a667e3f5cf2edf109264a80dfb40447ca456941161676ae2319f7a",
+      "sha256": "f270bae707a667e3f5cf2edf109264a80dfb40447ca456941161676ae2319f7a"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-giant-snake.webp": {
+      "from_v2_9_10": "2073770621e891e5f5f654702d4225ee9ee75bab1f1d3dc9a0c15f30259ae97d",
+      "sha256": "2073770621e891e5f5f654702d4225ee9ee75bab1f1d3dc9a0c15f30259ae97d"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-giant-spider.webp": {
+      "from_v2_9_10": "aa09826082c71997aa1c5d04b06c0ab401f5fd282e14e471c05ef998ce9b05ab",
+      "sha256": "aa09826082c71997aa1c5d04b06c0ab401f5fd282e14e471c05ef998ce9b05ab"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-giant.webp": {
+      "from_v2_9_10": "484eeda122ce2e33052b727cac743b87ef944efea18385bce8053e38520cba72",
+      "sha256": "484eeda122ce2e33052b727cac743b87ef944efea18385bce8053e38520cba72"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "15351bca7c7b35c5d6644ec0187daafb32a87d91a8b8d04e137c0dc741be9a83",
+      "sha256": "15351bca7c7b35c5d6644ec0187daafb32a87d91a8b8d04e137c0dc741be9a83"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-lizard-snake.webp": {
+      "from_v2_9_10": "b627c61260490f8e96a8da4cbd346d45d3021390584f71ad48708a98ae578588",
+      "sha256": "b627c61260490f8e96a8da4cbd346d45d3021390584f71ad48708a98ae578588"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-lizard-spider.webp": {
+      "from_v2_9_10": "184ddb43b73adaccb9dac9b398afea140880e73693c64b51659afadfc515a9af",
+      "sha256": "184ddb43b73adaccb9dac9b398afea140880e73693c64b51659afadfc515a9af"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-lizard.webp": {
+      "from_v2_9_10": "25be22893130d1e7c10c9236a08cdfa9dcea611ef877274f6753c54ecbdd5c58",
+      "sha256": "25be22893130d1e7c10c9236a08cdfa9dcea611ef877274f6753c54ecbdd5c58"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-snake-snake.webp": {
+      "from_v2_9_10": "8d7718f615f09adfa1c3a615c3a86934a99d03711644ce057f798d6e4d611833",
+      "sha256": "8d7718f615f09adfa1c3a615c3a86934a99d03711644ce057f798d6e4d611833"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-snake-spider.webp": {
+      "from_v2_9_10": "32f747a8a1a09d2a8d13e2cc5912d79d9456560d86db56107e5fe7f8f120c7a7",
+      "sha256": "32f747a8a1a09d2a8d13e2cc5912d79d9456560d86db56107e5fe7f8f120c7a7"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-snake.webp": {
+      "from_v2_9_10": "26924c18183f0cbe21dccd6a2063bbc1c41d14d5a3a3341a3e1489866634d385",
+      "sha256": "26924c18183f0cbe21dccd6a2063bbc1c41d14d5a3a3341a3e1489866634d385"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-spider-spider.webp": {
+      "from_v2_9_10": "4d9eda65f3c5b7bc7498d047688cb56c553c855bfc8b2ce200777752295cfbf8",
+      "sha256": "4d9eda65f3c5b7bc7498d047688cb56c553c855bfc8b2ce200777752295cfbf8"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant-spider.webp": {
+      "from_v2_9_10": "3bb5fdfde09c911187f06210c168d879ef19ad1fb00671a362a4deaaae955cbf",
+      "sha256": "3bb5fdfde09c911187f06210c168d879ef19ad1fb00671a362a4deaaae955cbf"
+    },
+    "game/static/game/battle-painted-crossing-bridge-giant.webp": {
+      "from_v2_9_10": "340841d9f632fa0de2a4f9f0343ea77a4c9613e5f5809ff27e212c869bb218d3",
+      "sha256": "340841d9f632fa0de2a4f9f0343ea77a4c9613e5f5809ff27e212c869bb218d3"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "a48cb14c8acfc4c7148bc32dbad9e026fa8adb476edb1bc2695f14003cd3d458",
+      "sha256": "a48cb14c8acfc4c7148bc32dbad9e026fa8adb476edb1bc2695f14003cd3d458"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "17d63c865f0f6924ce66ad2f44a5bc94035fe36d2027c2379044d2e67e1c5dda",
+      "sha256": "17d63c865f0f6924ce66ad2f44a5bc94035fe36d2027c2379044d2e67e1c5dda"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "8bff70fc2a239e8ecedcdba7f001aaa4be9f09cc35ef13bcad7730e6077e54e2",
+      "sha256": "8bff70fc2a239e8ecedcdba7f001aaa4be9f09cc35ef13bcad7730e6077e54e2"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-lizard.webp": {
+      "from_v2_9_10": "ec747aa9088de8b36b3908d305e33eb8ad4279ec9d3a23be12c788a9b7af05fd",
+      "sha256": "ec747aa9088de8b36b3908d305e33eb8ad4279ec9d3a23be12c788a9b7af05fd"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-snake-snake.webp": {
+      "from_v2_9_10": "49b7f8f0c1af786f78a0d5803ec0b78b598daef9e0b695a46de01a14a5e1a33c",
+      "sha256": "49b7f8f0c1af786f78a0d5803ec0b78b598daef9e0b695a46de01a14a5e1a33c"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-snake-spider.webp": {
+      "from_v2_9_10": "4b7cb2273339f91e623d918c340bde26be609f8a2e097cae91859477fdf5daf9",
+      "sha256": "4b7cb2273339f91e623d918c340bde26be609f8a2e097cae91859477fdf5daf9"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-snake.webp": {
+      "from_v2_9_10": "5c6863445bbb8fdfc8cb1c8a9be813620c67efb99fafe539bf6521e69e4a32ae",
+      "sha256": "5c6863445bbb8fdfc8cb1c8a9be813620c67efb99fafe539bf6521e69e4a32ae"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-spider-spider.webp": {
+      "from_v2_9_10": "9a15567a1393087b0def7c6dfea2840dee618f6a3a9b5fd970ac26d9945b8412",
+      "sha256": "9a15567a1393087b0def7c6dfea2840dee618f6a3a9b5fd970ac26d9945b8412"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard-spider.webp": {
+      "from_v2_9_10": "4d3ca3e3bb6c59ebf04e732f1b6ff0227955a2c687be136aeba2464c121dc521",
+      "sha256": "4d3ca3e3bb6c59ebf04e732f1b6ff0227955a2c687be136aeba2464c121dc521"
+    },
+    "game/static/game/battle-painted-crossing-bridge-lizard.webp": {
+      "from_v2_9_10": "fd556654541292efb27940ad58f2841faaf5b9a99b424751bfcba30b29ccd87f",
+      "sha256": "fd556654541292efb27940ad58f2841faaf5b9a99b424751bfcba30b29ccd87f"
+    },
+    "game/static/game/battle-painted-crossing-bridge-snake-snake-snake.webp": {
+      "from_v2_9_10": "ce4d0d6d6b377f01b2e448c54c5c3890fa19d997014597b1deb4f17fcccc0eb8",
+      "sha256": "ce4d0d6d6b377f01b2e448c54c5c3890fa19d997014597b1deb4f17fcccc0eb8"
+    },
+    "game/static/game/battle-painted-crossing-bridge-snake-snake-spider.webp": {
+      "from_v2_9_10": "f7462144a04bc26a7bba751554888d4776f8f5a6776c31a1467ab07321faff6c",
+      "sha256": "f7462144a04bc26a7bba751554888d4776f8f5a6776c31a1467ab07321faff6c"
+    },
+    "game/static/game/battle-painted-crossing-bridge-snake-snake.webp": {
+      "from_v2_9_10": "8182754ef32ca8b1100a204f8c6ea015ab4556c89cebb49dc0fc8591ebdf8e78",
+      "sha256": "8182754ef32ca8b1100a204f8c6ea015ab4556c89cebb49dc0fc8591ebdf8e78"
+    },
+    "game/static/game/battle-painted-crossing-bridge-snake-spider-spider.webp": {
+      "from_v2_9_10": "1d1f47a06d7115ab4886f8e22e6d031011758db1b192463127d5e39c5aea7c94",
+      "sha256": "1d1f47a06d7115ab4886f8e22e6d031011758db1b192463127d5e39c5aea7c94"
+    },
+    "game/static/game/battle-painted-crossing-bridge-snake-spider.webp": {
+      "from_v2_9_10": "1b093c9d177751b51fa1814531fc1f9b8f868f4bf81b62b4f800e86f45febd9c",
+      "sha256": "1b093c9d177751b51fa1814531fc1f9b8f868f4bf81b62b4f800e86f45febd9c"
+    },
+    "game/static/game/battle-painted-crossing-bridge-snake.webp": {
+      "from_v2_9_10": "c8329db97416765a793a844704d1858a8d2ae9d7fb21b191ca8aa28185710d54",
+      "sha256": "c8329db97416765a793a844704d1858a8d2ae9d7fb21b191ca8aa28185710d54"
+    },
+    "game/static/game/battle-painted-crossing-bridge-spider-spider-spider.webp": {
+      "from_v2_9_10": "6d034bb838e4bfef09f5b77ed5c91cc0c061decc236bcf858f63c0e8746e7767",
+      "sha256": "6d034bb838e4bfef09f5b77ed5c91cc0c061decc236bcf858f63c0e8746e7767"
+    },
+    "game/static/game/battle-painted-crossing-bridge-spider-spider.webp": {
+      "from_v2_9_10": "d10c846e73693572561b28cdadc584c2f3aa6aee71c574a8b2737ea4ec5e381b",
+      "sha256": "d10c846e73693572561b28cdadc584c2f3aa6aee71c574a8b2737ea4ec5e381b"
+    },
+    "game/static/game/battle-painted-crossing-bridge-spider.webp": {
+      "from_v2_9_10": "6d1a9bba419c7086ba4d7def23cee3421e8e652bfae2dece2947d0fe7610c133",
+      "sha256": "6d1a9bba419c7086ba4d7def23cee3421e8e652bfae2dece2947d0fe7610c133"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "627e91a2d3d67d49189c47a8e0ffe0eb3f85a5d929093d2fea6ab35702166d16",
+      "sha256": "627e91a2d3d67d49189c47a8e0ffe0eb3f85a5d929093d2fea6ab35702166d16"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "062311ec8a3f1d31fd00d94bae55da283abe0b957c1a805a956f0c6faedb9f63",
+      "sha256": "062311ec8a3f1d31fd00d94bae55da283abe0b957c1a805a956f0c6faedb9f63"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "a549e9c3bbf39a99b6b4e08306bf89fcbdcdfd72c2d9ecc4fc70c1fa29a6f343",
+      "sha256": "a549e9c3bbf39a99b6b4e08306bf89fcbdcdfd72c2d9ecc4fc70c1fa29a6f343"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "b91c2a8f6b8dce6248dca9316d76def3b44eb14fb2e9d48e8fa8311a49f35847",
+      "sha256": "b91c2a8f6b8dce6248dca9316d76def3b44eb14fb2e9d48e8fa8311a49f35847"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "9d223284c78b60690a192e38eb217c1360866123ce034a8e606e5562faa6741f",
+      "sha256": "9d223284c78b60690a192e38eb217c1360866123ce034a8e606e5562faa6741f"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-dragon.webp": {
+      "from_v2_9_10": "26223625e023496edb410a27cffa3d4ec6405561b6edebcd8ca2ee53cc91c842",
+      "sha256": "26223625e023496edb410a27cffa3d4ec6405561b6edebcd8ca2ee53cc91c842"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-giant-giant.webp": {
+      "from_v2_9_10": "238f093a75d3022bf13b53dbda2c721520c8cb278afa5c674daa005041cf9733",
+      "sha256": "238f093a75d3022bf13b53dbda2c721520c8cb278afa5c674daa005041cf9733"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "f8f3a72312bc36d1089b2b3f4a1cecf28e4cc8c940cc4abe900d420b90745248",
+      "sha256": "f8f3a72312bc36d1089b2b3f4a1cecf28e4cc8c940cc4abe900d420b90745248"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-giant-snake.webp": {
+      "from_v2_9_10": "586782dd71cfe3ebfb5cca1998499cd48dbc5f7aaadc8c77e83f2b63bec6eef0",
+      "sha256": "586782dd71cfe3ebfb5cca1998499cd48dbc5f7aaadc8c77e83f2b63bec6eef0"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-giant-spider.webp": {
+      "from_v2_9_10": "d65cc23fcd7d4faceb41e840a4aee1b74370fd8b6936fdedf81653e24fdc4663",
+      "sha256": "d65cc23fcd7d4faceb41e840a4aee1b74370fd8b6936fdedf81653e24fdc4663"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-giant.webp": {
+      "from_v2_9_10": "4ef015258a29065b2463c0dbea0e89e65251b0d75825a51ae6a498bc5ae603bc",
+      "sha256": "4ef015258a29065b2463c0dbea0e89e65251b0d75825a51ae6a498bc5ae603bc"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "ba3dac8cc31c4a31ab77d18b5e30f21bb9e54eecee4a57158feea3d5a43d5014",
+      "sha256": "ba3dac8cc31c4a31ab77d18b5e30f21bb9e54eecee4a57158feea3d5a43d5014"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "1213517dbec91e414af37e3471c262f6aec2e9e85a85be45a3e875332a9afd8e",
+      "sha256": "1213517dbec91e414af37e3471c262f6aec2e9e85a85be45a3e875332a9afd8e"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "9b1009068d87f0b65bd8922259491af2d86977b883dae3cb99b7406f7ea5a53c",
+      "sha256": "9b1009068d87f0b65bd8922259491af2d86977b883dae3cb99b7406f7ea5a53c"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-lizard.webp": {
+      "from_v2_9_10": "32f9741f243113340e7992bad471651eac447d47f460463bef3bd2a12345cf5d",
+      "sha256": "32f9741f243113340e7992bad471651eac447d47f460463bef3bd2a12345cf5d"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-snake-snake.webp": {
+      "from_v2_9_10": "36ca016b7eae70eb5ef1fa2f221f5104bff771fcdb52a95d469d33642ea9a7db",
+      "sha256": "36ca016b7eae70eb5ef1fa2f221f5104bff771fcdb52a95d469d33642ea9a7db"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-snake-spider.webp": {
+      "from_v2_9_10": "6d19830532716f77c8db1ad5dff5bdac4ca19db32259890d2964377e5a306de6",
+      "sha256": "6d19830532716f77c8db1ad5dff5bdac4ca19db32259890d2964377e5a306de6"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-snake.webp": {
+      "from_v2_9_10": "1464d81fd4433fd03353b5a7fff2c6c512ae93129408dc13a05576311ec7a3eb",
+      "sha256": "1464d81fd4433fd03353b5a7fff2c6c512ae93129408dc13a05576311ec7a3eb"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-spider-spider.webp": {
+      "from_v2_9_10": "85d97191b7315f96e1c0a0b5f4792a0d93637a37abfd48881e78eaa9b11073d3",
+      "sha256": "85d97191b7315f96e1c0a0b5f4792a0d93637a37abfd48881e78eaa9b11073d3"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon-spider.webp": {
+      "from_v2_9_10": "2c36a884dabe6d7274c96977d634a477e3233de29819ea533140f49ee41d3c4d",
+      "sha256": "2c36a884dabe6d7274c96977d634a477e3233de29819ea533140f49ee41d3c4d"
+    },
+    "game/static/game/battle-painted-crossing-ruins-dragon.webp": {
+      "from_v2_9_10": "76354aa500491843a8998c586bc1b248f592c047a9ebbe3b4c0210e1621e12e1",
+      "sha256": "76354aa500491843a8998c586bc1b248f592c047a9ebbe3b4c0210e1621e12e1"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-giant-giant.webp": {
+      "from_v2_9_10": "b91b42ac571371ed6c75a24059423b2c25eacefc78b74024fff42cdada10819b",
+      "sha256": "b91b42ac571371ed6c75a24059423b2c25eacefc78b74024fff42cdada10819b"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-giant-lizard.webp": {
+      "from_v2_9_10": "72100e9ebf1af4769860de10a4117efd4afa3a6f49869ef139816ef204f534ba",
+      "sha256": "72100e9ebf1af4769860de10a4117efd4afa3a6f49869ef139816ef204f534ba"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-giant-snake.webp": {
+      "from_v2_9_10": "bc8726a54c24511f8cdc08e2eea834e11e80b71fddd6e0161d3937d80170e525",
+      "sha256": "bc8726a54c24511f8cdc08e2eea834e11e80b71fddd6e0161d3937d80170e525"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-giant-spider.webp": {
+      "from_v2_9_10": "0bedc49b941831d87134f70c3b86f2e9c8ee0675f846c5c0efec2056eda737d7",
+      "sha256": "0bedc49b941831d87134f70c3b86f2e9c8ee0675f846c5c0efec2056eda737d7"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-giant.webp": {
+      "from_v2_9_10": "2402fbf4f246458b046deaa41ae8974b71d97f065ac40d5a51ce3813663dd320",
+      "sha256": "2402fbf4f246458b046deaa41ae8974b71d97f065ac40d5a51ce3813663dd320"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "e670a73aa7ba2ae16382a5c445779a2f2e9f5a90d66fc814b485e84cfbcfc999",
+      "sha256": "e670a73aa7ba2ae16382a5c445779a2f2e9f5a90d66fc814b485e84cfbcfc999"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-lizard-snake.webp": {
+      "from_v2_9_10": "ddafa21dbda09687cc6693b572053ab48cf16ce95c6ab43aeefc572c48874fd8",
+      "sha256": "ddafa21dbda09687cc6693b572053ab48cf16ce95c6ab43aeefc572c48874fd8"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-lizard-spider.webp": {
+      "from_v2_9_10": "6ffb451b5a07299a7575204fd259a4f40840527096df567c5f9b5ada82933acd",
+      "sha256": "6ffb451b5a07299a7575204fd259a4f40840527096df567c5f9b5ada82933acd"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-lizard.webp": {
+      "from_v2_9_10": "bfb96cd68d57c2a907883f13fccaa7b2210085d992c195c227f0e0fd9821458a",
+      "sha256": "bfb96cd68d57c2a907883f13fccaa7b2210085d992c195c227f0e0fd9821458a"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-snake-snake.webp": {
+      "from_v2_9_10": "cb1908892b597a9f868c79f8e1330d8787d75556a86ab91f4b51322c5f1c5c50",
+      "sha256": "cb1908892b597a9f868c79f8e1330d8787d75556a86ab91f4b51322c5f1c5c50"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-snake-spider.webp": {
+      "from_v2_9_10": "3da66500c56731f5d1b4bcbf084ce1899d7741e4bf65b0c27015e52a56a9b455",
+      "sha256": "3da66500c56731f5d1b4bcbf084ce1899d7741e4bf65b0c27015e52a56a9b455"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-snake.webp": {
+      "from_v2_9_10": "6dd376c1c68ad0158b6b3a7b185fe65d30a5dd629b4bea47032ee44fb19cba2a",
+      "sha256": "6dd376c1c68ad0158b6b3a7b185fe65d30a5dd629b4bea47032ee44fb19cba2a"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-spider-spider.webp": {
+      "from_v2_9_10": "0eb2248fc63120ac3d016b7863fd7f97bdae6e5252109310b716a8dd49c4789b",
+      "sha256": "0eb2248fc63120ac3d016b7863fd7f97bdae6e5252109310b716a8dd49c4789b"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant-spider.webp": {
+      "from_v2_9_10": "fe92f8b384b1805e3142b68dd891030d660f0a8b02349c63ac4552de8af1f92e",
+      "sha256": "fe92f8b384b1805e3142b68dd891030d660f0a8b02349c63ac4552de8af1f92e"
+    },
+    "game/static/game/battle-painted-crossing-ruins-giant.webp": {
+      "from_v2_9_10": "26ff34f3c611179ec13336d4edd09ef5d7a25e7883befe7788bb9a75e89b526b",
+      "sha256": "26ff34f3c611179ec13336d4edd09ef5d7a25e7883befe7788bb9a75e89b526b"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "111b185d908c9f899570cb6c3f6046f982f6c0b35e797e63464fd681a35dd84d",
+      "sha256": "111b185d908c9f899570cb6c3f6046f982f6c0b35e797e63464fd681a35dd84d"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "3b059c4a1e94b970d1454e59544a5d924211ebe6fc3e17429b10c7d9dc5a9790",
+      "sha256": "3b059c4a1e94b970d1454e59544a5d924211ebe6fc3e17429b10c7d9dc5a9790"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "b8ec8db7373b12e6a5be2d99c6384fb0f18fc25b9d8b805e1e4f49b692b127d4",
+      "sha256": "b8ec8db7373b12e6a5be2d99c6384fb0f18fc25b9d8b805e1e4f49b692b127d4"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-lizard.webp": {
+      "from_v2_9_10": "73b16b7de1e34d1ee54c8ff65054de6c0ce1334f5eb6444780285c775b4c9e42",
+      "sha256": "73b16b7de1e34d1ee54c8ff65054de6c0ce1334f5eb6444780285c775b4c9e42"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-snake-snake.webp": {
+      "from_v2_9_10": "50618de5e24d0beca611e9814afb5497ba6c563d478422ff916d1b4eb0bbd0c5",
+      "sha256": "50618de5e24d0beca611e9814afb5497ba6c563d478422ff916d1b4eb0bbd0c5"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-snake-spider.webp": {
+      "from_v2_9_10": "1b2de93a52b57b47a7827683b800d7f1e7016a26cdad76e16a83660533d33814",
+      "sha256": "1b2de93a52b57b47a7827683b800d7f1e7016a26cdad76e16a83660533d33814"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-snake.webp": {
+      "from_v2_9_10": "84f163c7d71494ba509bb64e8bf2ed01013b0fe3e168d3d41a53d6a7281f9f32",
+      "sha256": "84f163c7d71494ba509bb64e8bf2ed01013b0fe3e168d3d41a53d6a7281f9f32"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-spider-spider.webp": {
+      "from_v2_9_10": "21861112c3b80c702247f5b8d866c039c114eca24e71ccd2c96cb9dc5c4a104e",
+      "sha256": "21861112c3b80c702247f5b8d866c039c114eca24e71ccd2c96cb9dc5c4a104e"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard-spider.webp": {
+      "from_v2_9_10": "f6b4d2a53f9f8be2d7734632adbd643faf670e47d65265fb4f81bea36b29e9a6",
+      "sha256": "f6b4d2a53f9f8be2d7734632adbd643faf670e47d65265fb4f81bea36b29e9a6"
+    },
+    "game/static/game/battle-painted-crossing-ruins-lizard.webp": {
+      "from_v2_9_10": "52aad4b6cfefc20a6be65c2ebcee914cbe27c0f4792de051e9a1370606c32c0c",
+      "sha256": "52aad4b6cfefc20a6be65c2ebcee914cbe27c0f4792de051e9a1370606c32c0c"
+    },
+    "game/static/game/battle-painted-crossing-ruins-snake-snake-snake.webp": {
+      "from_v2_9_10": "b5206ba70a7707a1433ada083f9282b8f23c6575a924b9bcfbe663bb64d04255",
+      "sha256": "b5206ba70a7707a1433ada083f9282b8f23c6575a924b9bcfbe663bb64d04255"
+    },
+    "game/static/game/battle-painted-crossing-ruins-snake-snake-spider.webp": {
+      "from_v2_9_10": "3621c0a1b8963ec5d57ceb9b9202d73f9668c9ff21384f1bd30ca1069b57cdcf",
+      "sha256": "3621c0a1b8963ec5d57ceb9b9202d73f9668c9ff21384f1bd30ca1069b57cdcf"
+    },
+    "game/static/game/battle-painted-crossing-ruins-snake-snake.webp": {
+      "from_v2_9_10": "2a95946b90bdbb5137326fd8206aad8a230826e48f693f02e05efefcd0516338",
+      "sha256": "2a95946b90bdbb5137326fd8206aad8a230826e48f693f02e05efefcd0516338"
+    },
+    "game/static/game/battle-painted-crossing-ruins-snake-spider-spider.webp": {
+      "from_v2_9_10": "0ff975c5cdb546eb1ccfcfbd9a15f45aac62d0d9f3337ac1fc80bd4a01dc69dd",
+      "sha256": "0ff975c5cdb546eb1ccfcfbd9a15f45aac62d0d9f3337ac1fc80bd4a01dc69dd"
+    },
+    "game/static/game/battle-painted-crossing-ruins-snake-spider.webp": {
+      "from_v2_9_10": "a7ad8aa06dd3a5c469404071a7510ee4f3d0ee6edbf808e7eeeffd63afab47b2",
+      "sha256": "a7ad8aa06dd3a5c469404071a7510ee4f3d0ee6edbf808e7eeeffd63afab47b2"
+    },
+    "game/static/game/battle-painted-crossing-ruins-snake.webp": {
+      "from_v2_9_10": "fca37901c38dc5a190cff50e171725ade16e29e58d531453cdbd65f00de1bfc4",
+      "sha256": "fca37901c38dc5a190cff50e171725ade16e29e58d531453cdbd65f00de1bfc4"
+    },
+    "game/static/game/battle-painted-crossing-ruins-spider-spider-spider.webp": {
+      "from_v2_9_10": "7ea7e377c10d892fe533718b527104ae2d5e67c261e624583a75f04eb7dd493f",
+      "sha256": "7ea7e377c10d892fe533718b527104ae2d5e67c261e624583a75f04eb7dd493f"
+    },
+    "game/static/game/battle-painted-crossing-ruins-spider-spider.webp": {
+      "from_v2_9_10": "42998140b8f933630e31bb16b4511fc960257cbf6ad127fd8a59b478b6637431",
+      "sha256": "42998140b8f933630e31bb16b4511fc960257cbf6ad127fd8a59b478b6637431"
+    },
+    "game/static/game/battle-painted-crossing-ruins-spider.webp": {
+      "from_v2_9_10": "e1ada70093972db95118f2ad63bf324c1857b577bd2abcad61b5c451462b2b64",
+      "sha256": "e1ada70093972db95118f2ad63bf324c1857b577bd2abcad61b5c451462b2b64"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "54e437789f10641d279e5a77a32775c0d8723a934839918b4741bce27229b600",
+      "sha256": "54e437789f10641d279e5a77a32775c0d8723a934839918b4741bce27229b600"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "dcdddbc839ab3895aa083e3d4ef447220dbf77ba994bf0e620a16ad0ca24a11f",
+      "sha256": "dcdddbc839ab3895aa083e3d4ef447220dbf77ba994bf0e620a16ad0ca24a11f"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "886124cfdabbd3c5743c857d4742047c1b9877719fb8492b2e392c5ac496bed2",
+      "sha256": "886124cfdabbd3c5743c857d4742047c1b9877719fb8492b2e392c5ac496bed2"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "c7e0f7d04f9291de991520710a90ed50a9f8f3f50f7f534506f83766f00173a0",
+      "sha256": "c7e0f7d04f9291de991520710a90ed50a9f8f3f50f7f534506f83766f00173a0"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "9f7fabc73769b77e2603addd1217fa93c152634b2280a321ee2e5953d1de6366",
+      "sha256": "9f7fabc73769b77e2603addd1217fa93c152634b2280a321ee2e5953d1de6366"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-dragon.webp": {
+      "from_v2_9_10": "a92ae2bb048404655056b950691f651807cbd98b64d9b596c3e722ec0c9df247",
+      "sha256": "a92ae2bb048404655056b950691f651807cbd98b64d9b596c3e722ec0c9df247"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-giant-giant.webp": {
+      "from_v2_9_10": "ba4d7ce165577fe7f78903e825bc5801e29f71dc838f583f68c0d595dda494b3",
+      "sha256": "ba4d7ce165577fe7f78903e825bc5801e29f71dc838f583f68c0d595dda494b3"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "3cb351e950e601c3b2759b7abf51d98ed8e2f8c44ec5236e577f8bb82145399a",
+      "sha256": "3cb351e950e601c3b2759b7abf51d98ed8e2f8c44ec5236e577f8bb82145399a"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-giant-snake.webp": {
+      "from_v2_9_10": "77b13441f2851b15ee0b2f2053dfce7bc3a2425ea3c169f968d0103ea9aa931d",
+      "sha256": "77b13441f2851b15ee0b2f2053dfce7bc3a2425ea3c169f968d0103ea9aa931d"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-giant-spider.webp": {
+      "from_v2_9_10": "542ac037da141ac826d267c8a6a9cdc00a7655cc5c629c7ab64d444a36be28e2",
+      "sha256": "542ac037da141ac826d267c8a6a9cdc00a7655cc5c629c7ab64d444a36be28e2"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-giant.webp": {
+      "from_v2_9_10": "ef5583850a743b4152445ce3245d395806b62ddd4a8f042acb5602e697550ce5",
+      "sha256": "ef5583850a743b4152445ce3245d395806b62ddd4a8f042acb5602e697550ce5"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "878f9f74a0a3ce433b7ced4f158413acf5d51e4fa65bca268b424751c461ef53",
+      "sha256": "878f9f74a0a3ce433b7ced4f158413acf5d51e4fa65bca268b424751c461ef53"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "39667f13694ccd7fe3f78615fc90204c4b78251836adab284e23e52ab3619e8d",
+      "sha256": "39667f13694ccd7fe3f78615fc90204c4b78251836adab284e23e52ab3619e8d"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "9498f4632567379fc8944c0d81a28ae124d068af9d8ef2fcdff3ec697c3d4930",
+      "sha256": "9498f4632567379fc8944c0d81a28ae124d068af9d8ef2fcdff3ec697c3d4930"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-lizard.webp": {
+      "from_v2_9_10": "ee4ffa70219b301b8132f44f710b4f0f69d1395465a03c041d3fade85c63c8d2",
+      "sha256": "ee4ffa70219b301b8132f44f710b4f0f69d1395465a03c041d3fade85c63c8d2"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-snake-snake.webp": {
+      "from_v2_9_10": "4f983c4be33fe04d493ee6fc26a941becfe0cdfebd74ac5db777565738b8812b",
+      "sha256": "4f983c4be33fe04d493ee6fc26a941becfe0cdfebd74ac5db777565738b8812b"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-snake-spider.webp": {
+      "from_v2_9_10": "ee72271a82d7667f1e2ab77c14c91474994f649c5997e45a0db5404d7efa55a1",
+      "sha256": "ee72271a82d7667f1e2ab77c14c91474994f649c5997e45a0db5404d7efa55a1"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-snake.webp": {
+      "from_v2_9_10": "ebc903aff94e2386e3215db80d58eae1dee7d5b6fb371bd8d0d5ea47bc479eba",
+      "sha256": "ebc903aff94e2386e3215db80d58eae1dee7d5b6fb371bd8d0d5ea47bc479eba"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-spider-spider.webp": {
+      "from_v2_9_10": "0bdee243b4134694507f9455b20fffd22cbad66c4f1e2a312abd91fe664feaf2",
+      "sha256": "0bdee243b4134694507f9455b20fffd22cbad66c4f1e2a312abd91fe664feaf2"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon-spider.webp": {
+      "from_v2_9_10": "8c080508cebccb8fd7381b7ec419ee20697014e3db3afaea16826ec506b08ec2",
+      "sha256": "8c080508cebccb8fd7381b7ec419ee20697014e3db3afaea16826ec506b08ec2"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-dragon.webp": {
+      "from_v2_9_10": "63720c945c41a99d4ef34a32b1a91a53bdde641aaec74ba0276f4b6db47aa240",
+      "sha256": "63720c945c41a99d4ef34a32b1a91a53bdde641aaec74ba0276f4b6db47aa240"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-giant-giant.webp": {
+      "from_v2_9_10": "5d0f167398b10bc812e1aede819262de1e7200f6fe8459ad54b31dca97e73de0",
+      "sha256": "5d0f167398b10bc812e1aede819262de1e7200f6fe8459ad54b31dca97e73de0"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-giant-lizard.webp": {
+      "from_v2_9_10": "15710ebdcad70f188571f0165ccc32008f2db28776f41fc4ddf1a03b235c62c8",
+      "sha256": "15710ebdcad70f188571f0165ccc32008f2db28776f41fc4ddf1a03b235c62c8"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-giant-snake.webp": {
+      "from_v2_9_10": "db43e5803707ce173751a55d70a5e420d16b1201648b692f83eeb4446b635335",
+      "sha256": "db43e5803707ce173751a55d70a5e420d16b1201648b692f83eeb4446b635335"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-giant-spider.webp": {
+      "from_v2_9_10": "11b69cfa9771f9192d669a0db154b3c4788860ee40daf64c132fb27f486722a3",
+      "sha256": "11b69cfa9771f9192d669a0db154b3c4788860ee40daf64c132fb27f486722a3"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-giant.webp": {
+      "from_v2_9_10": "7c60e84ac123bf588a5b8ba340c9fd591bd1a4c52427bc2e4b77e849218936c9",
+      "sha256": "7c60e84ac123bf588a5b8ba340c9fd591bd1a4c52427bc2e4b77e849218936c9"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "efbda31206c98fb0da5a0980b1c7f0a570f50dc052c8a05ebca26410c9ecd3f4",
+      "sha256": "efbda31206c98fb0da5a0980b1c7f0a570f50dc052c8a05ebca26410c9ecd3f4"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-lizard-snake.webp": {
+      "from_v2_9_10": "9fc4d46856f8f7c4b452ce7347f0406a5acf96fba3828ff7872a10358859f026",
+      "sha256": "9fc4d46856f8f7c4b452ce7347f0406a5acf96fba3828ff7872a10358859f026"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-lizard-spider.webp": {
+      "from_v2_9_10": "67fc45dad75f0d36b012b87dbf1d20796bee56b54f9b3137c7529eeacf42ac5c",
+      "sha256": "67fc45dad75f0d36b012b87dbf1d20796bee56b54f9b3137c7529eeacf42ac5c"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-lizard.webp": {
+      "from_v2_9_10": "c2ca17f12990518a41a6d03c0aa68ec48baa364b5a64b44ae55a18b10f1ac432",
+      "sha256": "c2ca17f12990518a41a6d03c0aa68ec48baa364b5a64b44ae55a18b10f1ac432"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-snake-snake.webp": {
+      "from_v2_9_10": "71748c11029bdee4ba69abab476463ff7a7abdf74e83220e2f6846bd18173a0d",
+      "sha256": "71748c11029bdee4ba69abab476463ff7a7abdf74e83220e2f6846bd18173a0d"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-snake-spider.webp": {
+      "from_v2_9_10": "1ecdddc05273088e551403110fecf4170229a55e7bb914faa63a0424096b3ec0",
+      "sha256": "1ecdddc05273088e551403110fecf4170229a55e7bb914faa63a0424096b3ec0"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-snake.webp": {
+      "from_v2_9_10": "b13451f547de446f53c5951ab450bdf349190af55adbfc37c43e9e6f1376208e",
+      "sha256": "b13451f547de446f53c5951ab450bdf349190af55adbfc37c43e9e6f1376208e"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-spider-spider.webp": {
+      "from_v2_9_10": "b61a96247118ac0a02ce8b7ea21494263646cc5ee43ab9073e661ad6fc638739",
+      "sha256": "b61a96247118ac0a02ce8b7ea21494263646cc5ee43ab9073e661ad6fc638739"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant-spider.webp": {
+      "from_v2_9_10": "dcb647633e03ec57dcf8ed8aba3067cdfc51a62e566215168e0c481690a45244",
+      "sha256": "dcb647633e03ec57dcf8ed8aba3067cdfc51a62e566215168e0c481690a45244"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-giant.webp": {
+      "from_v2_9_10": "00293cbf0370c6c9e8d484bd7516d829f318d0d6037e5b5db9fb3f1e47b17122",
+      "sha256": "00293cbf0370c6c9e8d484bd7516d829f318d0d6037e5b5db9fb3f1e47b17122"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "8a9fca1dd39b73699d6cadd1aa163661e0da77db0b798417020cd8396951c0da",
+      "sha256": "8a9fca1dd39b73699d6cadd1aa163661e0da77db0b798417020cd8396951c0da"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "689e9d9ade35176fb2a9646f47c9aef48c85dbb3c38480eada708b7850470c75",
+      "sha256": "689e9d9ade35176fb2a9646f47c9aef48c85dbb3c38480eada708b7850470c75"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "641d3e0f116d64833732876ec476ce9044c6ea1204fb2c8956f6a45915915989",
+      "sha256": "641d3e0f116d64833732876ec476ce9044c6ea1204fb2c8956f6a45915915989"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-lizard.webp": {
+      "from_v2_9_10": "8fc157cdd78152472deba743616c4e31739fcfc9383c0587a8f601e7469d0f72",
+      "sha256": "8fc157cdd78152472deba743616c4e31739fcfc9383c0587a8f601e7469d0f72"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-snake-snake.webp": {
+      "from_v2_9_10": "e1cb51c67d68f7928827e086925fbea268c7492f233d636403a9a56465ba965a",
+      "sha256": "e1cb51c67d68f7928827e086925fbea268c7492f233d636403a9a56465ba965a"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-snake-spider.webp": {
+      "from_v2_9_10": "62049833b4e146c3ab052b61668f8e0fbaad12a9fc421b86d3f26add9909e20f",
+      "sha256": "62049833b4e146c3ab052b61668f8e0fbaad12a9fc421b86d3f26add9909e20f"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-snake.webp": {
+      "from_v2_9_10": "bdd8c7bf5e72239bc30f5a76bb63c339f0f4060f5f6f40629e1b4e6c8e2f8cb5",
+      "sha256": "bdd8c7bf5e72239bc30f5a76bb63c339f0f4060f5f6f40629e1b4e6c8e2f8cb5"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-spider-spider.webp": {
+      "from_v2_9_10": "6fff3e08ebb073d8b7dd642d830f7abf38737ad0eee43eb6071368c0fe93d9f1",
+      "sha256": "6fff3e08ebb073d8b7dd642d830f7abf38737ad0eee43eb6071368c0fe93d9f1"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard-spider.webp": {
+      "from_v2_9_10": "0bb718038796c735bab9bc759442dea1264317f150d1a901831a8a41794a1153",
+      "sha256": "0bb718038796c735bab9bc759442dea1264317f150d1a901831a8a41794a1153"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-lizard.webp": {
+      "from_v2_9_10": "f20d338deb26d79c9e45046cddb34547f43c112bc9f033fee38f9fa9e432821b",
+      "sha256": "f20d338deb26d79c9e45046cddb34547f43c112bc9f033fee38f9fa9e432821b"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-snake-snake-snake.webp": {
+      "from_v2_9_10": "d766174fe90ccd35fbb7fc6f0ea22afc3f58659207779cf7d87ef8c5bb29c364",
+      "sha256": "d766174fe90ccd35fbb7fc6f0ea22afc3f58659207779cf7d87ef8c5bb29c364"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-snake-snake-spider.webp": {
+      "from_v2_9_10": "1144308fbfaa19418d9d1fb31828221c4de512fd369dfe3451dd8e322926fa87",
+      "sha256": "1144308fbfaa19418d9d1fb31828221c4de512fd369dfe3451dd8e322926fa87"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-snake-snake.webp": {
+      "from_v2_9_10": "3835f51be76ae5d7662b93f6e3a6b3c46748b413c44d3c893b35acb0390de3fe",
+      "sha256": "3835f51be76ae5d7662b93f6e3a6b3c46748b413c44d3c893b35acb0390de3fe"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-snake-spider-spider.webp": {
+      "from_v2_9_10": "ebd3e3d2c5454799665ec093c346c17f85166bfe7c76f449318801ae7cfb8592",
+      "sha256": "ebd3e3d2c5454799665ec093c346c17f85166bfe7c76f449318801ae7cfb8592"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-snake-spider.webp": {
+      "from_v2_9_10": "cc1195317ae3b4296534bf6bf1155f3ac18102c71f84a6824fb535be8f6c21e0",
+      "sha256": "cc1195317ae3b4296534bf6bf1155f3ac18102c71f84a6824fb535be8f6c21e0"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-snake.webp": {
+      "from_v2_9_10": "abdd1513b7e4a006db40bc7d738ca5ae340c9f5d87aac8148f6b098651c338fd",
+      "sha256": "abdd1513b7e4a006db40bc7d738ca5ae340c9f5d87aac8148f6b098651c338fd"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-spider-spider-spider.webp": {
+      "from_v2_9_10": "5a83d96743910b2e3c903693d1e318467796d6f756af7306f3f35f146d52da27",
+      "sha256": "5a83d96743910b2e3c903693d1e318467796d6f756af7306f3f35f146d52da27"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-spider-spider.webp": {
+      "from_v2_9_10": "08a68dd6f50893b13257c8ac4278cf1461f4f66c6c9761ea8b7e3b4e2e03f875",
+      "sha256": "08a68dd6f50893b13257c8ac4278cf1461f4f66c6c9761ea8b7e3b4e2e03f875"
+    },
+    "game/static/game/battle-painted-crossing-waterfall-spider.webp": {
+      "from_v2_9_10": "ab3de7fe7efaaef281cea0b9edee58338679e26338e3619a45fd5f1b7f44efaf",
+      "sha256": "ab3de7fe7efaaef281cea0b9edee58338679e26338e3619a45fd5f1b7f44efaf"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "8559c77ed05073a370845cecda2f6d644a0ed4e69ef7b83f7349d6ce7cf1a4f9",
+      "sha256": "8559c77ed05073a370845cecda2f6d644a0ed4e69ef7b83f7349d6ce7cf1a4f9"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "507b15ef9573ef2ffa598b78d0e15320e551592151146887cf63bd90b368e823",
+      "sha256": "507b15ef9573ef2ffa598b78d0e15320e551592151146887cf63bd90b368e823"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "a51d93bacc8fd9033f6607e0b8c0082f4482f8620e81dd37e9f2c21b428ca22b",
+      "sha256": "a51d93bacc8fd9033f6607e0b8c0082f4482f8620e81dd37e9f2c21b428ca22b"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "6726e3c4a6fc0544c9d2f605cf78dbcb4920d88be339124d1547d1d6fac5eebd",
+      "sha256": "6726e3c4a6fc0544c9d2f605cf78dbcb4920d88be339124d1547d1d6fac5eebd"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "f6f2b74a7f768a34eec3afcf76180db345f15954d0929b31c2a92be3fb3b84f8",
+      "sha256": "f6f2b74a7f768a34eec3afcf76180db345f15954d0929b31c2a92be3fb3b84f8"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-dragon.webp": {
+      "from_v2_9_10": "8ad857511468cccbc0dd6503945bafc097de9d01c094f1489d90aeef1126d1f7",
+      "sha256": "8ad857511468cccbc0dd6503945bafc097de9d01c094f1489d90aeef1126d1f7"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-giant-giant.webp": {
+      "from_v2_9_10": "48e520bea17cdc3c6923a0f555bc8681a893481e58f61cb598d0f58fc7e2b5dc",
+      "sha256": "48e520bea17cdc3c6923a0f555bc8681a893481e58f61cb598d0f58fc7e2b5dc"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "0f19d2ef7ade7fceca9a3b24542d08f3213d4d6077a21a3067b4091490d71259",
+      "sha256": "0f19d2ef7ade7fceca9a3b24542d08f3213d4d6077a21a3067b4091490d71259"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-giant-snake.webp": {
+      "from_v2_9_10": "2db17a85668b44d7354fd138ecd0ef9cbe940ec6f9bf9c5588e1cb5f1ef37067",
+      "sha256": "2db17a85668b44d7354fd138ecd0ef9cbe940ec6f9bf9c5588e1cb5f1ef37067"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-giant-spider.webp": {
+      "from_v2_9_10": "9569ea62e9e134a77617d9772d1f316e7505d69f35f70031b4a39fd53c38b37d",
+      "sha256": "9569ea62e9e134a77617d9772d1f316e7505d69f35f70031b4a39fd53c38b37d"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-giant.webp": {
+      "from_v2_9_10": "7387f4b1e392b43ec61a067e814336ccde1ba25809a9e794415d9e2d366c3c01",
+      "sha256": "7387f4b1e392b43ec61a067e814336ccde1ba25809a9e794415d9e2d366c3c01"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "2b812d0522f0d9942b6013c4ef741740c262fadba03eef28a08ac8a79ea8aa69",
+      "sha256": "2b812d0522f0d9942b6013c4ef741740c262fadba03eef28a08ac8a79ea8aa69"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "fd705aaf719effcabc11dcf3c8b61e493a827b069a4b9132353e0752f13d2588",
+      "sha256": "fd705aaf719effcabc11dcf3c8b61e493a827b069a4b9132353e0752f13d2588"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "42e43d5e185f73422c4ae8798cb2bcf979aa03b68b086a88148aa25a72669ad6",
+      "sha256": "42e43d5e185f73422c4ae8798cb2bcf979aa03b68b086a88148aa25a72669ad6"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-lizard.webp": {
+      "from_v2_9_10": "82a62b348755a77ed7c2cba85e0ced7f2cee0b5ef512c1049b0f11163ae2cb24",
+      "sha256": "82a62b348755a77ed7c2cba85e0ced7f2cee0b5ef512c1049b0f11163ae2cb24"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-snake-snake.webp": {
+      "from_v2_9_10": "d0c68b201784995be3feb6339bd9e6b93392a2bcc2dca6447d2fe839f81da34b",
+      "sha256": "d0c68b201784995be3feb6339bd9e6b93392a2bcc2dca6447d2fe839f81da34b"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-snake-spider.webp": {
+      "from_v2_9_10": "37326a9518bf93252d2a0810c1d1936b7152254b519401b32747b47f8d636d64",
+      "sha256": "37326a9518bf93252d2a0810c1d1936b7152254b519401b32747b47f8d636d64"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-snake.webp": {
+      "from_v2_9_10": "9ac3490508f40d367ca395c4035c1de109f85e3f1f64898985c6b0a9ec364af4",
+      "sha256": "9ac3490508f40d367ca395c4035c1de109f85e3f1f64898985c6b0a9ec364af4"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-spider-spider.webp": {
+      "from_v2_9_10": "eff6f8de631d2cbe04bfa6da6fba583e1b8ea1d964bac0cca2af593020d62e97",
+      "sha256": "eff6f8de631d2cbe04bfa6da6fba583e1b8ea1d964bac0cca2af593020d62e97"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon-spider.webp": {
+      "from_v2_9_10": "e623c3ce0b4cdf812221796829aaf5cd6691d14335c31312bff083177d761caf",
+      "sha256": "e623c3ce0b4cdf812221796829aaf5cd6691d14335c31312bff083177d761caf"
+    },
+    "game/static/game/battle-painted-crossing-woodland-dragon.webp": {
+      "from_v2_9_10": "7d232d2e4bb9755096b804e57feff5be72dcbe665d69217c42073a91a1ea9324",
+      "sha256": "7d232d2e4bb9755096b804e57feff5be72dcbe665d69217c42073a91a1ea9324"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-giant-giant.webp": {
+      "from_v2_9_10": "acc0e20932148ba1a4fd753ef1b6251ea3efca53a3b0800d742facddb02a2c3a",
+      "sha256": "acc0e20932148ba1a4fd753ef1b6251ea3efca53a3b0800d742facddb02a2c3a"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-giant-lizard.webp": {
+      "from_v2_9_10": "1f3b1535600475657c407668497c34eddfe71b195923e3aa15e734a219d60e85",
+      "sha256": "1f3b1535600475657c407668497c34eddfe71b195923e3aa15e734a219d60e85"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-giant-snake.webp": {
+      "from_v2_9_10": "64de687b01a3132c09832e25e68ac1fc3f1d1c1c6d8deaf7e36023d4227db060",
+      "sha256": "64de687b01a3132c09832e25e68ac1fc3f1d1c1c6d8deaf7e36023d4227db060"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-giant-spider.webp": {
+      "from_v2_9_10": "e9901e05bb83f24bfc23a75d16905560c496e4ac998c74a0882dc79af0e1538f",
+      "sha256": "e9901e05bb83f24bfc23a75d16905560c496e4ac998c74a0882dc79af0e1538f"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-giant.webp": {
+      "from_v2_9_10": "938426bd5852c999f38f37c2155a5c25342dee3dfa5243078def3b32781e73c9",
+      "sha256": "938426bd5852c999f38f37c2155a5c25342dee3dfa5243078def3b32781e73c9"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "e22e82e3642aeed1560724632a1497192c7652c887d34acdaaf45da2172a8bf8",
+      "sha256": "e22e82e3642aeed1560724632a1497192c7652c887d34acdaaf45da2172a8bf8"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-lizard-snake.webp": {
+      "from_v2_9_10": "4a0ae08ec4c51f9530f6a43ae677f35eeb1f20ba02d89c571b63dd6d6fdd32fa",
+      "sha256": "4a0ae08ec4c51f9530f6a43ae677f35eeb1f20ba02d89c571b63dd6d6fdd32fa"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-lizard-spider.webp": {
+      "from_v2_9_10": "e2e0a55babf53e889c8e48caca2d192860aadf6277eb21f8cc8d7152a5a11d07",
+      "sha256": "e2e0a55babf53e889c8e48caca2d192860aadf6277eb21f8cc8d7152a5a11d07"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-lizard.webp": {
+      "from_v2_9_10": "94b44721a4bc6d3afbd4a927d20ad79a9b8e6740f4e6371a10fb4993e46e7900",
+      "sha256": "94b44721a4bc6d3afbd4a927d20ad79a9b8e6740f4e6371a10fb4993e46e7900"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-snake-snake.webp": {
+      "from_v2_9_10": "36c4caf0b603a9cc47a22f887d68f72e37f7b0ddb065774844dfd7b78dd86d34",
+      "sha256": "36c4caf0b603a9cc47a22f887d68f72e37f7b0ddb065774844dfd7b78dd86d34"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-snake-spider.webp": {
+      "from_v2_9_10": "61c63e5e8e334dbe385b90d876b08a85adfb1a61dcdbd43b7835e45552c40c26",
+      "sha256": "61c63e5e8e334dbe385b90d876b08a85adfb1a61dcdbd43b7835e45552c40c26"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-snake.webp": {
+      "from_v2_9_10": "d590c48001e8bf2603002aa6db6a712705012960e42224db35923bba075638ab",
+      "sha256": "d590c48001e8bf2603002aa6db6a712705012960e42224db35923bba075638ab"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-spider-spider.webp": {
+      "from_v2_9_10": "087ce5bcbe5e80626eb264363c70940242bd9b39356e8e49d81d886c2b008df6",
+      "sha256": "087ce5bcbe5e80626eb264363c70940242bd9b39356e8e49d81d886c2b008df6"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant-spider.webp": {
+      "from_v2_9_10": "1b5d6faa746464f71c50d90193f598584ea461f4ccc991fe774581d504a97e17",
+      "sha256": "1b5d6faa746464f71c50d90193f598584ea461f4ccc991fe774581d504a97e17"
+    },
+    "game/static/game/battle-painted-crossing-woodland-giant.webp": {
+      "from_v2_9_10": "bafb9e8c90ec494b688898e799b0da40c0399144d9e184146bdb5e37b0c7f642",
+      "sha256": "bafb9e8c90ec494b688898e799b0da40c0399144d9e184146bdb5e37b0c7f642"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "cacc294074d604007387af4b01fd2b9d8cf4a3ca8b6ae0e6fd449678dfc7116d",
+      "sha256": "cacc294074d604007387af4b01fd2b9d8cf4a3ca8b6ae0e6fd449678dfc7116d"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "3e9ed4b7a445574372216deaa263bef2a252ffcbd63797b96b9e8f965971fbcf",
+      "sha256": "3e9ed4b7a445574372216deaa263bef2a252ffcbd63797b96b9e8f965971fbcf"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "eebffdbce3dfd5d1943d5a4ebe9263b99d66b07e7129009b824b7e7e8cc4b5b0",
+      "sha256": "eebffdbce3dfd5d1943d5a4ebe9263b99d66b07e7129009b824b7e7e8cc4b5b0"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-lizard.webp": {
+      "from_v2_9_10": "1b94141a19c28d74671816d088eba588e5150494ef8104f452172f9fb438e5a1",
+      "sha256": "1b94141a19c28d74671816d088eba588e5150494ef8104f452172f9fb438e5a1"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-snake-snake.webp": {
+      "from_v2_9_10": "4ab6ad28ccb5886e4e879f45e6387e8282cfac6273c8315ea4fd0ea5a0cdda7f",
+      "sha256": "4ab6ad28ccb5886e4e879f45e6387e8282cfac6273c8315ea4fd0ea5a0cdda7f"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-snake-spider.webp": {
+      "from_v2_9_10": "664dbb0709205e8b994f8d96b73d241a95f5ad3637a29d01f76ff1a83b127c74",
+      "sha256": "664dbb0709205e8b994f8d96b73d241a95f5ad3637a29d01f76ff1a83b127c74"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-snake.webp": {
+      "from_v2_9_10": "d6126ff3aea15bf330201e78ae53be75c995b5c3ed1442a1ca7b0272c283f354",
+      "sha256": "d6126ff3aea15bf330201e78ae53be75c995b5c3ed1442a1ca7b0272c283f354"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-spider-spider.webp": {
+      "from_v2_9_10": "2fa7b26d55897b15628de782e99c544a752598aba2a4bce000b8d5bba085041d",
+      "sha256": "2fa7b26d55897b15628de782e99c544a752598aba2a4bce000b8d5bba085041d"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard-spider.webp": {
+      "from_v2_9_10": "21b5d77502d0a514783628971dcdc473b955fd2a75a31d1ebffde9a3dd512109",
+      "sha256": "21b5d77502d0a514783628971dcdc473b955fd2a75a31d1ebffde9a3dd512109"
+    },
+    "game/static/game/battle-painted-crossing-woodland-lizard.webp": {
+      "from_v2_9_10": "1f52c4d5a6b5c7daff9fdf0ae8e3af70b231b94877e2703e73add2c5a5e3972e",
+      "sha256": "1f52c4d5a6b5c7daff9fdf0ae8e3af70b231b94877e2703e73add2c5a5e3972e"
+    },
+    "game/static/game/battle-painted-crossing-woodland-snake-snake-snake.webp": {
+      "from_v2_9_10": "b4cbf1f0c1eedfb4ac9235ff8d0ddf4c581e0cb431cfec1a047779415dc71209",
+      "sha256": "b4cbf1f0c1eedfb4ac9235ff8d0ddf4c581e0cb431cfec1a047779415dc71209"
+    },
+    "game/static/game/battle-painted-crossing-woodland-snake-snake-spider.webp": {
+      "from_v2_9_10": "2c0f45250c7b56111fe56996be5dfb27b4ad6b323849d681f270d81a62e0d83b",
+      "sha256": "2c0f45250c7b56111fe56996be5dfb27b4ad6b323849d681f270d81a62e0d83b"
+    },
+    "game/static/game/battle-painted-crossing-woodland-snake-snake.webp": {
+      "from_v2_9_10": "bc8b9d51d5470949c6d9ce4912bbd83b17af5c93e13db40733348585601dc086",
+      "sha256": "bc8b9d51d5470949c6d9ce4912bbd83b17af5c93e13db40733348585601dc086"
+    },
+    "game/static/game/battle-painted-crossing-woodland-snake-spider-spider.webp": {
+      "from_v2_9_10": "4b6a759fff36d86bc8fcbe84645e7a68fef7aabb69e7d51a006ee92c9f6068f1",
+      "sha256": "4b6a759fff36d86bc8fcbe84645e7a68fef7aabb69e7d51a006ee92c9f6068f1"
+    },
+    "game/static/game/battle-painted-crossing-woodland-snake-spider.webp": {
+      "from_v2_9_10": "16299254135a7ae0797598507b7a7e425e30dbeb29b6c387e250ca2971b5dcd1",
+      "sha256": "16299254135a7ae0797598507b7a7e425e30dbeb29b6c387e250ca2971b5dcd1"
+    },
+    "game/static/game/battle-painted-crossing-woodland-snake.webp": {
+      "from_v2_9_10": "455c73b396acddcc191083bf8b5e45ddb23c63cafa0674bdf7eb64a43220007f",
+      "sha256": "455c73b396acddcc191083bf8b5e45ddb23c63cafa0674bdf7eb64a43220007f"
+    },
+    "game/static/game/battle-painted-crossing-woodland-spider-spider-spider.webp": {
+      "from_v2_9_10": "0d9b1bd7f491157e1de2e7032898a269407a6b46a86d3533a9b7266969b237eb",
+      "sha256": "0d9b1bd7f491157e1de2e7032898a269407a6b46a86d3533a9b7266969b237eb"
+    },
+    "game/static/game/battle-painted-crossing-woodland-spider-spider.webp": {
+      "from_v2_9_10": "3ba25a72f5657d52dccd617a7bddf86db02839e5124fc9a3ee1e12440912bf10",
+      "sha256": "3ba25a72f5657d52dccd617a7bddf86db02839e5124fc9a3ee1e12440912bf10"
+    },
+    "game/static/game/battle-painted-crossing-woodland-spider.webp": {
+      "from_v2_9_10": "676dd647171805d4d7477f5a57c538f4405368b6534a69b57698bddd49cd6420",
+      "sha256": "676dd647171805d4d7477f5a57c538f4405368b6534a69b57698bddd49cd6420"
+    },
+    "game/static/game/battle-painted-forest-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "b05e63c8f59ecae731e31a0931624118608208457b9b464470a2ec0126111459",
+      "sha256": "b05e63c8f59ecae731e31a0931624118608208457b9b464470a2ec0126111459"
+    },
+    "game/static/game/battle-painted-forest-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "65ff7f4548f73ae16edd32397a4c857393e3545933c248e1f6956c8f97d03b78",
+      "sha256": "65ff7f4548f73ae16edd32397a4c857393e3545933c248e1f6956c8f97d03b78"
+    },
+    "game/static/game/battle-painted-forest-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "a7fa035624742b0c916fd3d665e2c3213be6605c6a45f8000a5d5dc29d307c8e",
+      "sha256": "a7fa035624742b0c916fd3d665e2c3213be6605c6a45f8000a5d5dc29d307c8e"
+    },
+    "game/static/game/battle-painted-forest-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "906d56613e7a93c208dad8d037914c4a158ae59f139cee29be399ce1d5fc5c13",
+      "sha256": "906d56613e7a93c208dad8d037914c4a158ae59f139cee29be399ce1d5fc5c13"
+    },
+    "game/static/game/battle-painted-forest-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "4fa91e0280b1a6344f5aff3ec1d735b6864459e2f9ab2e5da267edd9fa480899",
+      "sha256": "4fa91e0280b1a6344f5aff3ec1d735b6864459e2f9ab2e5da267edd9fa480899"
+    },
+    "game/static/game/battle-painted-forest-dragon-dragon.webp": {
+      "from_v2_9_10": "5fbea3de78ea9351b0e41dccc9444b4fe09692a115be45354cf7d8f971b88da7",
+      "sha256": "5fbea3de78ea9351b0e41dccc9444b4fe09692a115be45354cf7d8f971b88da7"
+    },
+    "game/static/game/battle-painted-forest-dragon-giant-giant.webp": {
+      "from_v2_9_10": "b6902a7de0ce7ebd110156660941ab2bae53f954f1b2ca2b4d4bf421b902cca2",
+      "sha256": "b6902a7de0ce7ebd110156660941ab2bae53f954f1b2ca2b4d4bf421b902cca2"
+    },
+    "game/static/game/battle-painted-forest-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "7954ecc8f551b3dc8bfd8b6fc185f05e2ba038abed81f3d53530474e7778c715",
+      "sha256": "7954ecc8f551b3dc8bfd8b6fc185f05e2ba038abed81f3d53530474e7778c715"
+    },
+    "game/static/game/battle-painted-forest-dragon-giant-snake.webp": {
+      "from_v2_9_10": "921b792131c6cfdd1d8e4a68fd7702b04651ddaecb16f66a2b3196d31b5902be",
+      "sha256": "921b792131c6cfdd1d8e4a68fd7702b04651ddaecb16f66a2b3196d31b5902be"
+    },
+    "game/static/game/battle-painted-forest-dragon-giant-spider.webp": {
+      "from_v2_9_10": "5c9c2350d4232b48afe60ed48b26245e153977382c61f052d97d551760075bde",
+      "sha256": "5c9c2350d4232b48afe60ed48b26245e153977382c61f052d97d551760075bde"
+    },
+    "game/static/game/battle-painted-forest-dragon-giant.webp": {
+      "from_v2_9_10": "9b013957eaa8ae66eb67662b99ce27237189afd820abf9bee45fe40a3cc32045",
+      "sha256": "9b013957eaa8ae66eb67662b99ce27237189afd820abf9bee45fe40a3cc32045"
+    },
+    "game/static/game/battle-painted-forest-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "4761c493c5db25c7a6a7adb96acc5ecf553d189d50bf35c8751cdd8ca5257c6d",
+      "sha256": "4761c493c5db25c7a6a7adb96acc5ecf553d189d50bf35c8751cdd8ca5257c6d"
+    },
+    "game/static/game/battle-painted-forest-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "830e668ef6caca4aa3d15a83dc8bd8c11a66f4cd8e887e88835ad23035ebb33b",
+      "sha256": "830e668ef6caca4aa3d15a83dc8bd8c11a66f4cd8e887e88835ad23035ebb33b"
+    },
+    "game/static/game/battle-painted-forest-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "a7fa5b11bb636bb1590ceea116aff49b6ee351e9f22afb1ad6808d7e0655d412",
+      "sha256": "a7fa5b11bb636bb1590ceea116aff49b6ee351e9f22afb1ad6808d7e0655d412"
+    },
+    "game/static/game/battle-painted-forest-dragon-lizard.webp": {
+      "from_v2_9_10": "dbe0a343db960ab13bdb46b8a822055b691f864651225ad69d6c32d4d8dc1b8b",
+      "sha256": "dbe0a343db960ab13bdb46b8a822055b691f864651225ad69d6c32d4d8dc1b8b"
+    },
+    "game/static/game/battle-painted-forest-dragon-snake-snake.webp": {
+      "from_v2_9_10": "54a75a07a0d6e299ce0ea01d17e2e5bfa26bd76729916c8cf778010297bb5f06",
+      "sha256": "54a75a07a0d6e299ce0ea01d17e2e5bfa26bd76729916c8cf778010297bb5f06"
+    },
+    "game/static/game/battle-painted-forest-dragon-snake-spider.webp": {
+      "from_v2_9_10": "c3f5b6b6aaa8e81e80e8543cdb86b50489849e7f70e27b0a55ecf53570ba79d2",
+      "sha256": "c3f5b6b6aaa8e81e80e8543cdb86b50489849e7f70e27b0a55ecf53570ba79d2"
+    },
+    "game/static/game/battle-painted-forest-dragon-snake.webp": {
+      "from_v2_9_10": "ced30016b09639c46e763ab3f4790e6b15e87bc3cd0edf32828dd59ea49f5a0c",
+      "sha256": "ced30016b09639c46e763ab3f4790e6b15e87bc3cd0edf32828dd59ea49f5a0c"
+    },
+    "game/static/game/battle-painted-forest-dragon-spider-spider.webp": {
+      "from_v2_9_10": "ec3031dc017348fee35940f913081d57ef2f5fad19dc20f723cf942b34c0c3f3",
+      "sha256": "ec3031dc017348fee35940f913081d57ef2f5fad19dc20f723cf942b34c0c3f3"
+    },
+    "game/static/game/battle-painted-forest-dragon-spider.webp": {
+      "from_v2_9_10": "324369a43d4fe67a02875b3814a94dab1a57673ffbf1ddec53ff393fb5e9a081",
+      "sha256": "324369a43d4fe67a02875b3814a94dab1a57673ffbf1ddec53ff393fb5e9a081"
+    },
+    "game/static/game/battle-painted-forest-dragon.webp": {
+      "from_v2_9_10": "669e6fb69a35ee3d2717882fcddc1ee242e283afea8b7c462126fe37aac8e901",
+      "sha256": "669e6fb69a35ee3d2717882fcddc1ee242e283afea8b7c462126fe37aac8e901"
+    },
+    "game/static/game/battle-painted-forest-giant-giant-giant.webp": {
+      "from_v2_9_10": "4c074253c149d2b624f84632b9f5aac4c6d267fffd80df52b32fe4a2617cfadd",
+      "sha256": "4c074253c149d2b624f84632b9f5aac4c6d267fffd80df52b32fe4a2617cfadd"
+    },
+    "game/static/game/battle-painted-forest-giant-giant-lizard.webp": {
+      "from_v2_9_10": "0cbf15d6d1285fc8240a193e46a4965a97ae2798fcfa9e642eef7b02c7362b00",
+      "sha256": "0cbf15d6d1285fc8240a193e46a4965a97ae2798fcfa9e642eef7b02c7362b00"
+    },
+    "game/static/game/battle-painted-forest-giant-giant-snake.webp": {
+      "from_v2_9_10": "6c22f107226d86e3f194ebe21a8fa6c1f458fe610ad5be8e8cbb9dc49e00f0e5",
+      "sha256": "6c22f107226d86e3f194ebe21a8fa6c1f458fe610ad5be8e8cbb9dc49e00f0e5"
+    },
+    "game/static/game/battle-painted-forest-giant-giant-spider.webp": {
+      "from_v2_9_10": "db3bf2290e15af3bffbbf37e617d8acdb6bef1085c92181499ecacaa681f35ef",
+      "sha256": "db3bf2290e15af3bffbbf37e617d8acdb6bef1085c92181499ecacaa681f35ef"
+    },
+    "game/static/game/battle-painted-forest-giant-giant.webp": {
+      "from_v2_9_10": "fd01e2e6e00322305e2da714831e86453747cf6bf660d862d56deaabba6dfa63",
+      "sha256": "fd01e2e6e00322305e2da714831e86453747cf6bf660d862d56deaabba6dfa63"
+    },
+    "game/static/game/battle-painted-forest-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "96e3e835e45f03abab3d33a78f37004925f311f31327a5f6ed9fc1d91b0d5c08",
+      "sha256": "96e3e835e45f03abab3d33a78f37004925f311f31327a5f6ed9fc1d91b0d5c08"
+    },
+    "game/static/game/battle-painted-forest-giant-lizard-snake.webp": {
+      "from_v2_9_10": "3154234252792efebeb222fd842ec358b2cc8c1a95a9b15916cb047a76f0ecdd",
+      "sha256": "3154234252792efebeb222fd842ec358b2cc8c1a95a9b15916cb047a76f0ecdd"
+    },
+    "game/static/game/battle-painted-forest-giant-lizard-spider.webp": {
+      "from_v2_9_10": "7d08b1000538f82d6dbb56eae61b97a613d416652e5b58313ffa0f0803c7382e",
+      "sha256": "7d08b1000538f82d6dbb56eae61b97a613d416652e5b58313ffa0f0803c7382e"
+    },
+    "game/static/game/battle-painted-forest-giant-lizard.webp": {
+      "from_v2_9_10": "c68abee1bea81f66e3ff9f2527f94854ab994ecb975156f4899b803f986713e6",
+      "sha256": "c68abee1bea81f66e3ff9f2527f94854ab994ecb975156f4899b803f986713e6"
+    },
+    "game/static/game/battle-painted-forest-giant-snake-snake.webp": {
+      "from_v2_9_10": "1146749314073d2177af975bfcf5a67838dd77881b4a3853fb5b9c285557a9c9",
+      "sha256": "1146749314073d2177af975bfcf5a67838dd77881b4a3853fb5b9c285557a9c9"
+    },
+    "game/static/game/battle-painted-forest-giant-snake-spider.webp": {
+      "from_v2_9_10": "2932d11df1ab6dadae0b619cdf8b872eadd1caf5fef5a8356c761cd8caa888eb",
+      "sha256": "2932d11df1ab6dadae0b619cdf8b872eadd1caf5fef5a8356c761cd8caa888eb"
+    },
+    "game/static/game/battle-painted-forest-giant-snake.webp": {
+      "from_v2_9_10": "a47202379c5995c6c9a3235884ed60c542cfc3b2e1edd6cfcabe8aa6f1ff519a",
+      "sha256": "a47202379c5995c6c9a3235884ed60c542cfc3b2e1edd6cfcabe8aa6f1ff519a"
+    },
+    "game/static/game/battle-painted-forest-giant-spider-spider.webp": {
+      "from_v2_9_10": "1bb90ef80280ac3f08b395cc7da991dac623a2c7dd204e686b8f6a03ab35299e",
+      "sha256": "1bb90ef80280ac3f08b395cc7da991dac623a2c7dd204e686b8f6a03ab35299e"
+    },
+    "game/static/game/battle-painted-forest-giant-spider.webp": {
+      "from_v2_9_10": "bfae4d88050ad29d620208f3d51ca90b2f149780c1a5a5c942d8c3ae34f3aa99",
+      "sha256": "bfae4d88050ad29d620208f3d51ca90b2f149780c1a5a5c942d8c3ae34f3aa99"
+    },
+    "game/static/game/battle-painted-forest-giant.webp": {
+      "from_v2_9_10": "2287815ddd769859dc107d3090efc5aa0bd807432a081c2d96426ac64ed3de0d",
+      "sha256": "2287815ddd769859dc107d3090efc5aa0bd807432a081c2d96426ac64ed3de0d"
+    },
+    "game/static/game/battle-painted-forest-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "0dbb2f6b1dc7b76ff8fe6215eaf849e7f243bb408667ffebd9795087fa956ca2",
+      "sha256": "0dbb2f6b1dc7b76ff8fe6215eaf849e7f243bb408667ffebd9795087fa956ca2"
+    },
+    "game/static/game/battle-painted-forest-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "f1a6083582fc8aeeeb8fa9a0df4397d53b93e5ee59a2ec02145c1e261991a3c4",
+      "sha256": "f1a6083582fc8aeeeb8fa9a0df4397d53b93e5ee59a2ec02145c1e261991a3c4"
+    },
+    "game/static/game/battle-painted-forest-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "6985c71f53bf048d80aa0f770e6bf2a6e0916d7a2fceec290814d187799d78fb",
+      "sha256": "6985c71f53bf048d80aa0f770e6bf2a6e0916d7a2fceec290814d187799d78fb"
+    },
+    "game/static/game/battle-painted-forest-lizard-lizard.webp": {
+      "from_v2_9_10": "1947d3b6ae0e3ade897805b557d347965c947ce52c782e819319e82e0a8392ad",
+      "sha256": "1947d3b6ae0e3ade897805b557d347965c947ce52c782e819319e82e0a8392ad"
+    },
+    "game/static/game/battle-painted-forest-lizard-snake-snake.webp": {
+      "from_v2_9_10": "00e4d0a9357a918d8ba0ab2cf9ec7306915d87a8868cacabdf533ff7ad0361fe",
+      "sha256": "00e4d0a9357a918d8ba0ab2cf9ec7306915d87a8868cacabdf533ff7ad0361fe"
+    },
+    "game/static/game/battle-painted-forest-lizard-snake-spider.webp": {
+      "from_v2_9_10": "4da421ace2fe95d3e5f3394a5168d73b418d4d936497c885beefdec10400c1f8",
+      "sha256": "4da421ace2fe95d3e5f3394a5168d73b418d4d936497c885beefdec10400c1f8"
+    },
+    "game/static/game/battle-painted-forest-lizard-snake.webp": {
+      "from_v2_9_10": "6e51fb5da1fa6135beb5cdf7d7e8cc3a204cc266f2c522efdec9e9d8d51cd8e3",
+      "sha256": "6e51fb5da1fa6135beb5cdf7d7e8cc3a204cc266f2c522efdec9e9d8d51cd8e3"
+    },
+    "game/static/game/battle-painted-forest-lizard-spider-spider.webp": {
+      "from_v2_9_10": "88bd16334a8e4968499c48edc411cc6b45761cf80b9ef103cc4c0f46cc74e8f7",
+      "sha256": "88bd16334a8e4968499c48edc411cc6b45761cf80b9ef103cc4c0f46cc74e8f7"
+    },
+    "game/static/game/battle-painted-forest-lizard-spider.webp": {
+      "from_v2_9_10": "35f538f90237ce3de6bec71e4f07a3d4c999391a6ec542c0c2a6e44575a88d9c",
+      "sha256": "35f538f90237ce3de6bec71e4f07a3d4c999391a6ec542c0c2a6e44575a88d9c"
+    },
+    "game/static/game/battle-painted-forest-lizard.webp": {
+      "from_v2_9_10": "b8af4e84a17df7b64cdd9e2f9a037f8963dcb237a239f87b1ff658aa9bb65d01",
+      "sha256": "b8af4e84a17df7b64cdd9e2f9a037f8963dcb237a239f87b1ff658aa9bb65d01"
+    },
+    "game/static/game/battle-painted-forest-snake-snake-snake.webp": {
+      "from_v2_9_10": "5581721d18006f48c3d559cf068c2788102cb57986e137098ce2b8507f6596b5",
+      "sha256": "5581721d18006f48c3d559cf068c2788102cb57986e137098ce2b8507f6596b5"
+    },
+    "game/static/game/battle-painted-forest-snake-snake-spider.webp": {
+      "from_v2_9_10": "eba347b055558cbe4e203eab9d7e504e5727994fef880d4b8b0379a9871649bb",
+      "sha256": "eba347b055558cbe4e203eab9d7e504e5727994fef880d4b8b0379a9871649bb"
+    },
+    "game/static/game/battle-painted-forest-snake-snake.webp": {
+      "from_v2_9_10": "244938a091c67cd7140f6af020469fd80087c2e6c2aafc7d33aaba587cc6447f",
+      "sha256": "244938a091c67cd7140f6af020469fd80087c2e6c2aafc7d33aaba587cc6447f"
+    },
+    "game/static/game/battle-painted-forest-snake-spider-spider.webp": {
+      "from_v2_9_10": "70dc7a13314c9512e330539c16445c4426288c6275c2486ac24216f90856804f",
+      "sha256": "70dc7a13314c9512e330539c16445c4426288c6275c2486ac24216f90856804f"
+    },
+    "game/static/game/battle-painted-forest-snake-spider.webp": {
+      "from_v2_9_10": "0d737baeddaee81d2a9165fef24883bcf9b0c488e7d6786e7a3c7b17c020a09d",
+      "sha256": "0d737baeddaee81d2a9165fef24883bcf9b0c488e7d6786e7a3c7b17c020a09d"
+    },
+    "game/static/game/battle-painted-forest-snake.webp": {
+      "from_v2_9_10": "0685a45a49059bf5141417ac455e6c03cb479efbf0e051dc796c80cf7a1c66a2",
+      "sha256": "0685a45a49059bf5141417ac455e6c03cb479efbf0e051dc796c80cf7a1c66a2"
+    },
+    "game/static/game/battle-painted-forest-spider-spider-spider.webp": {
+      "from_v2_9_10": "34cd38011fba395c9da55e8d815cf56e557970f50e4052935787a6a5e363a8bc",
+      "sha256": "34cd38011fba395c9da55e8d815cf56e557970f50e4052935787a6a5e363a8bc"
+    },
+    "game/static/game/battle-painted-forest-spider-spider.webp": {
+      "from_v2_9_10": "3e12bd8c4c2482ce34d1b59e4bfe8916430670f1dcfa2b7b3cefd492a2caf1cc",
+      "sha256": "3e12bd8c4c2482ce34d1b59e4bfe8916430670f1dcfa2b7b3cefd492a2caf1cc"
+    },
+    "game/static/game/battle-painted-forest-spider.webp": {
+      "from_v2_9_10": "66812621a873f070918f6e1b0e8baf09de57f4af066973fa9fc0960e6eaa282e",
+      "sha256": "66812621a873f070918f6e1b0e8baf09de57f4af066973fa9fc0960e6eaa282e"
+    },
+    "game/static/game/battle-painted-mountains-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "062661dc987e935c4e7514959b23237a59da3fa63a929d6ae4edecd312f0487e",
+      "sha256": "062661dc987e935c4e7514959b23237a59da3fa63a929d6ae4edecd312f0487e"
+    },
+    "game/static/game/battle-painted-mountains-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "424210ddbc0a90d9f742cf84ce96d89b39db9fc9aa35e0c4f25c2a03d4376020",
+      "sha256": "424210ddbc0a90d9f742cf84ce96d89b39db9fc9aa35e0c4f25c2a03d4376020"
+    },
+    "game/static/game/battle-painted-mountains-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "4935fe76ce9c7b87a98e4a01cd75ff256e94edd9d9746a04abc7bbe2430953e1",
+      "sha256": "4935fe76ce9c7b87a98e4a01cd75ff256e94edd9d9746a04abc7bbe2430953e1"
+    },
+    "game/static/game/battle-painted-mountains-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "d92350a7b1567e2d064bfad1dce62861876ba0ee202d55e228047f49acd6c62c",
+      "sha256": "d92350a7b1567e2d064bfad1dce62861876ba0ee202d55e228047f49acd6c62c"
+    },
+    "game/static/game/battle-painted-mountains-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "8e90b282ade738e4a979ce6e254b36c73633b94027f6164e08c934070da49120",
+      "sha256": "8e90b282ade738e4a979ce6e254b36c73633b94027f6164e08c934070da49120"
+    },
+    "game/static/game/battle-painted-mountains-dragon-dragon.webp": {
+      "from_v2_9_10": "3ca593cea85b600c926b8eba988bd0af086998d9b160f833a8deb049d8b5b881",
+      "sha256": "3ca593cea85b600c926b8eba988bd0af086998d9b160f833a8deb049d8b5b881"
+    },
+    "game/static/game/battle-painted-mountains-dragon-giant-giant.webp": {
+      "from_v2_9_10": "c362c92c9e790ab7bd9c7e73c393a9393dde8b88251ef6fbf7641dcc7038efc5",
+      "sha256": "c362c92c9e790ab7bd9c7e73c393a9393dde8b88251ef6fbf7641dcc7038efc5"
+    },
+    "game/static/game/battle-painted-mountains-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "6befdde07da5ab24150c39add20ff0f8a4e733e9a8f2ab4a6df2bd2d8f828e0d",
+      "sha256": "6befdde07da5ab24150c39add20ff0f8a4e733e9a8f2ab4a6df2bd2d8f828e0d"
+    },
+    "game/static/game/battle-painted-mountains-dragon-giant-snake.webp": {
+      "from_v2_9_10": "be44f4a68737ecd30c0160e97a6362bea9f86e8c3f3dff80e7fd631b6172078b",
+      "sha256": "be44f4a68737ecd30c0160e97a6362bea9f86e8c3f3dff80e7fd631b6172078b"
+    },
+    "game/static/game/battle-painted-mountains-dragon-giant-spider.webp": {
+      "from_v2_9_10": "dd1d994f188d4229f2f8d523d67396277a9417f383ee1e57b30352966c70eceb",
+      "sha256": "dd1d994f188d4229f2f8d523d67396277a9417f383ee1e57b30352966c70eceb"
+    },
+    "game/static/game/battle-painted-mountains-dragon-giant.webp": {
+      "from_v2_9_10": "756ecf8370196d91954b421415f08c3f1b84b336b834fd982c8d05baf35bd0bc",
+      "sha256": "756ecf8370196d91954b421415f08c3f1b84b336b834fd982c8d05baf35bd0bc"
+    },
+    "game/static/game/battle-painted-mountains-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "0407d0345cab0452730dd3abe91ae70b42b8bc62136e00289fbc22dec5ac3c3b",
+      "sha256": "0407d0345cab0452730dd3abe91ae70b42b8bc62136e00289fbc22dec5ac3c3b"
+    },
+    "game/static/game/battle-painted-mountains-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "9a35b965479469839783266db9f4878e64edad97ea35c08360e0b1a77e79acfe",
+      "sha256": "9a35b965479469839783266db9f4878e64edad97ea35c08360e0b1a77e79acfe"
+    },
+    "game/static/game/battle-painted-mountains-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "56c65222fab2b37741cb534d01da518db3582fefce509f2c08d17e2333765c3d",
+      "sha256": "56c65222fab2b37741cb534d01da518db3582fefce509f2c08d17e2333765c3d"
+    },
+    "game/static/game/battle-painted-mountains-dragon-lizard.webp": {
+      "from_v2_9_10": "78e26cfc6f0bb80206b8fb85ba2ec1475680468772cc6a77b9af7a9040bb764b",
+      "sha256": "78e26cfc6f0bb80206b8fb85ba2ec1475680468772cc6a77b9af7a9040bb764b"
+    },
+    "game/static/game/battle-painted-mountains-dragon-snake-snake.webp": {
+      "from_v2_9_10": "aeb85d77b1821ffdf368bc1a710c6acbe604bdb8bb32c62927f5888074d3877a",
+      "sha256": "aeb85d77b1821ffdf368bc1a710c6acbe604bdb8bb32c62927f5888074d3877a"
+    },
+    "game/static/game/battle-painted-mountains-dragon-snake-spider.webp": {
+      "from_v2_9_10": "7170462175e7fcd185d6a6f38f6c51e91acde4ed879e22525c04a3da834dd7b6",
+      "sha256": "7170462175e7fcd185d6a6f38f6c51e91acde4ed879e22525c04a3da834dd7b6"
+    },
+    "game/static/game/battle-painted-mountains-dragon-snake.webp": {
+      "from_v2_9_10": "a7166e7eb80dd0f7a49c7a7f5b39318172c0d7fdf147cbef4d490640e13b5113",
+      "sha256": "a7166e7eb80dd0f7a49c7a7f5b39318172c0d7fdf147cbef4d490640e13b5113"
+    },
+    "game/static/game/battle-painted-mountains-dragon-spider-spider.webp": {
+      "from_v2_9_10": "bc402f39d7d0b31a5eb1031194dfe0982c44950a01ba7e3d1f73ee848bebd7bd",
+      "sha256": "bc402f39d7d0b31a5eb1031194dfe0982c44950a01ba7e3d1f73ee848bebd7bd"
+    },
+    "game/static/game/battle-painted-mountains-dragon-spider.webp": {
+      "from_v2_9_10": "c7e275c50e8fba4e31b388f4b93d4b1f66fab65ee3d565c52cfd12e5efdea159",
+      "sha256": "c7e275c50e8fba4e31b388f4b93d4b1f66fab65ee3d565c52cfd12e5efdea159"
+    },
+    "game/static/game/battle-painted-mountains-dragon.webp": {
+      "from_v2_9_10": "0ff68ac870e9e243f07b0ce3ee0ce32b6f3c21984e04b0bd9b9bc7610a1cf217",
+      "sha256": "0ff68ac870e9e243f07b0ce3ee0ce32b6f3c21984e04b0bd9b9bc7610a1cf217"
+    },
+    "game/static/game/battle-painted-mountains-giant-giant-giant.webp": {
+      "from_v2_9_10": "983d54e7cd1d9e536745c378cdb61c46ec86f8e78cc78845214da7dfb8d8a44d",
+      "sha256": "983d54e7cd1d9e536745c378cdb61c46ec86f8e78cc78845214da7dfb8d8a44d"
+    },
+    "game/static/game/battle-painted-mountains-giant-giant-lizard.webp": {
+      "from_v2_9_10": "71afa84529da8c6dbecce8ebe736ba53dd121bf11f723463db5902f84331607e",
+      "sha256": "71afa84529da8c6dbecce8ebe736ba53dd121bf11f723463db5902f84331607e"
+    },
+    "game/static/game/battle-painted-mountains-giant-giant-snake.webp": {
+      "from_v2_9_10": "341d0b417c5c2046c87f898fae87ca126627dc37cbc7e9520965af35512d753c",
+      "sha256": "341d0b417c5c2046c87f898fae87ca126627dc37cbc7e9520965af35512d753c"
+    },
+    "game/static/game/battle-painted-mountains-giant-giant-spider.webp": {
+      "from_v2_9_10": "4f75ffeb20904003a64c32b12fc9361e76771a83c422f8c756bb08feb4c43143",
+      "sha256": "4f75ffeb20904003a64c32b12fc9361e76771a83c422f8c756bb08feb4c43143"
+    },
+    "game/static/game/battle-painted-mountains-giant-giant.webp": {
+      "from_v2_9_10": "a1145d004a4b47c5ca8348bc080f780d609f4619a55ea7e05e8fe54ac88776ec",
+      "sha256": "a1145d004a4b47c5ca8348bc080f780d609f4619a55ea7e05e8fe54ac88776ec"
+    },
+    "game/static/game/battle-painted-mountains-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "304389f78833f3c194fa8d23b612ca947294eef371d3cf68da86d325ac7b645f",
+      "sha256": "304389f78833f3c194fa8d23b612ca947294eef371d3cf68da86d325ac7b645f"
+    },
+    "game/static/game/battle-painted-mountains-giant-lizard-snake.webp": {
+      "from_v2_9_10": "b0327bfe683b865ee758190647b0a4619d5fcd8889be985d1e4151bd4ce57adf",
+      "sha256": "b0327bfe683b865ee758190647b0a4619d5fcd8889be985d1e4151bd4ce57adf"
+    },
+    "game/static/game/battle-painted-mountains-giant-lizard-spider.webp": {
+      "from_v2_9_10": "62fe22b9436757cc98e06963258d82f8996f446bcff651de064108c232fac2d3",
+      "sha256": "62fe22b9436757cc98e06963258d82f8996f446bcff651de064108c232fac2d3"
+    },
+    "game/static/game/battle-painted-mountains-giant-lizard.webp": {
+      "from_v2_9_10": "a9b532e0194ca4a86a3a6c3f78e23dc568c8956dffe6d64511bc93bab320e283",
+      "sha256": "a9b532e0194ca4a86a3a6c3f78e23dc568c8956dffe6d64511bc93bab320e283"
+    },
+    "game/static/game/battle-painted-mountains-giant-snake-snake.webp": {
+      "from_v2_9_10": "a2929812735af85a2730788b0963dec87973368d69aafeb2912ac42d53aaef5c",
+      "sha256": "a2929812735af85a2730788b0963dec87973368d69aafeb2912ac42d53aaef5c"
+    },
+    "game/static/game/battle-painted-mountains-giant-snake-spider.webp": {
+      "from_v2_9_10": "59b95a3668ccd712c287479bf1aece04843157d3e2ebd3d038f628371745af9a",
+      "sha256": "59b95a3668ccd712c287479bf1aece04843157d3e2ebd3d038f628371745af9a"
+    },
+    "game/static/game/battle-painted-mountains-giant-snake.webp": {
+      "from_v2_9_10": "81be5a036ab4c56ba844707269afd1a47cc0dbb6e4ff6c82e710b221427bbb23",
+      "sha256": "81be5a036ab4c56ba844707269afd1a47cc0dbb6e4ff6c82e710b221427bbb23"
+    },
+    "game/static/game/battle-painted-mountains-giant-spider-spider.webp": {
+      "from_v2_9_10": "011e2d51b7c0848e608d381cb26669c4accf62b8d2f852fcfb101f6195d55380",
+      "sha256": "011e2d51b7c0848e608d381cb26669c4accf62b8d2f852fcfb101f6195d55380"
+    },
+    "game/static/game/battle-painted-mountains-giant-spider.webp": {
+      "from_v2_9_10": "a0dc2052e3461597e2b5e5fd2f653125552d061da70bce6a40a8f0ea7ea9331f",
+      "sha256": "a0dc2052e3461597e2b5e5fd2f653125552d061da70bce6a40a8f0ea7ea9331f"
+    },
+    "game/static/game/battle-painted-mountains-giant.webp": {
+      "from_v2_9_10": "2a479ee9c2607832b37bf0dbeae4885b1d05b5355bdbdc7ccdea79af98e25fe4",
+      "sha256": "2a479ee9c2607832b37bf0dbeae4885b1d05b5355bdbdc7ccdea79af98e25fe4"
+    },
+    "game/static/game/battle-painted-mountains-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "fb25b525459ff50e443e651f3136963d8ce8fa2905a9a12c8d68c179caf945f9",
+      "sha256": "fb25b525459ff50e443e651f3136963d8ce8fa2905a9a12c8d68c179caf945f9"
+    },
+    "game/static/game/battle-painted-mountains-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "4c79feafd53a1630cfd659c9d1c6bf217028b0ea98c2a364fdc8791eb92e04d9",
+      "sha256": "4c79feafd53a1630cfd659c9d1c6bf217028b0ea98c2a364fdc8791eb92e04d9"
+    },
+    "game/static/game/battle-painted-mountains-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "84d547846d5788085b4284a930ecd16ebe7dc03ac1ccc4524c249555ff3a1308",
+      "sha256": "84d547846d5788085b4284a930ecd16ebe7dc03ac1ccc4524c249555ff3a1308"
+    },
+    "game/static/game/battle-painted-mountains-lizard-lizard.webp": {
+      "from_v2_9_10": "4ba05652ae48d98a04b27968a9d22a6d303f2dc31d54af7629332c23644a1f8d",
+      "sha256": "4ba05652ae48d98a04b27968a9d22a6d303f2dc31d54af7629332c23644a1f8d"
+    },
+    "game/static/game/battle-painted-mountains-lizard-snake-snake.webp": {
+      "from_v2_9_10": "650fe91d82e19edcc76b0b59336b8d4343ef1eefff5305009de26b5575d3b9a3",
+      "sha256": "650fe91d82e19edcc76b0b59336b8d4343ef1eefff5305009de26b5575d3b9a3"
+    },
+    "game/static/game/battle-painted-mountains-lizard-snake-spider.webp": {
+      "from_v2_9_10": "9d945fd7c39f0c9220aea167093556961a23e082ef06f1cfe199a488cda3ee5a",
+      "sha256": "9d945fd7c39f0c9220aea167093556961a23e082ef06f1cfe199a488cda3ee5a"
+    },
+    "game/static/game/battle-painted-mountains-lizard-snake.webp": {
+      "from_v2_9_10": "4927e6370879fc83f8730df2e5ada7ebae5c9527ea1efb2f4d90585d4653fc11",
+      "sha256": "4927e6370879fc83f8730df2e5ada7ebae5c9527ea1efb2f4d90585d4653fc11"
+    },
+    "game/static/game/battle-painted-mountains-lizard-spider-spider.webp": {
+      "from_v2_9_10": "559ce74544f48b3565495c86519de1fedbc5f3acbd69218f45dc7159049c5b04",
+      "sha256": "559ce74544f48b3565495c86519de1fedbc5f3acbd69218f45dc7159049c5b04"
+    },
+    "game/static/game/battle-painted-mountains-lizard-spider.webp": {
+      "from_v2_9_10": "3cc5ebf88809925b3596935a971b44675083be8f8937a48b0298df9c01ef06e1",
+      "sha256": "3cc5ebf88809925b3596935a971b44675083be8f8937a48b0298df9c01ef06e1"
+    },
+    "game/static/game/battle-painted-mountains-lizard.webp": {
+      "from_v2_9_10": "02a38bfd06bce8255d3d8729b9d5e293a58ac0c8dcc1ce701f0193b31c3d2aef",
+      "sha256": "02a38bfd06bce8255d3d8729b9d5e293a58ac0c8dcc1ce701f0193b31c3d2aef"
+    },
+    "game/static/game/battle-painted-mountains-snake-snake-snake.webp": {
+      "from_v2_9_10": "7e1dbbdbd9e17afeb1f445dad60faed30e269cc82577d20af30bdb7659adf4a6",
+      "sha256": "7e1dbbdbd9e17afeb1f445dad60faed30e269cc82577d20af30bdb7659adf4a6"
+    },
+    "game/static/game/battle-painted-mountains-snake-snake-spider.webp": {
+      "from_v2_9_10": "2490fa53f8720b1567bc79e444bd84e81e4052f9316fc601cbbd80bcb4a5b5f9",
+      "sha256": "2490fa53f8720b1567bc79e444bd84e81e4052f9316fc601cbbd80bcb4a5b5f9"
+    },
+    "game/static/game/battle-painted-mountains-snake-snake.webp": {
+      "from_v2_9_10": "701738c93ea77e652399e5dea97869648b7b2130aa74885c33a51ef873b170a5",
+      "sha256": "701738c93ea77e652399e5dea97869648b7b2130aa74885c33a51ef873b170a5"
+    },
+    "game/static/game/battle-painted-mountains-snake-spider-spider.webp": {
+      "from_v2_9_10": "e1f02c98207d3ceeafab891abc190a3a7e6b910d62c1d82140631fd90c3f8f12",
+      "sha256": "e1f02c98207d3ceeafab891abc190a3a7e6b910d62c1d82140631fd90c3f8f12"
+    },
+    "game/static/game/battle-painted-mountains-snake-spider.webp": {
+      "from_v2_9_10": "8a2f67039e14f8f44d0ab6cc31f81c5eba2f042065a19c2a5b0ab09a62605201",
+      "sha256": "8a2f67039e14f8f44d0ab6cc31f81c5eba2f042065a19c2a5b0ab09a62605201"
+    },
+    "game/static/game/battle-painted-mountains-snake.webp": {
+      "from_v2_9_10": "3575b16ac0b00db9029969d77e1627482c292a2fb3f6305d1759e833c1d86a26",
+      "sha256": "3575b16ac0b00db9029969d77e1627482c292a2fb3f6305d1759e833c1d86a26"
+    },
+    "game/static/game/battle-painted-mountains-spider-spider-spider.webp": {
+      "from_v2_9_10": "e609d52610554f9aafb47df614312ec8b319a3aef59d376d1a5bbad1cd89c78f",
+      "sha256": "e609d52610554f9aafb47df614312ec8b319a3aef59d376d1a5bbad1cd89c78f"
+    },
+    "game/static/game/battle-painted-mountains-spider-spider.webp": {
+      "from_v2_9_10": "75f1bd07501906a43072614d3106152a8709bf17642090347174cb026acd1409",
+      "sha256": "75f1bd07501906a43072614d3106152a8709bf17642090347174cb026acd1409"
+    },
+    "game/static/game/battle-painted-mountains-spider.webp": {
+      "from_v2_9_10": "ce6e5cd11e1ac49fba48a0f30040a65bddfaf59d524b044bddf8135721249a97",
+      "sha256": "ce6e5cd11e1ac49fba48a0f30040a65bddfaf59d524b044bddf8135721249a97"
+    },
+    "game/static/game/battle-painted-round-room-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "61989b09b34a26a839d169e32b03871fa2bfc11b102f370d46bafc12fdfa7b67",
+      "sha256": "61989b09b34a26a839d169e32b03871fa2bfc11b102f370d46bafc12fdfa7b67"
+    },
+    "game/static/game/battle-painted-round-room-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "2428c8cc9422248796c0179fea2075e345ee89393dcaad9b52dbae64329a4694",
+      "sha256": "2428c8cc9422248796c0179fea2075e345ee89393dcaad9b52dbae64329a4694"
+    },
+    "game/static/game/battle-painted-round-room-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "a21b70d4afb5ba0f9903063bee9254e287c15059fbf6600a150c479aa6fb3506",
+      "sha256": "a21b70d4afb5ba0f9903063bee9254e287c15059fbf6600a150c479aa6fb3506"
+    },
+    "game/static/game/battle-painted-round-room-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "c1a3e7a6fd53c8493418948bbec1cc2004632abcbb20151d6a0e83051c7c6a13",
+      "sha256": "c1a3e7a6fd53c8493418948bbec1cc2004632abcbb20151d6a0e83051c7c6a13"
+    },
+    "game/static/game/battle-painted-round-room-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "4eba677b0068063628c6a6ae5a643773088bcf0b50349529a526a0882416acf0",
+      "sha256": "4eba677b0068063628c6a6ae5a643773088bcf0b50349529a526a0882416acf0"
+    },
+    "game/static/game/battle-painted-round-room-dragon-dragon.webp": {
+      "from_v2_9_10": "2c9d6054ffa694eaa7c6ffd606b551164840ad291f6ffc2006c25501db264cab",
+      "sha256": "2c9d6054ffa694eaa7c6ffd606b551164840ad291f6ffc2006c25501db264cab"
+    },
+    "game/static/game/battle-painted-round-room-dragon-giant-giant.webp": {
+      "from_v2_9_10": "5a85c9eb83f9267301929b234d49eb6dcbe4edbb2ca1d5dc687c590c989856e6",
+      "sha256": "5a85c9eb83f9267301929b234d49eb6dcbe4edbb2ca1d5dc687c590c989856e6"
+    },
+    "game/static/game/battle-painted-round-room-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "0ff03291ac77356a98eb98ba4fbbcd93b1784773a231fc47ecc89e7abaed201a",
+      "sha256": "0ff03291ac77356a98eb98ba4fbbcd93b1784773a231fc47ecc89e7abaed201a"
+    },
+    "game/static/game/battle-painted-round-room-dragon-giant-snake.webp": {
+      "from_v2_9_10": "021b9cd7bfb10e8bcdf1c2898865b762dc23534b077981d900f4d465b5e988e3",
+      "sha256": "021b9cd7bfb10e8bcdf1c2898865b762dc23534b077981d900f4d465b5e988e3"
+    },
+    "game/static/game/battle-painted-round-room-dragon-giant-spider.webp": {
+      "from_v2_9_10": "e80fa5261684472ad009d06a44da7c23f6faec7c3d61b58f172b41a5e3f9db17",
+      "sha256": "e80fa5261684472ad009d06a44da7c23f6faec7c3d61b58f172b41a5e3f9db17"
+    },
+    "game/static/game/battle-painted-round-room-dragon-giant.webp": {
+      "from_v2_9_10": "8e4a195c1f7b38ae0e15b75109963b74c85fa148b9af58e652608995cc49f691",
+      "sha256": "8e4a195c1f7b38ae0e15b75109963b74c85fa148b9af58e652608995cc49f691"
+    },
+    "game/static/game/battle-painted-round-room-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "b5a47c155e39b132d300620550b7c2de825621e03ee00791a5f8baafd1cad2b0",
+      "sha256": "b5a47c155e39b132d300620550b7c2de825621e03ee00791a5f8baafd1cad2b0"
+    },
+    "game/static/game/battle-painted-round-room-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "dfb586209a49696875c5509b1946eeb9f43bb46458257d5e3812b02b09f101a0",
+      "sha256": "dfb586209a49696875c5509b1946eeb9f43bb46458257d5e3812b02b09f101a0"
+    },
+    "game/static/game/battle-painted-round-room-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "355b915d6ffeed1130f35b6313d0229275ef7c7ad2308d59e283f687e0109b34",
+      "sha256": "355b915d6ffeed1130f35b6313d0229275ef7c7ad2308d59e283f687e0109b34"
+    },
+    "game/static/game/battle-painted-round-room-dragon-lizard.webp": {
+      "from_v2_9_10": "97c728fd5d589f4d289c34b5c1314fdb3f4ecb9777f2a79f44d20f7b233d6138",
+      "sha256": "97c728fd5d589f4d289c34b5c1314fdb3f4ecb9777f2a79f44d20f7b233d6138"
+    },
+    "game/static/game/battle-painted-round-room-dragon-snake-snake.webp": {
+      "from_v2_9_10": "7045781fae52995b273453b14c05b49ca69c71f056f5b068256861ef301fdee7",
+      "sha256": "7045781fae52995b273453b14c05b49ca69c71f056f5b068256861ef301fdee7"
+    },
+    "game/static/game/battle-painted-round-room-dragon-snake-spider.webp": {
+      "from_v2_9_10": "93787d351734efb9e6426607088440f7e429b4f29aa6bb5b744c5fc05715e82d",
+      "sha256": "93787d351734efb9e6426607088440f7e429b4f29aa6bb5b744c5fc05715e82d"
+    },
+    "game/static/game/battle-painted-round-room-dragon-snake.webp": {
+      "from_v2_9_10": "72d2a1020a738043077b9b11cddc42c5e4b61c07864b5493b20e271723e6f3d3",
+      "sha256": "72d2a1020a738043077b9b11cddc42c5e4b61c07864b5493b20e271723e6f3d3"
+    },
+    "game/static/game/battle-painted-round-room-dragon-spider-spider.webp": {
+      "from_v2_9_10": "5d6dbcf0feba27df2d93f3bc2913d87f73ac759c76ffea15b36bcb655305e786",
+      "sha256": "5d6dbcf0feba27df2d93f3bc2913d87f73ac759c76ffea15b36bcb655305e786"
+    },
+    "game/static/game/battle-painted-round-room-dragon-spider.webp": {
+      "from_v2_9_10": "fc73ae161e1b5595c93a362dc11a4ee911ed0cdb4f09df80e292366f5a5d3a7a",
+      "sha256": "fc73ae161e1b5595c93a362dc11a4ee911ed0cdb4f09df80e292366f5a5d3a7a"
+    },
+    "game/static/game/battle-painted-round-room-dragon.webp": {
+      "from_v2_9_10": "7e1b8b3b558a90b182e8e73b1dbf72168f33679a7d3dab27efd275515c011433",
+      "sha256": "7e1b8b3b558a90b182e8e73b1dbf72168f33679a7d3dab27efd275515c011433"
+    },
+    "game/static/game/battle-painted-round-room-giant-giant-giant.webp": {
+      "from_v2_9_10": "ecedd16af473c72ffe9996da47e55eb9ead6a4c590f94223f647a8c76d2f3f01",
+      "sha256": "ecedd16af473c72ffe9996da47e55eb9ead6a4c590f94223f647a8c76d2f3f01"
+    },
+    "game/static/game/battle-painted-round-room-giant-giant-lizard.webp": {
+      "from_v2_9_10": "e4d2dd3c9a687169e7c3c8f7d62c3e939fd9100c71edf811e674465b8f6dbbbc",
+      "sha256": "e4d2dd3c9a687169e7c3c8f7d62c3e939fd9100c71edf811e674465b8f6dbbbc"
+    },
+    "game/static/game/battle-painted-round-room-giant-giant-snake.webp": {
+      "from_v2_9_10": "d07ece1fe63ee448a5fee7b0c7ac38ce3e7bed3f8bdd05477a8b4b3711f0c30c",
+      "sha256": "d07ece1fe63ee448a5fee7b0c7ac38ce3e7bed3f8bdd05477a8b4b3711f0c30c"
+    },
+    "game/static/game/battle-painted-round-room-giant-giant-spider.webp": {
+      "from_v2_9_10": "a8ed1fce2f91b43cc1602d6243791c6a225233f9134efe65d08846d95df56da8",
+      "sha256": "a8ed1fce2f91b43cc1602d6243791c6a225233f9134efe65d08846d95df56da8"
+    },
+    "game/static/game/battle-painted-round-room-giant-giant.webp": {
+      "from_v2_9_10": "d99c71d7a3b4ed1d9d9a922cc31385d255d4e63705eceffb4cea9a1c6c84c8a8",
+      "sha256": "d99c71d7a3b4ed1d9d9a922cc31385d255d4e63705eceffb4cea9a1c6c84c8a8"
+    },
+    "game/static/game/battle-painted-round-room-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "c96c483c64ffc11cb02694e084023ef96ff608ee18c74b1c492f265d00cc090a",
+      "sha256": "c96c483c64ffc11cb02694e084023ef96ff608ee18c74b1c492f265d00cc090a"
+    },
+    "game/static/game/battle-painted-round-room-giant-lizard-snake.webp": {
+      "from_v2_9_10": "54899c37be3f98fd8dd8344ece09b67581f6eb590bbeb48de3615ba8a99f695d",
+      "sha256": "54899c37be3f98fd8dd8344ece09b67581f6eb590bbeb48de3615ba8a99f695d"
+    },
+    "game/static/game/battle-painted-round-room-giant-lizard-spider.webp": {
+      "from_v2_9_10": "6a9dcc1d3fd4a3a1fedabbba79462613b3cb0f1cd264c1e44294dae616dc2160",
+      "sha256": "6a9dcc1d3fd4a3a1fedabbba79462613b3cb0f1cd264c1e44294dae616dc2160"
+    },
+    "game/static/game/battle-painted-round-room-giant-lizard.webp": {
+      "from_v2_9_10": "37f1edc2a4084f61f87c86a31abd0b9b4cd35bb88a65842ab41d204ca0f2ef0e",
+      "sha256": "37f1edc2a4084f61f87c86a31abd0b9b4cd35bb88a65842ab41d204ca0f2ef0e"
+    },
+    "game/static/game/battle-painted-round-room-giant-snake-snake.webp": {
+      "from_v2_9_10": "4d6ad1fd60c73aa5017eb8c4578d8b487f668430ae08573ead5baeeeb863c4c3",
+      "sha256": "4d6ad1fd60c73aa5017eb8c4578d8b487f668430ae08573ead5baeeeb863c4c3"
+    },
+    "game/static/game/battle-painted-round-room-giant-snake-spider.webp": {
+      "from_v2_9_10": "dbe5c8eb8ec59f3c12d9d2b033e665fdde282d3488dd8288058de30878e7974d",
+      "sha256": "dbe5c8eb8ec59f3c12d9d2b033e665fdde282d3488dd8288058de30878e7974d"
+    },
+    "game/static/game/battle-painted-round-room-giant-snake.webp": {
+      "from_v2_9_10": "e5d7b2f0504e06b127c914519f89a911a3fc737fc07216b455123057b7565b6e",
+      "sha256": "e5d7b2f0504e06b127c914519f89a911a3fc737fc07216b455123057b7565b6e"
+    },
+    "game/static/game/battle-painted-round-room-giant-spider-spider.webp": {
+      "from_v2_9_10": "df942937cbd0fc9407233fcc01ca87885e55a9d6f0ddf14db11a9ae67094eacf",
+      "sha256": "df942937cbd0fc9407233fcc01ca87885e55a9d6f0ddf14db11a9ae67094eacf"
+    },
+    "game/static/game/battle-painted-round-room-giant-spider.webp": {
+      "from_v2_9_10": "d2fc985a8c6262fe43a21ea0b0afaaa7eac6701077e7f1b2e76a0464ed7c6779",
+      "sha256": "d2fc985a8c6262fe43a21ea0b0afaaa7eac6701077e7f1b2e76a0464ed7c6779"
+    },
+    "game/static/game/battle-painted-round-room-giant.webp": {
+      "from_v2_9_10": "c6362d96b94132c349096c4b769995b15fb8678e3e0ef4c4ae7672d84e8ab89d",
+      "sha256": "c6362d96b94132c349096c4b769995b15fb8678e3e0ef4c4ae7672d84e8ab89d"
+    },
+    "game/static/game/battle-painted-round-room-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "bce0c422c93ec617d36651f68a48fab4a6daf236ea36281c632078005deecf5b",
+      "sha256": "bce0c422c93ec617d36651f68a48fab4a6daf236ea36281c632078005deecf5b"
+    },
+    "game/static/game/battle-painted-round-room-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "d6758b08aab60b025bae60572c04d5d77a93ff70efc4cfe1d8a66f8d6bc27fbb",
+      "sha256": "d6758b08aab60b025bae60572c04d5d77a93ff70efc4cfe1d8a66f8d6bc27fbb"
+    },
+    "game/static/game/battle-painted-round-room-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "1a852cf12eb0821379c60e07b50e50e0a14d06ca495f6cb6eef86c88f5cfe4ca",
+      "sha256": "1a852cf12eb0821379c60e07b50e50e0a14d06ca495f6cb6eef86c88f5cfe4ca"
+    },
+    "game/static/game/battle-painted-round-room-lizard-lizard.webp": {
+      "from_v2_9_10": "13ad9a00fa4330f01bd4331dd98efac2cdac96055c418a4e35243a29a208d1cc",
+      "sha256": "13ad9a00fa4330f01bd4331dd98efac2cdac96055c418a4e35243a29a208d1cc"
+    },
+    "game/static/game/battle-painted-round-room-lizard-snake-snake.webp": {
+      "from_v2_9_10": "3e9adc905c38f015f033681898b96d9fd6d9e058ed18b47bfb656c4c6eab2348",
+      "sha256": "3e9adc905c38f015f033681898b96d9fd6d9e058ed18b47bfb656c4c6eab2348"
+    },
+    "game/static/game/battle-painted-round-room-lizard-snake-spider.webp": {
+      "from_v2_9_10": "19bf07a8146fefebe62ac7f64fa68201b894a73d750d42f7b70e9f8fcf060314",
+      "sha256": "19bf07a8146fefebe62ac7f64fa68201b894a73d750d42f7b70e9f8fcf060314"
+    },
+    "game/static/game/battle-painted-round-room-lizard-snake.webp": {
+      "from_v2_9_10": "c9efb5a25c9b4d421d32d1f4cfda68bbf45c560c868ca3728889f87aba69f298",
+      "sha256": "c9efb5a25c9b4d421d32d1f4cfda68bbf45c560c868ca3728889f87aba69f298"
+    },
+    "game/static/game/battle-painted-round-room-lizard-spider-spider.webp": {
+      "from_v2_9_10": "a39744a3b33e5fc713995d62b8c59e5e24894407c05f1d5ed17f8aeff5428bb1",
+      "sha256": "a39744a3b33e5fc713995d62b8c59e5e24894407c05f1d5ed17f8aeff5428bb1"
+    },
+    "game/static/game/battle-painted-round-room-lizard-spider.webp": {
+      "from_v2_9_10": "849d8cbb37076ec543584299e160b8941f3b9b097a52725bf045215830d869ad",
+      "sha256": "849d8cbb37076ec543584299e160b8941f3b9b097a52725bf045215830d869ad"
+    },
+    "game/static/game/battle-painted-round-room-lizard.webp": {
+      "from_v2_9_10": "e187399a41508eac6ed00bb7026d32bf5d2cce00e70874be0c2dcf9afd7d077c",
+      "sha256": "e187399a41508eac6ed00bb7026d32bf5d2cce00e70874be0c2dcf9afd7d077c"
+    },
+    "game/static/game/battle-painted-round-room-snake-snake-snake.webp": {
+      "from_v2_9_10": "52fb00d8f1f5e77afa1187142f07cf9da05dd46d561044f5f8feee17e3c74a55",
+      "sha256": "52fb00d8f1f5e77afa1187142f07cf9da05dd46d561044f5f8feee17e3c74a55"
+    },
+    "game/static/game/battle-painted-round-room-snake-snake-spider.webp": {
+      "from_v2_9_10": "7e45862646e9a87f72b4bf957aebac596db4bf5aea26fb3308f064e76ca072a9",
+      "sha256": "7e45862646e9a87f72b4bf957aebac596db4bf5aea26fb3308f064e76ca072a9"
+    },
+    "game/static/game/battle-painted-round-room-snake-snake.webp": {
+      "from_v2_9_10": "f8b37f3dc41f9bb7c80bf832e52b3bf7e4b0b598ccc0d241fdca3cb638bfa43e",
+      "sha256": "f8b37f3dc41f9bb7c80bf832e52b3bf7e4b0b598ccc0d241fdca3cb638bfa43e"
+    },
+    "game/static/game/battle-painted-round-room-snake-spider-spider.webp": {
+      "from_v2_9_10": "264498eb964ca946237a77b2efd3e9e5527e1149df99c5a143ce15503f57c20c",
+      "sha256": "264498eb964ca946237a77b2efd3e9e5527e1149df99c5a143ce15503f57c20c"
+    },
+    "game/static/game/battle-painted-round-room-snake-spider.webp": {
+      "from_v2_9_10": "70cbf0e48fa9d1fce2c0eab5c9406748fba13ea4ffb09ba877c378d4c67d80ac",
+      "sha256": "70cbf0e48fa9d1fce2c0eab5c9406748fba13ea4ffb09ba877c378d4c67d80ac"
+    },
+    "game/static/game/battle-painted-round-room-snake.webp": {
+      "from_v2_9_10": "4a64292341dcd3488549a780a87a90a2d8226df53c96268bb906a199dabb9ba7",
+      "sha256": "4a64292341dcd3488549a780a87a90a2d8226df53c96268bb906a199dabb9ba7"
+    },
+    "game/static/game/battle-painted-round-room-spider-spider-spider.webp": {
+      "from_v2_9_10": "e34d337e791e6946ac75f970ded28a4236f72b0d42b1d50b30b8dd16d055e405",
+      "sha256": "e34d337e791e6946ac75f970ded28a4236f72b0d42b1d50b30b8dd16d055e405"
+    },
+    "game/static/game/battle-painted-round-room-spider-spider.webp": {
+      "from_v2_9_10": "e2e9b0dde54a770eef0f1dddda7a74cf9e6852bfdb82d9e20cbaaee64cacd7df",
+      "sha256": "e2e9b0dde54a770eef0f1dddda7a74cf9e6852bfdb82d9e20cbaaee64cacd7df"
+    },
+    "game/static/game/battle-painted-round-room-spider.webp": {
+      "from_v2_9_10": "086ab9ec6174a7f473a6735efc12398a2f16355802ed11015d5f319f2e361948",
+      "sha256": "086ab9ec6174a7f473a6735efc12398a2f16355802ed11015d5f319f2e361948"
+    },
+    "game/static/game/battle-painted-snow-dragon-dragon-dragon.webp": {
+      "from_v2_9_10": "64c220339320edeb1b1691f7a99480c33a18eea00b9f10044d50c34e0b91c3b4",
+      "sha256": "64c220339320edeb1b1691f7a99480c33a18eea00b9f10044d50c34e0b91c3b4"
+    },
+    "game/static/game/battle-painted-snow-dragon-dragon-giant.webp": {
+      "from_v2_9_10": "d86fe8097dd6efe797ae7f7e0bb1ed8eea4f6c5e33357d73aeb33fac91611971",
+      "sha256": "d86fe8097dd6efe797ae7f7e0bb1ed8eea4f6c5e33357d73aeb33fac91611971"
+    },
+    "game/static/game/battle-painted-snow-dragon-dragon-lizard.webp": {
+      "from_v2_9_10": "534904810f32b04499d0cfc183d4207d9ddc45e2964234d49e1b0b0417ee0cd7",
+      "sha256": "534904810f32b04499d0cfc183d4207d9ddc45e2964234d49e1b0b0417ee0cd7"
+    },
+    "game/static/game/battle-painted-snow-dragon-dragon-snake.webp": {
+      "from_v2_9_10": "3853c4952ac0d4908f4d7369052fbd40056176b9e26c069a75cd9603d8ff2213",
+      "sha256": "3853c4952ac0d4908f4d7369052fbd40056176b9e26c069a75cd9603d8ff2213"
+    },
+    "game/static/game/battle-painted-snow-dragon-dragon-spider.webp": {
+      "from_v2_9_10": "c1731e40bab4b87674f3470b90b7ec70479ebdcbe5c0d4202c962f9c6528bed8",
+      "sha256": "c1731e40bab4b87674f3470b90b7ec70479ebdcbe5c0d4202c962f9c6528bed8"
+    },
+    "game/static/game/battle-painted-snow-dragon-dragon.webp": {
+      "from_v2_9_10": "381e7b0877f4ecfeb1517505d220c5adf55e1e52b54788c8ef15ada74a526985",
+      "sha256": "381e7b0877f4ecfeb1517505d220c5adf55e1e52b54788c8ef15ada74a526985"
+    },
+    "game/static/game/battle-painted-snow-dragon-giant-giant.webp": {
+      "from_v2_9_10": "ecdff632f200e34e788ff2c44a105284f8d3738bde9bb47f756b8f01ae803fcd",
+      "sha256": "ecdff632f200e34e788ff2c44a105284f8d3738bde9bb47f756b8f01ae803fcd"
+    },
+    "game/static/game/battle-painted-snow-dragon-giant-lizard.webp": {
+      "from_v2_9_10": "af6f6e12efe96fb80499e7afde74eb162816685aa7818a32350bd50bacb7d3e7",
+      "sha256": "af6f6e12efe96fb80499e7afde74eb162816685aa7818a32350bd50bacb7d3e7"
+    },
+    "game/static/game/battle-painted-snow-dragon-giant-snake.webp": {
+      "from_v2_9_10": "60a9aeda2b9970448940cac6bc25736b25a38397561effdb1b1133cf0d825ec6",
+      "sha256": "60a9aeda2b9970448940cac6bc25736b25a38397561effdb1b1133cf0d825ec6"
+    },
+    "game/static/game/battle-painted-snow-dragon-giant-spider.webp": {
+      "from_v2_9_10": "a3c6decb4902832fa2d82d0d28bdafca92549c7cb8b287024c7e99165fc7eb7c",
+      "sha256": "a3c6decb4902832fa2d82d0d28bdafca92549c7cb8b287024c7e99165fc7eb7c"
+    },
+    "game/static/game/battle-painted-snow-dragon-giant.webp": {
+      "from_v2_9_10": "088e3618e3554569730bc9a9f0e6ab676c9825fa997fa816860b738b326fc044",
+      "sha256": "088e3618e3554569730bc9a9f0e6ab676c9825fa997fa816860b738b326fc044"
+    },
+    "game/static/game/battle-painted-snow-dragon-lizard-lizard.webp": {
+      "from_v2_9_10": "dcfb810c9e0859835b70d7224d2040a0e48b6dd59d41dfbe1400369ed1f84e5d",
+      "sha256": "dcfb810c9e0859835b70d7224d2040a0e48b6dd59d41dfbe1400369ed1f84e5d"
+    },
+    "game/static/game/battle-painted-snow-dragon-lizard-snake.webp": {
+      "from_v2_9_10": "0b83ab2e2daaeaed4d9a5a4651ef2ee7e1b083dcb65705badb4fe3323d1c482c",
+      "sha256": "0b83ab2e2daaeaed4d9a5a4651ef2ee7e1b083dcb65705badb4fe3323d1c482c"
+    },
+    "game/static/game/battle-painted-snow-dragon-lizard-spider.webp": {
+      "from_v2_9_10": "636341bfe758d5c6351854280167c57b1431975e66526f5f08d5d504e42cb544",
+      "sha256": "636341bfe758d5c6351854280167c57b1431975e66526f5f08d5d504e42cb544"
+    },
+    "game/static/game/battle-painted-snow-dragon-lizard.webp": {
+      "from_v2_9_10": "ea94bc7639d73ff00b3366e562929c0df62b56c1d83c83841cececb14ebc6879",
+      "sha256": "ea94bc7639d73ff00b3366e562929c0df62b56c1d83c83841cececb14ebc6879"
+    },
+    "game/static/game/battle-painted-snow-dragon-snake-snake.webp": {
+      "from_v2_9_10": "4cdb808c473f0a44243f7821112575accb1f2c5daf4a76db4e5075c0f7c5628f",
+      "sha256": "4cdb808c473f0a44243f7821112575accb1f2c5daf4a76db4e5075c0f7c5628f"
+    },
+    "game/static/game/battle-painted-snow-dragon-snake-spider.webp": {
+      "from_v2_9_10": "fa1c229d9e16ca0b9896cbc70f6e5f535036905cf83c95c80465a352bcf91d07",
+      "sha256": "fa1c229d9e16ca0b9896cbc70f6e5f535036905cf83c95c80465a352bcf91d07"
+    },
+    "game/static/game/battle-painted-snow-dragon-snake.webp": {
+      "from_v2_9_10": "a3e5b757f304d1d30b99dfcb0d780fe1a797b0bfe2f9e0f6ba6793c14638365d",
+      "sha256": "a3e5b757f304d1d30b99dfcb0d780fe1a797b0bfe2f9e0f6ba6793c14638365d"
+    },
+    "game/static/game/battle-painted-snow-dragon-spider-spider.webp": {
+      "from_v2_9_10": "7c832076405648ef936c807b39fe8664ae1971c69ccd71d5dd62bc78fa6cc3cc",
+      "sha256": "7c832076405648ef936c807b39fe8664ae1971c69ccd71d5dd62bc78fa6cc3cc"
+    },
+    "game/static/game/battle-painted-snow-dragon-spider.webp": {
+      "from_v2_9_10": "bbd6784bb353280f23205df45c454bf7163346932a9b6e96019a62fad46a8dca",
+      "sha256": "bbd6784bb353280f23205df45c454bf7163346932a9b6e96019a62fad46a8dca"
+    },
+    "game/static/game/battle-painted-snow-dragon.webp": {
+      "from_v2_9_10": "0861a7f6ca3c62a2bf4d29baca46ec092e1920b0393233ee7b574e825bc95ec0",
+      "sha256": "0861a7f6ca3c62a2bf4d29baca46ec092e1920b0393233ee7b574e825bc95ec0"
+    },
+    "game/static/game/battle-painted-snow-giant-giant-giant.webp": {
+      "from_v2_9_10": "d8e99cbcf7424af73b887524c274196759943d5bdce05e05d0f8dc5b1b45013b",
+      "sha256": "d8e99cbcf7424af73b887524c274196759943d5bdce05e05d0f8dc5b1b45013b"
+    },
+    "game/static/game/battle-painted-snow-giant-giant-lizard.webp": {
+      "from_v2_9_10": "65fc0c5651c58783936d9e6cc4d06288b372503f157c03d06f30ca2a2e5a015c",
+      "sha256": "65fc0c5651c58783936d9e6cc4d06288b372503f157c03d06f30ca2a2e5a015c"
+    },
+    "game/static/game/battle-painted-snow-giant-giant-snake.webp": {
+      "from_v2_9_10": "46432206bff6af6b8659eeb12b0cabbff71599f2d1ee953893fa2d24896ab0c5",
+      "sha256": "46432206bff6af6b8659eeb12b0cabbff71599f2d1ee953893fa2d24896ab0c5"
+    },
+    "game/static/game/battle-painted-snow-giant-giant-spider.webp": {
+      "from_v2_9_10": "67a5b09afac55a2aea819b11a9ab43dd39bd60bcca0c5c7891e43d91c5ee39a6",
+      "sha256": "67a5b09afac55a2aea819b11a9ab43dd39bd60bcca0c5c7891e43d91c5ee39a6"
+    },
+    "game/static/game/battle-painted-snow-giant-giant.webp": {
+      "from_v2_9_10": "42502ff22b286f1bbe79e2f8e0a0bb2a476a15d500d93d87a3efa7ec6bf3c974",
+      "sha256": "42502ff22b286f1bbe79e2f8e0a0bb2a476a15d500d93d87a3efa7ec6bf3c974"
+    },
+    "game/static/game/battle-painted-snow-giant-lizard-lizard.webp": {
+      "from_v2_9_10": "326a768968a63b6ef9d11da207425e4e4fab0b948af64b5f90364daba19c9ea0",
+      "sha256": "326a768968a63b6ef9d11da207425e4e4fab0b948af64b5f90364daba19c9ea0"
+    },
+    "game/static/game/battle-painted-snow-giant-lizard-snake.webp": {
+      "from_v2_9_10": "f5ce6a1ba9f7adc30401bda41257f84148670beea4c5571eec45e320f9f1d8ec",
+      "sha256": "f5ce6a1ba9f7adc30401bda41257f84148670beea4c5571eec45e320f9f1d8ec"
+    },
+    "game/static/game/battle-painted-snow-giant-lizard-spider.webp": {
+      "from_v2_9_10": "85000f245468b03da84d43e1c942cb976894e16f7f9ec10bece2536d3ad5790f",
+      "sha256": "85000f245468b03da84d43e1c942cb976894e16f7f9ec10bece2536d3ad5790f"
+    },
+    "game/static/game/battle-painted-snow-giant-lizard.webp": {
+      "from_v2_9_10": "cdeea3f68ba68695e3927f3fda66c56b679d027c1958f59a33409331e950bc4b",
+      "sha256": "cdeea3f68ba68695e3927f3fda66c56b679d027c1958f59a33409331e950bc4b"
+    },
+    "game/static/game/battle-painted-snow-giant-snake-snake.webp": {
+      "from_v2_9_10": "a47b732caace1e86e1f4727d642732867fc971eb4212ff94fa912c3b39d930a4",
+      "sha256": "a47b732caace1e86e1f4727d642732867fc971eb4212ff94fa912c3b39d930a4"
+    },
+    "game/static/game/battle-painted-snow-giant-snake-spider.webp": {
+      "from_v2_9_10": "f07dd4e521cdabf4403e900cd94b8f4f52601c5db2bb8ee0b02f8062a8d361c4",
+      "sha256": "f07dd4e521cdabf4403e900cd94b8f4f52601c5db2bb8ee0b02f8062a8d361c4"
+    },
+    "game/static/game/battle-painted-snow-giant-snake.webp": {
+      "from_v2_9_10": "5d483493db6c3f430a7323060b774db2201897836767510aea1c503e9e39dcb0",
+      "sha256": "5d483493db6c3f430a7323060b774db2201897836767510aea1c503e9e39dcb0"
+    },
+    "game/static/game/battle-painted-snow-giant-spider-spider.webp": {
+      "from_v2_9_10": "37e3fd2b9e6d718b77aa6b87d7bfbcb367457de34f48268ab9291a21d0b6070e",
+      "sha256": "37e3fd2b9e6d718b77aa6b87d7bfbcb367457de34f48268ab9291a21d0b6070e"
+    },
+    "game/static/game/battle-painted-snow-giant-spider.webp": {
+      "from_v2_9_10": "1e0c1040c1e795239a18960dfaa622962ccb01cec5469afda7e1be4cebd8dc95",
+      "sha256": "1e0c1040c1e795239a18960dfaa622962ccb01cec5469afda7e1be4cebd8dc95"
+    },
+    "game/static/game/battle-painted-snow-giant.webp": {
+      "from_v2_9_10": "aa5366200b816ee358f7b725c3a01650f44297acdd83dd48a14bf0049b1d8858",
+      "sha256": "aa5366200b816ee358f7b725c3a01650f44297acdd83dd48a14bf0049b1d8858"
+    },
+    "game/static/game/battle-painted-snow-lizard-lizard-lizard.webp": {
+      "from_v2_9_10": "5e1ca240ee4d9ada7849edafb92dafbed4b4a259b32793dcd027f6d5b73d8c5c",
+      "sha256": "5e1ca240ee4d9ada7849edafb92dafbed4b4a259b32793dcd027f6d5b73d8c5c"
+    },
+    "game/static/game/battle-painted-snow-lizard-lizard-snake.webp": {
+      "from_v2_9_10": "0033ec742971d50a97f21a25571a11abbf9d91bddb64d48a28cadbbe8ddc0a46",
+      "sha256": "0033ec742971d50a97f21a25571a11abbf9d91bddb64d48a28cadbbe8ddc0a46"
+    },
+    "game/static/game/battle-painted-snow-lizard-lizard-spider.webp": {
+      "from_v2_9_10": "84d8fe57231fe6bf87d29aa5cc98cce0e68113a18e8c977fcda25b4501c095dc",
+      "sha256": "84d8fe57231fe6bf87d29aa5cc98cce0e68113a18e8c977fcda25b4501c095dc"
+    },
+    "game/static/game/battle-painted-snow-lizard-lizard.webp": {
+      "from_v2_9_10": "608857171e52b53bf723613514570331e2ec93c5989b9577f679ef7805718985",
+      "sha256": "608857171e52b53bf723613514570331e2ec93c5989b9577f679ef7805718985"
+    },
+    "game/static/game/battle-painted-snow-lizard-snake-snake.webp": {
+      "from_v2_9_10": "df259229f6578b6001fbb9e937674ba63a8ce2a2dd3338d489dcaba17b169aa4",
+      "sha256": "df259229f6578b6001fbb9e937674ba63a8ce2a2dd3338d489dcaba17b169aa4"
+    },
+    "game/static/game/battle-painted-snow-lizard-snake-spider.webp": {
+      "from_v2_9_10": "65d5f4ceb2627cd1cb6956f35ae2ed02a0408b93a51a483f67042d99eb53691e",
+      "sha256": "65d5f4ceb2627cd1cb6956f35ae2ed02a0408b93a51a483f67042d99eb53691e"
+    },
+    "game/static/game/battle-painted-snow-lizard-snake.webp": {
+      "from_v2_9_10": "72fdcda8d6d1575cc30d48e8cd8e9cc8662c79ea972189d5f7419c47788708ae",
+      "sha256": "72fdcda8d6d1575cc30d48e8cd8e9cc8662c79ea972189d5f7419c47788708ae"
+    },
+    "game/static/game/battle-painted-snow-lizard-spider-spider.webp": {
+      "from_v2_9_10": "69320300c13ea97a67f8de9b51efd3ba8d3b938938f4ce8a2adb7dc3b8453cf0",
+      "sha256": "69320300c13ea97a67f8de9b51efd3ba8d3b938938f4ce8a2adb7dc3b8453cf0"
+    },
+    "game/static/game/battle-painted-snow-lizard-spider.webp": {
+      "from_v2_9_10": "afb5a12c1ecfdcf7c31996ada57600d136aa4b67e5613c2c220660afc57b495d",
+      "sha256": "afb5a12c1ecfdcf7c31996ada57600d136aa4b67e5613c2c220660afc57b495d"
+    },
+    "game/static/game/battle-painted-snow-lizard.webp": {
+      "from_v2_9_10": "71c443b08402addcc63b92494954b74ccad848bd9afddacd2546f301c7c3ad1e",
+      "sha256": "71c443b08402addcc63b92494954b74ccad848bd9afddacd2546f301c7c3ad1e"
+    },
+    "game/static/game/battle-painted-snow-snake-snake-snake.webp": {
+      "from_v2_9_10": "855cf255d610a0232e318bfe4614e9bc0256e712f8239f1de6db864e8c067c89",
+      "sha256": "855cf255d610a0232e318bfe4614e9bc0256e712f8239f1de6db864e8c067c89"
+    },
+    "game/static/game/battle-painted-snow-snake-snake-spider.webp": {
+      "from_v2_9_10": "8b6925bb3be7f884e1aa4d0b2a77733092ab4e191983d9174bcb7187e2dbc1ca",
+      "sha256": "8b6925bb3be7f884e1aa4d0b2a77733092ab4e191983d9174bcb7187e2dbc1ca"
+    },
+    "game/static/game/battle-painted-snow-snake-snake.webp": {
+      "from_v2_9_10": "97b65fa31b8cda27fe71a14b489496c589aa6aae7ed7191528543beeda6fc8d9",
+      "sha256": "97b65fa31b8cda27fe71a14b489496c589aa6aae7ed7191528543beeda6fc8d9"
+    },
+    "game/static/game/battle-painted-snow-snake-spider-spider.webp": {
+      "from_v2_9_10": "4e90473ed873ccd55563292d589cb59f7457992a20fbc349d35ada9f4c107edb",
+      "sha256": "4e90473ed873ccd55563292d589cb59f7457992a20fbc349d35ada9f4c107edb"
+    },
+    "game/static/game/battle-painted-snow-snake-spider.webp": {
+      "from_v2_9_10": "109e63d6eafc37f4a32ebb709751484adf7c4f0e49a26af70b4203942148430c",
+      "sha256": "109e63d6eafc37f4a32ebb709751484adf7c4f0e49a26af70b4203942148430c"
+    },
+    "game/static/game/battle-painted-snow-snake.webp": {
+      "from_v2_9_10": "cd782bf04b18ac492d4e5192aeeea48548fc5d2f5ff54ef93a1fb2fde8cba45e",
+      "sha256": "cd782bf04b18ac492d4e5192aeeea48548fc5d2f5ff54ef93a1fb2fde8cba45e"
+    },
+    "game/static/game/battle-painted-snow-spider-spider-spider.webp": {
+      "from_v2_9_10": "e411cd3b8061778c9cbfb7377f584ab6ed88c0e03bc31ec826a99a34bba856ce",
+      "sha256": "e411cd3b8061778c9cbfb7377f584ab6ed88c0e03bc31ec826a99a34bba856ce"
+    },
+    "game/static/game/battle-painted-snow-spider-spider.webp": {
+      "from_v2_9_10": "e51713991d75acfb6b9c1960584237c65b1577a2d9e1fc58e70457b497ba9bfd",
+      "sha256": "e51713991d75acfb6b9c1960584237c65b1577a2d9e1fc58e70457b497ba9bfd"
+    },
+    "game/static/game/battle-painted-snow-spider.webp": {
+      "from_v2_9_10": "fe66e08c2bd309bf1afe101c5fd447c4949205b29e4e97bab808fae8659bcfef",
+      "sha256": "fe66e08c2bd309bf1afe101c5fd447c4949205b29e4e97bab808fae8659bcfef"
+    },
+    "game/static/game/cave.svg": {
+      "from_v2_9_10": "7a9ebbd706f0a44ca0a34a9bf233796b6044be4b872e169e14596b274ff51dd5",
+      "sha256": "7a9ebbd706f0a44ca0a34a9bf233796b6044be4b872e169e14596b274ff51dd5"
+    },
+    "game/static/game/characters.js": {
+      "from_v2_9_10": "3dd9af0cfb94bdbed7bae9a5e5cd51ce5cd6b77fbcd424ced8192b51a90d54e3",
+      "sha256": "3dd9af0cfb94bdbed7bae9a5e5cd51ce5cd6b77fbcd424ced8192b51a90d54e3"
+    },
+    "game/static/game/cloud.webp": {
+      "from_v2_9_10": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b",
+      "sha256": "b8be35fe667b7c0c3a2a0f0034c742ff731662928133c7010ef39ac07c6d670b"
+    },
+    "game/static/game/crossing.webp": {
+      "from_v2_9_10": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/crossroads.svg": {
+      "from_v2_9_10": "d915a4269d4b41d961449ea33f9dd3f49269a03ee0d33f1ae161937013ebd781",
+      "sha256": "d915a4269d4b41d961449ea33f9dd3f49269a03ee0d33f1ae161937013ebd781"
+    },
+    "game/static/game/elena.webp": {
+      "from_v2_9_10": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825",
+      "sha256": "846f4510de4638f0cd24e2faff808cab800975a77042e078a35bbea915921825"
+    },
+    "game/static/game/favicon.svg": {
+      "from_v2_9_10": "f455dddf72feb06ef8cc71ec24f5d9f21d94cc116e24f53616234ce0f1a9c5d0",
+      "sha256": "f455dddf72feb06ef8cc71ec24f5d9f21d94cc116e24f53616234ce0f1a9c5d0"
+    },
+    "game/static/game/forest.svg": {
+      "from_v2_9_10": "dc842c809bf898e38f1143cad4721d25ba439369f67d5a1ace4959c0135594cd",
+      "sha256": "dc842c809bf898e38f1143cad4721d25ba439369f67d5a1ace4959c0135594cd"
+    },
+    "game/static/game/inn.webp": {
+      "from_v2_9_10": "5b276e0d858ed0cd7ffb68b09424a73548afb53e4f34638663054cf3ca405b6e",
+      "sha256": "5b276e0d858ed0cd7ffb68b09424a73548afb53e4f34638663054cf3ca405b6e"
+    },
+    "game/static/game/item-antidote.webp": {
+      "from_v2_9_10": "abe272fd8230ff4feb87fc1b5bb55ef5be1d36dc5c4f41c5b5612586440c66f2",
+      "sha256": "abe272fd8230ff4feb87fc1b5bb55ef5be1d36dc5c4f41c5b5612586440c66f2"
+    },
+    "game/static/game/item-armor.webp": {
+      "from_v2_9_10": "5b8376f7f1ddd247f3128f3c9e40250e4eed6879e168104c4c72f7fba0fc1d3d",
+      "sha256": "5b8376f7f1ddd247f3128f3c9e40250e4eed6879e168104c4c72f7fba0fc1d3d"
+    },
+    "game/static/game/item-blade-storm.webp": {
+      "from_v2_9_10": "7e6346eea6abacc95c54dbe3f60fc16ced94a7102aa7fea1f67bf2f78ebb431f",
+      "sha256": "7e6346eea6abacc95c54dbe3f60fc16ced94a7102aa7fea1f67bf2f78ebb431f"
+    },
+    "game/static/game/item-ether.webp": {
+      "from_v2_9_10": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba",
+      "sha256": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba"
+    },
+    "game/static/game/item-excalibur.webp": {
+      "from_v2_9_10": "95fba546b6d0558239c17a90cd3bd7af8b049d79df23589c11450d5e93378c4d",
+      "sha256": "95fba546b6d0558239c17a90cd3bd7af8b049d79df23589c11450d5e93378c4d"
+    },
+    "game/static/game/item-fire-gem.webp": {
+      "from_v2_9_10": "78ccdb71bd2f50a2c51003d510eeca230c414732d9890b2e5f1cdcbd129db4ed",
+      "sha256": "78ccdb71bd2f50a2c51003d510eeca230c414732d9890b2e5f1cdcbd129db4ed"
+    },
+    "game/static/game/item-heal-gem.webp": {
+      "from_v2_9_10": "9da4918a129fb4d2fd878fdd8ac94badd9fb380530b6f5a68297ecba539f8536",
+      "sha256": "9da4918a129fb4d2fd878fdd8ac94badd9fb380530b6f5a68297ecba539f8536"
+    },
+    "game/static/game/item-ice-gem.webp": {
+      "from_v2_9_10": "55bfb34f9a10bb6d40a872855d9259716044fcb7628b361f8df3adece864888e",
+      "sha256": "55bfb34f9a10bb6d40a872855d9259716044fcb7628b361f8df3adece864888e"
+    },
+    "game/static/game/item-life-gem.webp": {
+      "from_v2_9_10": "32694fbedeec2921f3240f80bee7c60b6cf07b9e4bcc3f28fd74b2af3d3f0036",
+      "sha256": "32694fbedeec2921f3240f80bee7c60b6cf07b9e4bcc3f28fd74b2af3d3f0036"
+    },
+    "game/static/game/item-light-armor.webp": {
+      "from_v2_9_10": "862a0e260ada3954da14056c07c56022127eddb6478b28bfac091f215fb84111",
+      "sha256": "862a0e260ada3954da14056c07c56022127eddb6478b28bfac091f215fb84111"
+    },
+    "game/static/game/item-materia.webp": {
+      "from_v2_9_10": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba",
+      "sha256": "259a062c3aacfbcf8b8baaebc27eb70dc5ae2a3573dd40a71eaeac6f961606ba"
+    },
+    "game/static/game/item-phoenix-down.webp": {
+      "from_v2_9_10": "90b8723b1471ff6e6c80e1e4bcb59e9001270aedb61f7c24f067217948c3fb67",
+      "sha256": "90b8723b1471ff6e6c80e1e4bcb59e9001270aedb61f7c24f067217948c3fb67"
+    },
+    "game/static/game/item-potion.webp": {
+      "from_v2_9_10": "9251083ed667b9da5b001a3908d5f92e1b9181c968e5885a28ac17ee13ac6370",
+      "sha256": "9251083ed667b9da5b001a3908d5f92e1b9181c968e5885a28ac17ee13ac6370"
+    },
+    "game/static/game/item-quake-gem.webp": {
+      "from_v2_9_10": "7c4f49ca90a908f6b5248b0d9b127cc1f572254587aaeebc43c808f7e9eecbc6",
+      "sha256": "7c4f49ca90a908f6b5248b0d9b127cc1f572254587aaeebc43c808f7e9eecbc6"
+    },
+    "game/static/game/item-ring.webp": {
+      "from_v2_9_10": "db9c8a170945de716ca8f20dbebb5f34c16fa1e0ef0b4a13c2b025d25a3ac9fd",
+      "sha256": "db9c8a170945de716ca8f20dbebb5f34c16fa1e0ef0b4a13c2b025d25a3ac9fd"
+    },
+    "game/static/game/item-sand-storm.webp": {
+      "from_v2_9_10": "cc9947d0257c0636250871cda60f470aed8ce7e36c4689c25b08b9e32d781ff7",
+      "sha256": "cc9947d0257c0636250871cda60f470aed8ce7e36c4689c25b08b9e32d781ff7"
+    },
+    "game/static/game/item-serpent-ring.webp": {
+      "from_v2_9_10": "9a4e9ccb5d65aa14b549bfd4106f095da5fb2fabbee388e37fa1095b89c00998",
+      "sha256": "9a4e9ccb5d65aa14b549bfd4106f095da5fb2fabbee388e37fa1095b89c00998"
+    },
+    "game/static/game/item-silver-dust.webp": {
+      "from_v2_9_10": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086",
+      "sha256": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086"
+    },
+    "game/static/game/item-storm-gem.webp": {
+      "from_v2_9_10": "41c950067546d8c0e72e8423f4ddd30543026d03f9bcc9d5feb367246e62bdd4",
+      "sha256": "41c950067546d8c0e72e8423f4ddd30543026d03f9bcc9d5feb367246e62bdd4"
+    },
+    "game/static/game/item-supplies.webp": {
+      "from_v2_9_10": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086",
+      "sha256": "9b171b5f99306fd1ef64e340397a17509d4c4ea9f6bc362929de1f05a01eb086"
+    },
+    "game/static/game/item-sword.webp": {
+      "from_v2_9_10": "c6b5191571d9e19882093873a718aecfe997b2e2b75d7809260e1910d557e922",
+      "sha256": "c6b5191571d9e19882093873a718aecfe997b2e2b75d7809260e1910d557e922"
+    },
+    "game/static/game/item-tent.webp": {
+      "from_v2_9_10": "a1ca103ac8d5cb750b1df39226a7ea4a9b8238eda520b0f9ed1872cbfc6acde1",
+      "sha256": "a1ca103ac8d5cb750b1df39226a7ea4a9b8238eda520b0f9ed1872cbfc6acde1"
+    },
+    "game/static/game/item-wind-storm.webp": {
+      "from_v2_9_10": "862ab740327cc75ea11b5bb8e9fdcd2d16f5c22f9b90c690ecebf6568a5e4a71",
+      "sha256": "862ab740327cc75ea11b5bb8e9fdcd2d16f5c22f9b90c690ecebf6568a5e4a71"
+    },
+    "game/static/game/landscape.webp": {
+      "from_v2_9_10": "1d6ece8a52037dc8b571fa4c6f7fc328e1fda2a0004618c39f35272a84303956",
+      "sha256": "1d6ece8a52037dc8b571fa4c6f7fc328e1fda2a0004618c39f35272a84303956"
+    },
+    "game/static/game/library.webp": {
+      "from_v2_9_10": "98607eadae2915ce857b21c6382673b6f8af4fe0dbf9254fd2ab3da5103d5ba3",
+      "sha256": "98607eadae2915ce857b21c6382673b6f8af4fe0dbf9254fd2ab3da5103d5ba3"
+    },
+    "game/static/game/materia-shop.webp": {
+      "from_v2_9_10": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18",
+      "sha256": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18"
+    },
+    "game/static/game/mountain.svg": {
+      "from_v2_9_10": "fc75f75f1c26b07deb5446b67c862292c7cf282c97bbad66d897e66dfc47f8ac",
+      "sha256": "fc75f75f1c26b07deb5446b67c862292c7cf282c97bbad66d897e66dfc47f8ac"
+    },
+    "game/static/game/navigation.js": {
+      "from_v2_9_10": "05ac2fea706dcc3455a549a262281d91a0ac22dc01a299af1caf2d37b0c423a0",
+      "sha256": "1b7281023dfc61e944789556cb3facdbfe814f16f8abaff2fb3d386ad300338a"
+    },
+    "game/static/game/npc-lisa.webp": {
+      "from_v2_9_10": "8793696bd96616f459e887b99e4c99be3625a3040a8aac2394c5264e7e9076d3",
+      "sha256": "8793696bd96616f459e887b99e4c99be3625a3040a8aac2394c5264e7e9076d3"
+    },
+    "game/static/game/npc-michelle.webp": {
+      "from_v2_9_10": "0b3c9eee766aabc50d5fa41103b3e81a79f22a3e4dd675a6b1c1d6fc744ab6c2",
+      "sha256": "0b3c9eee766aabc50d5fa41103b3e81a79f22a3e4dd675a6b1c1d6fc744ab6c2"
+    },
+    "game/static/game/npc-mystica.webp": {
+      "from_v2_9_10": "612a8d1989f9f7d17c40dee1c67bd9d9653ab6b2114d2d4ca4fef0f597eec0fd",
+      "sha256": "612a8d1989f9f7d17c40dee1c67bd9d9653ab6b2114d2d4ca4fef0f597eec0fd"
+    },
+    "game/static/game/npc-ophelia.webp": {
+      "from_v2_9_10": "1623ea2e8f839e18b876fcfb82159e5178ac30819e2d5bb26e9c0cac0a6dcb2b",
+      "sha256": "1623ea2e8f839e18b876fcfb82159e5178ac30819e2d5bb26e9c0cac0a6dcb2b"
+    },
+    "game/static/game/panels.js": {
+      "from_v2_9_10": "3cb560ec8d4f35b50e913255d0de5c56ddd775cb3b3e0a8978ad9bd388c43235",
+      "sha256": "3cb560ec8d4f35b50e913255d0de5c56ddd775cb3b3e0a8978ad9bd388c43235"
+    },
+    "game/static/game/portal.webp": {
+      "from_v2_9_10": "c685cd4d54b038c7f75927204e7bf282a26336d9f826d6d4f48a15d0ebf06ccd",
+      "sha256": "c685cd4d54b038c7f75927204e7bf282a26336d9f826d6d4f48a15d0ebf06ccd"
+    },
+    "game/static/game/presentation.js": {
+      "sha256": "773b7e40170b4b6957868b5f54417149a9fe70e34fe8aa97b637ac9d0585f5b0"
+    },
+    "game/static/game/prologue.js": {
+      "from_v2_9_10": "b178394e7087828f90b7c1d85b5a262e921a942c4766268f5df66a3abc170008",
+      "sha256": "b178394e7087828f90b7c1d85b5a262e921a942c4766268f5df66a3abc170008"
+    },
+    "game/static/game/region-map.svg": {
+      "from_v2_9_10": "4dd6701607a9e581da7ceeee082e7b7fa3264dc0ae259d96bf43dc88da1e4189",
+      "sha256": "4dd6701607a9e581da7ceeee082e7b7fa3264dc0ae259d96bf43dc88da1e4189"
+    },
+    "game/static/game/region-map.webp": {
+      "from_v2_9_10": "a0e74f2cc4df5d8117203ca5e8191cdaa84ed44263e9f667a4c026ed54f189e7",
+      "sha256": "a0e74f2cc4df5d8117203ca5e8191cdaa84ed44263e9f667a4c026ed54f189e7"
+    },
+    "game/static/game/reward-chest-empty.webp": {
+      "from_v2_9_10": "c405074e2bfff30d5c0da8108c733b224cda84bf4866d818f350fda8b36017b9",
+      "sha256": "c405074e2bfff30d5c0da8108c733b224cda84bf4866d818f350fda8b36017b9"
+    },
+    "game/static/game/reward-chest-gil.webp": {
+      "from_v2_9_10": "f56604e20916f4ce35eb84f9f8fd81c66fa510e41922d9e07f21260bf3949abb",
+      "sha256": "f56604e20916f4ce35eb84f9f8fd81c66fa510e41922d9e07f21260bf3949abb"
+    },
+    "game/static/game/reward-chest-potion.webp": {
+      "from_v2_9_10": "2b1965eed5d7413ea7bdba1e76d29b60deaef14bd3c554d89a1d12ae621ab776",
+      "sha256": "2b1965eed5d7413ea7bdba1e76d29b60deaef14bd3c554d89a1d12ae621ab776"
+    },
+    "game/static/game/scene-alley.webp": {
+      "from_v2_9_10": "5454f2c98e662876535a34ef8ff5b1f221523d31c1394fe7ccc3720d5a8176ef",
+      "sha256": "5454f2c98e662876535a34ef8ff5b1f221523d31c1394fe7ccc3720d5a8176ef"
+    },
+    "game/static/game/scene-basement.webp": {
+      "from_v2_9_10": "8077e25e3c2935d0fd073702e88614e0c96dcb776401e3e038a79e2c5899ca26",
+      "sha256": "8077e25e3c2935d0fd073702e88614e0c96dcb776401e3e038a79e2c5899ca26"
+    },
+    "game/static/game/scene-battle-crossing.webp": {
+      "from_v2_9_10": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/scene-bedroom.webp": {
+      "from_v2_9_10": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3",
+      "sha256": "e40d127ddcbf4174607c770c699272a185932cd643b3b9d27662e650d26341f3"
+    },
+    "game/static/game/scene-cave.webp": {
+      "from_v2_9_10": "0ae86604bf389b53276b7c1360f268a98a3be92e7128b0764fbf7e29a340b53b",
+      "sha256": "0ae86604bf389b53276b7c1360f268a98a3be92e7128b0764fbf7e29a340b53b"
+    },
+    "game/static/game/scene-chest.webp": {
+      "from_v2_9_10": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/scene-crossing.webp": {
+      "from_v2_9_10": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7",
+      "sha256": "47a7f92762cdf01d38779761f95311624535f60139b53309b71b8fce9ea574b7"
+    },
+    "game/static/game/scene-dark-alley.webp": {
+      "from_v2_9_10": "e35a703c653db26aecbf432aaf4acb7ed2f64e3bcf34123e8f81b7c9466eae63",
+      "sha256": "e35a703c653db26aecbf432aaf4acb7ed2f64e3bcf34123e8f81b7c9466eae63"
+    },
+    "game/static/game/scene-forest.webp": {
+      "from_v2_9_10": "35c13a9d25ada27630c483b0b4ebb41b244d2befb885b3d80a0c8d71d58f261d",
+      "sha256": "35c13a9d25ada27630c483b0b4ebb41b244d2befb885b3d80a0c8d71d58f261d"
+    },
+    "game/static/game/scene-inn.webp": {
+      "from_v2_9_10": "0437f03263e851b3717e41c468c12a5561406ac7b2cc3e1b99c679ed7fb7d383",
+      "sha256": "0437f03263e851b3717e41c468c12a5561406ac7b2cc3e1b99c679ed7fb7d383"
+    },
+    "game/static/game/scene-item-shop.webp": {
+      "from_v2_9_10": "4b7491b8b70b04d4205287685eeedde9240c9ee5e10b9c7e2f225996f29f631c",
+      "sha256": "4b7491b8b70b04d4205287685eeedde9240c9ee5e10b9c7e2f225996f29f631c"
+    },
+    "game/static/game/scene-library-absent.webp": {
+      "from_v2_9_10": "be467e8b088024ae13d46a16c4d8423414fea60659599e58cd3175643ed350e1",
+      "sha256": "be467e8b088024ae13d46a16c4d8423414fea60659599e58cd3175643ed350e1"
+    },
+    "game/static/game/scene-library.webp": {
+      "from_v2_9_10": "61f9b888ccde42c8cdaa37ff4777b5582a5ea15fc8be65f88c2d11205628aae6",
+      "sha256": "61f9b888ccde42c8cdaa37ff4777b5582a5ea15fc8be65f88c2d11205628aae6"
+    },
+    "game/static/game/scene-materia-shop.webp": {
+      "from_v2_9_10": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18",
+      "sha256": "4c8c12efa6dac1c987de22abc2ccb058e7c23c4dd7d5b0087dffd02940f7eb18"
+    },
+    "game/static/game/scene-mountains.webp": {
+      "from_v2_9_10": "d0f358abe6be30fd7c746885c0aea858168d8ab48fed1da7f02e10f3cf0c2835",
+      "sha256": "d0f358abe6be30fd7c746885c0aea858168d8ab48fed1da7f02e10f3cf0c2835"
+    },
+    "game/static/game/scene-round-room.webp": {
+      "from_v2_9_10": "db2eb67ad16eef60bc0ddcca06c33d1b215cf779499da6f85d66fae34e4cecc7",
+      "sha256": "db2eb67ad16eef60bc0ddcca06c33d1b215cf779499da6f85d66fae34e4cecc7"
+    },
+    "game/static/game/scene-snow.webp": {
+      "from_v2_9_10": "8a9c767208c2c601a0f7a5fcf13d33064c0e0416e16b7931ca22a376faec5336",
+      "sha256": "8a9c767208c2c601a0f7a5fcf13d33064c0e0416e16b7931ca22a376faec5336"
+    },
+    "game/static/game/scene-town.webp": {
+      "from_v2_9_10": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80",
+      "sha256": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80"
+    },
+    "game/static/game/scene-weapon-shop.webp": {
+      "from_v2_9_10": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8",
+      "sha256": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8"
+    },
+    "game/static/game/shop.webp": {
+      "from_v2_9_10": "eb16a767564e64c0fe4fefebdcb8fcdcc30d685f153098184c46f6a59b5c77e8",
+      "sha256": "eb16a767564e64c0fe4fefebdcb8fcdcc30d685f153098184c46f6a59b5c77e8"
+    },
+    "game/static/game/snow.svg": {
+      "from_v2_9_10": "3fc58153ef8e78e3cdc608f40ce8d96dcacaed169d010680f0bb104499132ee2",
+      "sha256": "3fc58153ef8e78e3cdc608f40ce8d96dcacaed169d010680f0bb104499132ee2"
+    },
+    "game/static/game/style.css": {
+      "from_v2_9_10": "95f36eb9ecad9204aca466adc375f593ea7b6ac1ebd4416a625e92405184aebb",
+      "sha256": "702b62940dcf54bf6faa3b766f01a176a7fecfa3c8286ffc838c3b97e331ecad"
+    },
+    "game/static/game/town.webp": {
+      "from_v2_9_10": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80",
+      "sha256": "f2700ec1713e2769f64a47fc40749901731944574545f481320fcc059f4f4c80"
+    },
+    "game/static/game/treasure-chest.webp": {
+      "from_v2_9_10": "3543e0b6832beba656ad060e062e8bde67c9b8d415c1e987c4455b553cf50997",
+      "sha256": "3543e0b6832beba656ad060e062e8bde67c9b8d415c1e987c4455b553cf50997"
+    },
+    "game/static/game/weapon-shop.webp": {
+      "from_v2_9_10": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8",
+      "sha256": "5f6ff44f66702296eae5e6d0528017ca7c7f213e0a5b13f0642d98bb4ed0a1e8"
+    },
+    "game/templates/game/base.html": {
+      "from_v2_9_10": "1712d4acbc6c00df56e7f900e3d1f3bc2297e8cf147a95a6d043545633ef0d50",
+      "sha256": "93dc19a787afa4e12ada103ff886ea91b8f1230d96045f20c0a1baf0bb6295bc"
+    },
+    "game/templates/game/character_sheets.html": {
+      "from_v2_9_10": "465c016c020d67ad293a79ff8f53e7bd302d85c7ae7d5faffbf19b6bea958467",
+      "sha256": "465c016c020d67ad293a79ff8f53e7bd302d85c7ae7d5faffbf19b6bea958467"
+    },
+    "game/templates/game/csrf_failure.html": {
+      "from_v2_9_10": "72c6126bbdf407c1efe5ca75b5018baf56a651ded109115a6f9ea2f47ca7b3b9",
+      "sha256": "72c6126bbdf407c1efe5ca75b5018baf56a651ded109115a6f9ea2f47ca7b3b9"
+    },
+    "game/templates/game/home.html": {
+      "from_v2_9_10": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b",
+      "sha256": "56e3307f16db3e501d15b43b3ce7e346df2e2ccffa5d784372918d6d7306c55b"
+    },
+    "game/templates/game/lobby.html": {
+      "from_v2_9_10": "f01effa1ad681e4377ca844c8c61787cb2ccfbcfb82fc091e8b83640527a5022",
+      "sha256": "f01effa1ad681e4377ca844c8c61787cb2ccfbcfb82fc091e8b83640527a5022"
+    },
+    "game/templates/game/play.html": {
+      "from_v2_9_10": "ac8f48ca3ff1a155d466e0c33bdd2686a335bf78a0ca0eff2b912012d35014e5",
+      "sha256": "7b16903da37b336a0a8607e2283d71787fb362b2f7aa74f97e5213f9511d11c0"
+    },
+    "game/templates/game/prologue.html": {
+      "from_v2_9_10": "93cd5f58cc57343d689a65d7ad83fced81fdd0719f73026dac9170335b6dbc3d",
+      "sha256": "93cd5f58cc57343d689a65d7ad83fced81fdd0719f73026dac9170335b6dbc3d"
+    },
+    "game/templates/game/puzzle_tools.html": {
+      "sha256": "e588763166916d62bbffc019824bcd00d0a3b25014d5daf23818e91ef150f437"
+    },
+    "game/templates/registration/login.html": {
+      "from_v2_9_10": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc",
+      "sha256": "b340a8ee36ed3dee1e339941898c3bfc6965cb21cd42d1cd72b056039839d9dc"
+    },
+    "game/templates/registration/signup.html": {
+      "from_v2_9_10": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b",
+      "sha256": "8a340f766b625a3e021e4a982177a446c16bd4a1c766052096c349f1988d6e5b"
+    },
+    "game/test_experience.py": {
+      "sha256": "ab576145054b05b07686a2b20a287b6e6bf1261e1eaf8dbe8476ec21c8a78d28"
+    },
+    "game/test_runner.py": {
+      "from_v2_9_10": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e",
+      "sha256": "8c9db173f3c17f4265e98b9c197f31bc97aa1f133eef8b17a2326610afdaf81e"
+    },
+    "game/tests.py": {
+      "from_v2_9_10": "3cec576babd5abc52d63fcceae6ebd1f0ebd109a7bf6c17e58360714fccabdff",
+      "sha256": "98cc9fa1d619440b4f4819d4820b6195c0861b74e22291b81bd82372e8a8611f"
+    },
+    "game/urls.py": {
+      "from_v2_9_10": "a55318606336a53d9488ad3df49516a510ffd93486ddad4e8ac399dee4b99bef",
+      "sha256": "a55318606336a53d9488ad3df49516a510ffd93486ddad4e8ac399dee4b99bef"
+    },
+    "game/views.py": {
+      "from_v2_9_10": "37f7921b8bfde7b577f329b935159eef539a62d7715605c4184583229f2e99dc",
+      "sha256": "f560d7b177065497b4d36ac6b983c7c0816a8d79edf0b884b3dd1b042872c500"
+    },
+    "lost_shadows/__init__.py": {
+      "from_v2_9_10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lost_shadows/settings.py": {
+      "from_v2_9_10": "0013ee434e27ddbbcd8ad36bcb6a191aeea855f6aeb10d3dc3c5d873d3533fe9",
+      "sha256": "0013ee434e27ddbbcd8ad36bcb6a191aeea855f6aeb10d3dc3c5d873d3533fe9"
+    },
+    "lost_shadows/urls.py": {
+      "from_v2_9_10": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251",
+      "sha256": "55c6c0f64c38eac4c018f32cd4105415281705149ed1a3b4f08a6468de210251"
+    },
+    "lost_shadows/wsgi.py": {
+      "from_v2_9_10": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc",
+      "sha256": "660588fcd12383775639fc4e364366bd2f568e477224d2e13a73c14f48c129fc"
+    },
+    "manage.py": {
+      "from_v2_9_10": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605",
+      "sha256": "eff0978c907d90053fd0a56648d56ed40d494ab1706a0acaad7075065417a605"
+    },
+    "requirements-art.in": {
+      "from_v2_9_10": "0e49b505399afdb3a4f59d0479e9d1ca1c121ed576e846db2a8e276c1fce7278",
+      "sha256": "0e49b505399afdb3a4f59d0479e9d1ca1c121ed576e846db2a8e276c1fce7278"
+    },
+    "requirements.in": {
+      "from_v2_9_10": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75",
+      "sha256": "c9d6cc5f2eddd271abea8f515cefa1b902abea28469baf4c9afe21e5a6de8f75"
+    },
+    "scripts/art_workers.py": {
+      "from_v2_9_10": "939701c5093deb9fe8f26828ba44256061ddca9d49db1dd8aba218702557a76a",
+      "sha256": "939701c5093deb9fe8f26828ba44256061ddca9d49db1dd8aba218702557a76a"
+    },
+    "scripts/artwork_studio.html": {
+      "from_v2_9_10": "734920138da0217a016f54c49ecd0c033b8d49f30eb5fd4b892286388ad96426",
+      "sha256": "734920138da0217a016f54c49ecd0c033b8d49f30eb5fd4b892286388ad96426"
+    },
+    "scripts/artwork_studio.py": {
+      "from_v2_9_10": "085bd567f200fafd1a7708cf69f41df83b3f5f20d6a48cd7d2d1689f6da84aaa",
+      "sha256": "085bd567f200fafd1a7708cf69f41df83b3f5f20d6a48cd7d2d1689f6da84aaa"
+    },
+    "scripts/audit_battle_art.py": {
+      "from_v2_9_10": "9d478087ce94e7c1758b28a293d5bd2655f910d164849004f56ebeb5ed12bd29",
+      "sha256": "9d478087ce94e7c1758b28a293d5bd2655f910d164849004f56ebeb5ed12bd29"
+    },
+    "scripts/produce_art.py": {
+      "from_v2_9_10": "fd214a1898a9d0370438235c318e391c46eb462248d14cc037dc54aa3c052013",
+      "sha256": "e82e6df46776f6af2eed7e7fd6b0ef51dc7e01d118e25d85703c76aafc4870fd"
+    },
+    "scripts/release-v2.1-manifest.json": {
+      "from_v2_9_10": "7b5cbfffd9a40c1a457518f49898d5f682ab931244457f96bb8c0eb137fa38e8",
+      "sha256": "7b5cbfffd9a40c1a457518f49898d5f682ab931244457f96bb8c0eb137fa38e8"
+    },
+    "scripts/release-v2.2-manifest.json": {
+      "from_v2_9_10": "2edc0b39d69e064febe56c056086db3ac07260362f44949d48d598144af293d2",
+      "sha256": "2edc0b39d69e064febe56c056086db3ac07260362f44949d48d598144af293d2"
+    },
+    "scripts/release-v2.7-manifest.json": {
+      "from_v2_9_10": "a9a0b783029d72e5625432bc12b14a115e995e66031af7ff58e5eab0170bcea8",
+      "sha256": "a9a0b783029d72e5625432bc12b14a115e995e66031af7ff58e5eab0170bcea8"
+    },
+    "scripts/release-v2.7.1-manifest.json": {
+      "from_v2_9_10": "c0f9f30acfdb3da1b8cb09274e39b6c1ac32b2368198de82514632adc740c01f",
+      "sha256": "c0f9f30acfdb3da1b8cb09274e39b6c1ac32b2368198de82514632adc740c01f"
+    },
+    "scripts/release-v2.8-manifest.json": {
+      "from_v2_9_10": "4e00f670e9a40f4c71c2d81c84ab89d80339270702751d60b488190e99f6c1d7",
+      "sha256": "4e00f670e9a40f4c71c2d81c84ab89d80339270702751d60b488190e99f6c1d7"
+    },
+    "scripts/release-v2.8.1-manifest.json": {
+      "from_v2_9_10": "e3add894811ef2a6d09842301df120636b5113bf2040ed3d4738a40737d421a8",
+      "sha256": "e3add894811ef2a6d09842301df120636b5113bf2040ed3d4738a40737d421a8"
+    },
+    "scripts/release-v2.9-manifest.json": {
+      "from_v2_9_10": "141f1c417a7d821526fc10f431e24c7585315156f2d088afe54b4cc7f9fe35f6",
+      "sha256": "141f1c417a7d821526fc10f431e24c7585315156f2d088afe54b4cc7f9fe35f6"
+    },
+    "scripts/release-v2.9.1-manifest.json": {
+      "from_v2_9_10": "8706b7d29df10ff985ec75d3e53854775d54e240770a69748205e9df21652d6d",
+      "sha256": "8706b7d29df10ff985ec75d3e53854775d54e240770a69748205e9df21652d6d"
+    },
+    "scripts/release-v2.9.2-manifest.json": {
+      "from_v2_9_10": "6f9effff9249b725e0992127f322f41d29092f61ba7dc1adf04e7354ee53861b",
+      "sha256": "6f9effff9249b725e0992127f322f41d29092f61ba7dc1adf04e7354ee53861b"
+    },
+    "scripts/release-v2.9.3-manifest.json": {
+      "from_v2_9_10": "d60978f25cec01cc3271b454048d26a32c776c914592441d8f3266f2f7ca9919",
+      "sha256": "d60978f25cec01cc3271b454048d26a32c776c914592441d8f3266f2f7ca9919"
+    },
+    "scripts/release-v2.9.4-manifest.json": {
+      "from_v2_9_10": "169f659c82f311d088592768d8c8ba15df7a8c7f1bb9007ee3617dff751e556c",
+      "sha256": "169f659c82f311d088592768d8c8ba15df7a8c7f1bb9007ee3617dff751e556c"
+    },
+    "scripts/release-v2.9.5-manifest.json": {
+      "from_v2_9_10": "51609eceec8b4326f3166ea82790dd9e966d9ee783137eb0635479bf8c4caf83",
+      "sha256": "51609eceec8b4326f3166ea82790dd9e966d9ee783137eb0635479bf8c4caf83"
+    },
+    "scripts/release-v2.9.6-manifest.json": {
+      "from_v2_9_10": "54fff2a76acc1991af8d6de80346e6b77a45dd08329be46994d5fedf2924bd2a",
+      "sha256": "54fff2a76acc1991af8d6de80346e6b77a45dd08329be46994d5fedf2924bd2a"
+    },
+    "scripts/release-v2.9.7-manifest.json": {
+      "from_v2_9_10": "f81e0ea88217575c2bb814b9f68d5393da087ab97a0446fc91f54947e7d98bc6",
+      "sha256": "f81e0ea88217575c2bb814b9f68d5393da087ab97a0446fc91f54947e7d98bc6"
+    },
+    "scripts/release-v2.9.8-manifest.json": {
+      "from_v2_9_10": "3869678a6ddd525cb0d64dee311a0cb2348a478e125264084cff3c03d919cce3",
+      "sha256": "3869678a6ddd525cb0d64dee311a0cb2348a478e125264084cff3c03d919cce3"
+    },
+    "scripts/release-v2.9.9-manifest.json": {
+      "from_v2_9_10": "667a51b3aaf79dd7cd8e82b7ecca6a1b43beb288927d7f4ee04fc99017854ab2",
+      "sha256": "667a51b3aaf79dd7cd8e82b7ecca6a1b43beb288927d7f4ee04fc99017854ab2"
+    },
+    "scripts/run-v2.0.sh": {
+      "from_v2_9_10": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc",
+      "sha256": "c4ee694073d9eec8b7e8ae195c81d23f062038b739aac5f224e2fc2167eeaabc"
+    },
+    "scripts/run-v2.1.sh": {
+      "from_v2_9_10": "2c2d54a38f073e29c9c80683f0646fd98bdaa6059be21ace9558bbb91914c276",
+      "sha256": "2c2d54a38f073e29c9c80683f0646fd98bdaa6059be21ace9558bbb91914c276"
+    },
+    "scripts/run-v2.2.sh": {
+      "from_v2_9_10": "90df5c2797b2078944e2a092a6b748440afdd0e49525633f31d00ec7b5f0a4d8",
+      "sha256": "90df5c2797b2078944e2a092a6b748440afdd0e49525633f31d00ec7b5f0a4d8"
+    },
+    "scripts/run-v2.7.1.sh": {
+      "from_v2_9_10": "7ac81a946fc57046fac107ae2d820a570518b8c85c3c9ba3a89c5698619f8752",
+      "sha256": "7ac81a946fc57046fac107ae2d820a570518b8c85c3c9ba3a89c5698619f8752"
+    },
+    "scripts/run-v2.7.sh": {
+      "from_v2_9_10": "3709b0a9761dae1e95f5fc76fd40430321854224fa05e429220c8419d24cfc35",
+      "sha256": "3709b0a9761dae1e95f5fc76fd40430321854224fa05e429220c8419d24cfc35"
+    },
+    "scripts/run-v2.8.1.sh": {
+      "from_v2_9_10": "8e158123da4ba648e5e431ee71f931ea5fc520c72cb4062e4e883de91862bc10",
+      "sha256": "8e158123da4ba648e5e431ee71f931ea5fc520c72cb4062e4e883de91862bc10"
+    },
+    "scripts/run-v2.8.sh": {
+      "from_v2_9_10": "8c3f2e351b1b3243eb6d691d32dd7441070b390c8a86d9935a78b7b4a1934d8a",
+      "sha256": "8c3f2e351b1b3243eb6d691d32dd7441070b390c8a86d9935a78b7b4a1934d8a"
+    },
+    "scripts/run-v2.9.1.sh": {
+      "from_v2_9_10": "b4432b399f498eec4b5b94c17d2962668057c4e3bab2939e4e3cb8ef55878741",
+      "sha256": "b4432b399f498eec4b5b94c17d2962668057c4e3bab2939e4e3cb8ef55878741"
+    },
+    "scripts/run-v2.9.2.sh": {
+      "from_v2_9_10": "b8abc89051e1879f20fba6422199aa20da8cbd4e5f6a96dfa8f4ed1651a20e89",
+      "sha256": "b8abc89051e1879f20fba6422199aa20da8cbd4e5f6a96dfa8f4ed1651a20e89"
+    },
+    "scripts/run-v2.9.3.sh": {
+      "from_v2_9_10": "9fcc504c4b9787f5db768255ad39c4e5000386773a105e3e76f3e5853a3a9b4c",
+      "sha256": "9fcc504c4b9787f5db768255ad39c4e5000386773a105e3e76f3e5853a3a9b4c"
+    },
+    "scripts/run-v2.9.4.sh": {
+      "from_v2_9_10": "50448335605e282c3ceebb757b574798552c5925cb97ecdf54d7a047e1e0f773",
+      "sha256": "50448335605e282c3ceebb757b574798552c5925cb97ecdf54d7a047e1e0f773"
+    },
+    "scripts/run-v2.9.5.sh": {
+      "from_v2_9_10": "98d3013e19811fd469acde7fb456c1945a869c72b642113aa5720fdc7e26065a",
+      "sha256": "98d3013e19811fd469acde7fb456c1945a869c72b642113aa5720fdc7e26065a"
+    },
+    "scripts/run-v2.9.6.sh": {
+      "from_v2_9_10": "a3df8d4f13e45322159375b3f764c8d3d46fe2122df90a6b5ed0360568aa89c0",
+      "sha256": "a3df8d4f13e45322159375b3f764c8d3d46fe2122df90a6b5ed0360568aa89c0"
+    },
+    "scripts/run-v2.9.7.sh": {
+      "from_v2_9_10": "14cedb9c88284f32e51e813e64a8b22e847ec4dfac391b49122a10b588d8fea2",
+      "sha256": "14cedb9c88284f32e51e813e64a8b22e847ec4dfac391b49122a10b588d8fea2"
+    },
+    "scripts/run-v2.9.8.sh": {
+      "from_v2_9_10": "0f36aaac1d47cbd2954a7ea504a627e4bcfd098c534dba879b5f01228da500fb",
+      "sha256": "0f36aaac1d47cbd2954a7ea504a627e4bcfd098c534dba879b5f01228da500fb"
+    },
+    "scripts/run-v2.9.9.sh": {
+      "from_v2_9_10": "9b2a496dd57fdc6ccaceb380f50da0680bafe8855871405bff4ff4afa41b9e40",
+      "sha256": "9b2a496dd57fdc6ccaceb380f50da0680bafe8855871405bff4ff4afa41b9e40"
+    },
+    "scripts/run-v2.9.sh": {
+      "from_v2_9_10": "d80cb99e656941d2c4e94186f4877a58810874a39c4f5497d9ecc1e4d9d44c99",
+      "sha256": "d80cb99e656941d2c4e94186f4877a58810874a39c4f5497d9ecc1e4d9d44c99"
+    },
+    "scripts/run-v3.0.0.sh": {
+      "sha256": "88b7ffecad8068c8745e23f65e539c5cc390dc6c000e63927d0f13cdfd65a6bf"
+    },
+    "scripts/test_ambush_browser.py": {
+      "from_v2_9_10": "0feae6fd730dc0ae86423286843e7f6d2eda8633c895f4d3c5275acd49cbe656",
+      "sha256": "0feae6fd730dc0ae86423286843e7f6d2eda8633c895f4d3c5275acd49cbe656"
+    },
+    "scripts/test_art_production.py": {
+      "from_v2_9_10": "e8b84b113b0ef61b66063a4c03194f2bc26b2d092a7df12bb628ebe268910313",
+      "sha256": "e8b84b113b0ef61b66063a4c03194f2bc26b2d092a7df12bb628ebe268910313"
+    },
+    "scripts/test_art_workers.py": {
+      "from_v2_9_10": "2a0572188df4fa0b348e01310935d3f8098d289564adaee39b410969853306cf",
+      "sha256": "2a0572188df4fa0b348e01310935d3f8098d289564adaee39b410969853306cf"
+    },
+    "scripts/test_artwork_studio.py": {
+      "from_v2_9_10": "887cc1c2963dc4724116cf67a7b01195f30e269ca6a78d8cc26189b2d645399b",
+      "sha256": "887cc1c2963dc4724116cf67a7b01195f30e269ca6a78d8cc26189b2d645399b"
+    },
+    "scripts/test_browser_navigation.py": {
+      "from_v2_9_10": "ae141fd200de5028d3680a23326a6425b9af24a7853510c0b356018e1f48b4ef",
+      "sha256": "ae141fd200de5028d3680a23326a6425b9af24a7853510c0b356018e1f48b4ef"
+    },
+    "scripts/test_browser_panels.py": {
+      "from_v2_9_10": "a440c5d71cfa9f03a0d669f7e710c6ddec33ce64a3443037a09b599144e6f78b",
+      "sha256": "a440c5d71cfa9f03a0d669f7e710c6ddec33ce64a3443037a09b599144e6f78b"
+    },
+    "scripts/test_chest_browser.py": {
+      "from_v2_9_10": "125b608d2f4aad7d2c78da4723933d129b723d4beb476b7098d8d65dbbb7dc2a",
+      "sha256": "125b608d2f4aad7d2c78da4723933d129b723d4beb476b7098d8d65dbbb7dc2a"
+    },
+    "scripts/test_live_browser.py": {
+      "from_v2_9_10": "3ee1ab1129b6b90d72d484d3e9184f422256769c9067f78ebdfadb50b4ff3bc1",
+      "sha256": "3ee1ab1129b6b90d72d484d3e9184f422256769c9067f78ebdfadb50b4ff3bc1"
+    },
+    "scripts/test_presentation.js": {
+      "sha256": "7a6c4f1c36598a756f90d7a42dda61d72e7b5768e2537b481f744a6f1e8ba79b"
+    },
+    "scripts/test_v29_browser.py": {
+      "from_v2_9_10": "182ba32f0a00d800cfc8a764c955479e0b16902cf5b3d52348d9d86b5ef7d2f8",
+      "sha256": "182ba32f0a00d800cfc8a764c955479e0b16902cf5b3d52348d9d86b5ef7d2f8"
+    }
+  },
+  "remove": {},
+  "version": "v3.0.0"
+}

@@ -53,7 +53,7 @@ class GameIntegrationTests(TestCase):
         url=reverse('play',args=[self.a.pk]); action=reverse('game_action',args=[self.a.pk]);self.client.post(action,{'revision':0,'action':'explore'});self.assertContains(self.client.get(url),'Open the chest');self.client.post(action,{'revision':1,'action':'open_chest'});self.a.refresh_from_db();gil=self.a.state['gil'];self.assertGreater(gil,200);self.client.post(action,{'revision':1,'action':'open_chest'});self.a.refresh_from_db();self.assertEqual(self.a.state['gil'],gil)
     def test_puzzle_form_and_state(self):
         url=reverse('play',args=[self.a.pk]); action=reverse('game_action',args=[self.a.pk]);
-        for a in ('town','go:alley','go:wall','say:flag','go:round_room','inspect:flag'):
+        for a in ('town','go:inn','go:library','puzzle:inspect:desk','go:inn','back_town','go:alley','go:wall','say:flag','go:round_room','puzzle:inspect:table','puzzle:inspect:paintings','puzzle:use:cloth:flag'):
             self.client.post(action,{'revision':self.a.revision,'action':a});self.a.refresh_from_db()
         self.assertContains(self.client.get(url),'Open rectangle box');self.client.post(action,{'revision':self.a.revision,'action':'rectangle_code','rectangle_code':self.a.state['story_flags']['rectangle_code']});self.a.refresh_from_db();self.assertTrue(self.a.state['story_flags']['rectangle_opened']);self.assertEqual(self.a.state['gil'],400)
     def test_new_music_files(self):
@@ -94,13 +94,13 @@ class GameIntegrationTests(TestCase):
                 move(state,scene);Adventure.objects.filter(pk=self.a.pk).update(state=state)
                 response=self.client.get(url);self.assertEqual(response.status_code,200)
                 nodes=response.context['map_nodes'];self.assertEqual({n['action'] for n in nodes if n['enabled']},enabled)
-                self.assertEqual([n['position'] for n in nodes if n['current']],[current]);self.assertContains(response,'region-map.webp')
+                self.assertEqual([n['position'] for n in nodes if n['current']],[current]);from pathlib import Path;self.assertContains(response, 'region-map-castle.webp' if (Path(__file__).parent/'static'/'game'/'region-map-castle.webp').is_file() else 'region-map.webp')
         self.a.refresh_from_db();self.assertEqual(self.a.revision,0)
 
     def test_v271_village_art_and_explicit_action_endpoint(self):
         from engine.world import move
         state=create_adventure();move(state,'town');Adventure.objects.filter(pk=self.a.pk).update(state=state)
-        response=self.client.get(reverse('play',args=[self.a.pk]));self.assertRegex(response.content.decode(), r'/static/game/scene-town\.webp(?:\?v=\d+)?"');self.assertContains(response,'an umbrella girl and a misty alley');self.assertRegex(response.content.decode(), r'/static/game/navigation\.js(?:\?v=\d+)?"');self.assertContains(response,'action="'+reverse('game_action',args=[self.a.pk])+'"')
+        response=self.client.get(reverse('play',args=[self.a.pk]));from pathlib import Path;self.assertRegex(response.content.decode(), r'/static/game/scene-town' + ('-lisa' if (Path(__file__).parent/'static'/'game'/'scene-town-lisa.webp').is_file() else '') + r'\.webp(?:\?v=\d+)?"');self.assertContains(response,'an umbrella girl and a misty alley');self.assertRegex(response.content.decode(), r'/static/game/navigation\.js(?:\?v=\d+)?"');self.assertContains(response,'action="'+reverse('game_action',args=[self.a.pk])+'"')
         self.assertContains(response,'value="go:umbrella"');self.assertContains(response,'aria-current="location"',count=1)
 
     def test_v28_scene_art_exists_and_get_is_read_only(self):

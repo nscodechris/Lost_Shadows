@@ -1,0 +1,188 @@
+{
+  "intro": {
+    "title": "Portal of Time",
+    "brief": "slow mysterious piano, strings, recurring rising four-note motif",
+    "bpm": 72,
+    "bars": 16
+  },
+  "prologue": {
+    "title": "A dying world",
+    "brief": "somber cello and piano, gradually hopeful",
+    "bpm": 68,
+    "bars": 16
+  },
+  "crossing": {
+    "title": "Four roads under the moon",
+    "brief": "warm horn, harp and open strings, sense of choice",
+    "bpm": 84,
+    "bars": 16
+  },
+  "town": {
+    "title": "Abreheim",
+    "brief": "lively acoustic lute, flute and strings",
+    "bpm": 100,
+    "bars": 16
+  },
+  "item-shop": {
+    "title": "Lisa’s curiosities",
+    "brief": "playful pizzicato and celesta",
+    "bpm": 100,
+    "bars": 16
+  },
+  "weapon-shop": {
+    "title": "Ophelia’s forge",
+    "brief": "measured low strings and soft metallic percussion",
+    "bpm": 92,
+    "bars": 16
+  },
+  "materia-shop": {
+    "title": "Mystica",
+    "brief": "sparkling celesta and mysterious harp",
+    "bpm": 80,
+    "bars": 16
+  },
+  "inn": {
+    "title": "Michelle’s hearth",
+    "brief": "gentle piano, acoustic guitar and warm strings",
+    "bpm": 76,
+    "bars": 16
+  },
+  "library": {
+    "title": "The hidden folio",
+    "brief": "quiet harp, woodwind and curious harmonies",
+    "bpm": 72,
+    "bars": 16
+  },
+  "sleep": {
+    "title": "A moment of peace",
+    "brief": "sparse soft piano and strings",
+    "bpm": 60,
+    "bars": 16
+  },
+  "wake": {
+    "title": "Morning in Abreheim",
+    "brief": "gentle flute and harp",
+    "bpm": 80,
+    "bars": 16
+  },
+  "alley": {
+    "title": "The misty alley",
+    "brief": "low clarinet and quiet plucked strings, suspense",
+    "bpm": 76,
+    "bars": 16
+  },
+  "dark-alley": {
+    "title": "Beyond the lamplight",
+    "brief": "ominous low strings and sparse bells",
+    "bpm": 64,
+    "bars": 16
+  },
+  "round-room": {
+    "title": "The iron guardian",
+    "brief": "mysterious chamber music, plucked strings and celesta",
+    "bpm": 76,
+    "bars": 16
+  },
+  "basement": {
+    "title": "Beneath the statue",
+    "brief": "low cello, echoing soft harp, tense",
+    "bpm": 68,
+    "bars": 16
+  },
+  "challenge": {
+    "title": "Three in a row",
+    "brief": "playful inquisitive pizzicato and woodwinds",
+    "bpm": 104,
+    "bars": 16
+  },
+  "forest": {
+    "title": "The ancient forest",
+    "brief": "flute, harp and lush restrained strings",
+    "bpm": 84,
+    "bars": 16
+  },
+  "mountain": {
+    "title": "Northern heights",
+    "brief": "horn and airy strings, expansive",
+    "bpm": 80,
+    "bars": 16
+  },
+  "cave": {
+    "title": "The hidden chamber",
+    "brief": "dark harp and low strings, ancient mystery",
+    "bpm": 68,
+    "bars": 16
+  },
+  "root-shrine": {
+    "title": "Roots of memory",
+    "brief": "earthy woodwinds, harp and a quiet rising motif",
+    "bpm": 76,
+    "bars": 16
+  },
+  "lion-sanctuary": {
+    "title": "The lion’s watch",
+    "brief": "solemn horn and strings",
+    "bpm": 76,
+    "bars": 16
+  },
+  "snow": {
+    "title": "Southern snow",
+    "brief": "soft bells and crystalline strings",
+    "bpm": 72,
+    "bars": 16
+  },
+  "snow-pass": {
+    "title": "Frozen bridge",
+    "brief": "icy harp, high strings and low pulsing cello",
+    "bpm": 80,
+    "bars": 16
+  },
+  "winter-gate": {
+    "title": "The winter gate",
+    "brief": "mysterious celesta and harp, evolving hopeful harmony",
+    "bpm": 76,
+    "bars": 16
+  },
+  "moonwell": {
+    "title": "Heart of the forest",
+    "brief": "serene strings and flowing harp",
+    "bpm": 72,
+    "bars": 16
+  },
+  "castle-approach": {
+    "title": "The distant castle",
+    "brief": "majestic horn and strings, unresolved wonder",
+    "bpm": 84,
+    "bars": 16
+  },
+  "battle": {
+    "title": "Stand together",
+    "brief": "energetic orchestral strings, brass and rhythmic drums",
+    "bpm": 132,
+    "bars": 16
+  },
+  "boss-lion": {
+    "title": "Lion Sentinel",
+    "brief": "martial brass, low strings and percussion",
+    "bpm": 120,
+    "bars": 16
+  },
+  "boss-frost": {
+    "title": "Frost Wyrm",
+    "brief": "urgent high strings, low brass, crystalline accents",
+    "bpm": 136,
+    "bars": 16
+  },
+  "boss-heartwood": {
+    "title": "Heartwood Guardian",
+    "brief": "dramatic strings and brass, epic but bittersweet",
+    "bpm": 128,
+    "bars": 16
+  },
+  "victory": {
+    "title": "A battle won",
+    "brief": "bright short celebratory brass and strings",
+    "bpm": 112,
+    "bars": 4
+  }
+}

@@ -3,7 +3,7 @@ Persisted per adventure; no I/O, recursion, or Excel. Shop and puzzle actions
 are checked here, independently of what the browser chooses to display.
 """
 from .prologue import RING
-from . import quest,gear
+from . import quest,gear,puzzles,chapter_one
 
 # id: (display title, soundtrack, scene artwork, introductory narrative)
 SCENES = {
@@ -19,7 +19,7 @@ SCENES = {
     'sleeping': ('Inn · Sleeping','sleep','inn','The candlelight fades. For a moment, the worries of the journey drift away. Zzzz....'),
     'room': ('Inn · Guest room','wake','inn','You wake in one of the cozy beds. Two beds, a drawer, a closet and a window. A wooden door leads back to the lobby.'),
     'umbrella': ('Abreheim · Umbrella girl','town','town','A smart-looking girl with an umbrella looks at you. “Hei there. Wanna know a secret?”'),
-    'alley': ('The Alley','alley','alley','Your heart starts to beat hard. Daylight disappears. In the mist you see a woman in a green hat, a woman facing the wall, two upset women, a small door and deeper mist.'),
+    'alley': ('The Alley','alley','alley','Your heart starts to beat hard. Daylight disappears. In the mist you see shadowed figures, a small door and deeper mist.'),
     'green_hat': ('The Alley · Green hat','alley','alley','“Hello stranger, haven’t seen you around before. You are seeking for something.”'),
     'wall': ('The Alley · Mysterious woman','alley','alley','“One with a flag, one with a broken wing.....” She repeats the words without turning around.'),
     'wall_offer': ('The Alley · Mysterious woman','alley','alley','She turns around. “I have something that may interest you..... Do you want to try to find it?”'),
@@ -31,6 +31,7 @@ SCENES = {
     'basement': ('The Basement','basement','alley','The hatch closes behind you. You feel that you are not alone. Two tunnels lead into the darkness.'),
 }
 SCENES.update(quest.SCENES)
+SCENES.update(chapter_one.SCENES)
 TOWN_SCENES={'town','item_shop','weapon_shop','materia_shop','inn','reception','library','sleeping','room','umbrella','alley','green_hat','wall','wall_offer','dark_alley'}
 
 
@@ -44,9 +45,19 @@ def move(s,scene):
 
 
 def options(s):
+    scene=current_scene(s)
+    if s['phase'] in ('town','explore'):
+        replacement=puzzles.choices(s,scene)
+        if replacement is not None:return replacement+chapter_one.extras(s,scene)
+        return puzzles.extras(s,scene)+chapter_one.extras(s,scene)+_options(s)
+    return _options(s)
+
+def _options(s):
     scene=current_scene(s); f=s.get('story_flags',{}); alive=any(h['hp']>0 for h in s['party'])
     if s['phase']=='defeat': return [('town','Return to Abreheim'),('recover','Emergency recovery')]
     if s['phase'] in ('victory','escaped'): return [('resume','Continue exploring')]
+    chapter=chapter_one.options(s,scene)
+    if chapter is not None:return chapter
     extra=quest.options(s,scene)
     if extra is not None:return extra
     if scene=='crossing': return [('explore','Explore the Crossing'),('town','West · Abreheim'),('go:forest','East · Forest'),('go:mountains','North · Mountains'),('go:snow','South · Deep snow')]
@@ -55,18 +66,19 @@ def options(s):
     if scene in ('item_shop','weapon_shop','materia_shop'): return [('back_town','Leave the shop')]
     if scene=='inn': return [('go:reception','Speak to Michelle'),('go:library','Enter the library')]+[('restaurant','Visit the restaurant'),('back_town','Leave the inn')]
     if scene=='reception': return ([('recover','Emergency recovery')] if not alive else [])+[('sleep:small','Small room · 100 gil'),('sleep:grand','Grand room · 300 gil'),('meal:lasagne','Lasagne · 20 gil'),('meal:fish','Fish & rice · 40 gil'),('go:inn','Back to the lobby')]
-    if scene=='library': return ([('talk:white','Talk to the lady in white')] if f.get('slept_at_inn') and f.get('white_present') else [])+[('talk:journal','Talk to the woman writing'),('go:inn','Back to the lobby')]
+    if scene=='library': return ([('talk:white','Talk to the lady in white')] if f.get('slept_at_inn') and f.get('white_present') else [])+([('talk:journal','Talk to the woman writing')] if f.get('slept_at_inn') and f.get('white_present') else [])+[('go:inn','Back to the lobby')]
     if scene=='sleeping': return [('wake_up','Wake up')]
     if scene=='room': return [('search:drawer','Open the drawer'),('search:closet','Open the closet'),('search:window','Look out the window'),('go:inn','Return to the lobby')]
     if scene=='umbrella': return [('rumor:yes','Yes, tell me'),('back_town','Leave')]
-    if scene=='alley': return [('go:green_hat','Woman in a green hat'),('go:wall','Woman facing the wall'),('talk:couple','Talk to the two women'),('inspect:door','Inspect the small door'),('go:dark_alley','Walk deeper into the mist'),('back_town','Return to town')]
+    if scene=='alley': return ([] if f.get('rumor')=='Tall trees blooms in winter' else [('go:green_hat','Woman in a green hat')])+[('go:wall','Woman facing the wall'),('talk:couple','Talk to the two women'),('inspect:door','Inspect the small door'),('go:dark_alley','Walk deeper into the mist'),('back_town','Return to town')]
+    if scene=='green_hat' and f.get('rumor')=='Tall trees blooms in winter': return [('go:alley','Back to the alley')]
     if scene=='green_hat': return ([('rumor:answer','Ask about the rumour')] if f.get('rumor')=='rumor' else [])+[('talk:items','Ask about items'),('talk:weapons','Ask about weapons'),('talk:sleep','Ask about sleep'),('go:alley','Back to the alley')]
     if scene=='wall': return [('say:flag','Say “flag”'),('say:wing','Say “wing”'),('go:alley','Back to the alley')]
     if scene=='wall_offer': return [('go:round_room','Accept her challenge'),('go:alley','Decline')]
     if scene=='dark_alley': return [('go:alley','Return to the alley')]
-    if scene=='forest': return [('forest:rumor','Share the rumour'),('crossing','Return to the Crossing')]
+    if scene=='forest': return ([] if f.get('snow_trial') and f.get('rumor')=='Tall trees blooms in winter' else [('forest:rumor','Share the rumour')])+[('crossing','Return to the Crossing')]
     if scene=='mountains': return ([('climb:start','Climb with the Iron Gloves')] if f.get('iron_gloves') else [])+[('crossing','Return to the Crossing')]
-    if scene=='snow': return [('snow:escape','Try to escape the snow')]
+    if scene=='snow': return [('crossing','Return to the Crossing')] if f.get('snow_boots') else [('snow:escape','Try to escape the snow')]
     if scene=='round_room': return [('inspect:paintings','Inspect paintings'),('inspect:flag','Clean the flag'),('inspect:left_wing','Inspect left wing'),('inspect:right_wing','Inspect right wing'),('inspect:statue','Inspect statue'),('touch:axe','Touch the axe'),('inspect:paper','Search the clay hand'),('burn:paper','Burn the paper'),('move:arm','Move the left arm'),('open:serpent','Open the door'),('go:alley','Return to the alley')]
     if scene=='basement': return [('basement:left','Explore the left tunnel'),('basement:right','Explore the right tunnel'),('go:round_room','Return to the Round Room')]
     return []
@@ -77,6 +89,10 @@ def handle(s,action,catalogue,rng,start_battle,log):
     phase=s['phase']; scene=current_scene(s)
     if phase=='battle': return False
     if phase in ('prologue','chapter_intro'): return False
+    chapter_one.migrate(s)
+    if chapter_one.handle(s,action,scene,catalogue,rng,start_battle,move,log):return True
+    if puzzles.handle(s,action,scene,rng,start_battle,move,log,catalogue):return True
+    if puzzles.active(s,scene) and scene=='cave' and action.startswith('cave:'):raise ValueError('Inspect the chamber and use your items.')
     if gear.handle(s,action,catalogue,scene,log):return True
     if phase in ('town','explore') or (action=='resume' and phase in ('victory','escaped')):
         if quest.handle(s,action,scene,catalogue,rng,start_battle,move,log):return True
