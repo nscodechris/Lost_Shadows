@@ -70,7 +70,11 @@ class LiveViewport402(StaticLiveServerTestCase):
                                 self.assertTrue(page.evaluate(
                                     "document.documentElement.scrollHeight<=innerHeight+1"
                                 ))
-                            page.locator('[data-open-panel="inventory-panel"]').first.click()
+                            if page.locator("body").evaluate("(e)=>e.classList.contains('mobile-game')"):
+                                page.locator('.mobile-explore-dock [data-open-panel="mobile-menu-panel"]').click()
+                                page.locator('#mobile-menu-panel [data-open-panel="inventory-panel"]').click()
+                            else:
+                                page.locator('.rpg-toolbar [data-open-panel="inventory-panel"]').click()
                             page.locator('#inventory-panel [data-close-panel]').click()
                             exit_button.click()
                             page.wait_for_function(

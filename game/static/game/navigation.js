@@ -13,7 +13,7 @@
  function fitBattle(){
   const scene=document.querySelector('.battle-scene'),stage=scene?.querySelector('.battle-stage'),image=stage?.querySelector('.battle-terrain');
   if(!scene||!stage||!image)return;
-  if(!matchMedia('(min-width:1000px) and (min-height:601px)').matches||document.body.dataset.battleArt==='immersive'){
+  if(document.body.classList.contains('mobile-game')||!matchMedia('(min-width:1000px) and (min-height:601px)').matches||document.body.dataset.battleArt==='immersive'){
    scene.style.removeProperty('--battle-fit-width');delete scene.dataset.wideCommandRail;return;
   }
   const ratio=image.naturalWidth&&image.naturalHeight?image.naturalWidth/image.naturalHeight:16/9;
@@ -29,6 +29,7 @@
   if(framing)document.body.dataset.sceneFraming=framing;else delete document.body.dataset.sceneFraming;
   document.querySelectorAll('[data-scene-framing-toggle]').forEach(button=>{
    button.textContent=original()?'Fill scene':'Full painting';button.setAttribute('aria-pressed',String(original()));
+   const mobile=document.querySelector('[data-mobile-framing]');if(mobile){mobile.textContent=button.textContent;mobile.setAttribute('aria-pressed',String(original()));}
   });
   const plane=document.querySelector('.scene-art-plane'),map=plane?.querySelector('.puzzle-map');
   if(!map)return;
@@ -126,7 +127,7 @@
    main.replaceWith(next);document.title=doc.title;bindFraming();
    window.scrollTo({top:0,left:0,behavior:'instant'});
    if(response.url!==location.href)history.replaceState(null,'',response.url);
-   window.LostShadowsAudio?.bind();window.LostShadowsCharacters?.();window.LostShadowsPreferences?.clear();
+   window.LostShadowsAudio?.bind();window.LostShadowsCharacters?.();window.LostShadowsPreferences?.clear();window.LostShadowsMobile?.sync();queueFraming();
 
    const sheet=openSheet&&document.getElementById(openSheet);
    if(sheet&&openSheet!=='map-panel'&&!(openSheet==='puzzle-panel'&&next.querySelector('.battle-stage'))&&typeof sheet.showModal==='function'){sheet.showModal();const notice=next.querySelector('.notice');if(notice)sheet.querySelector('.rpg-dialog-content, .sheet-header')?.prepend(notice);if(openSheet==='inventory-panel'&&action.startsWith('puzzle:combine:')){

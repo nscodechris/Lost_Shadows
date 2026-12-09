@@ -10,7 +10,8 @@
   document.body.classList.toggle('pouch-selected',!!selected);
   document.querySelectorAll('[data-game-pref]').forEach(e=>{const v=prefs[e.dataset.gamePref];if(e.type==='checkbox')e.checked=v;else e.value=v;});
   document.querySelectorAll('[data-pouch-item]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.pouchItem===selected)));
-  document.querySelectorAll('[data-pouch-clear],[data-pouch-scene]').forEach(e=>e.hidden=!selected);
+  document.querySelectorAll('[data-pouch-clear],[data-pouch-scene],[data-pouch-mobile-use]').forEach(e=>e.hidden=!selected);
+  window.LostShadowsMobile?.selection(selected,label,reveal);
   document.querySelectorAll('[data-puzzle-reveal]').forEach(e=>e.textContent=reveal?'Hide hotspots':'Show hotspots');
   document.querySelectorAll('.pouch-instruction').forEach(e=>e.textContent=selected?`${label}: ${e.closest('#inventory-panel')?'choose another item or Use selected item on scene.':'choose a room object or another pouch item.'}`:(e.closest('#inventory-panel')?'Select or drag one item onto another to combine. Use the info button to examine.':'Drag an item onto the scene or another item. On touch, select then tap.'));
  }

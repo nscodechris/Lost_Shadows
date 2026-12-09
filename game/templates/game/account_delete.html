@@ -1,0 +1,29 @@
+{% extends "game/base.html" %}
+{% block title %}Account &amp; privacy · Lost Shadows{% endblock %}
+{% block content %}
+<section class="panel padded account-delete-card">
+ <p class="eyebrow">Lost Shadows · Account &amp; privacy</p>
+ <h1>Manage your account</h1>
+ <p>Signed in as <strong>{{ user.username }}</strong>. You have {{ save_count }} saved adventure{{ save_count|pluralize }} on this server.</p>
+ <p><a href="{% url 'privacy' %}">Read about data and privacy</a>.</p>
+ <h2>Download your adventures</h2>
+ <p>Export your saved game data as JSON before deleting your account. This is a readable data export, not an in-game import feature.</p>
+ <a class="button" href="{% url 'account_export' %}">Download my saves</a>
+ <h2>Delete account permanently</h2>
+ <p>This removes your account, its saved adventures, inventory, progress and login sessions on this server. It does not delete anyone else's account or affect a separate local installation.</p>
+ <p class="muted">Server backups may retain earlier copies until the operator removes or expires them. The downloadable export and any copies on your devices are yours to manage.</p>
+ {% if administrator %}
+ <p role="status">Server administrator accounts must be managed separately.</p>
+ {% else %}
+ <form method="post" action="{% url 'account_delete' %}">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+  {{ form.password }}{{ form.password.errors }}
+  <label for="{{ form.confirm.id_for_label }}">{{ form.confirm }} {{ form.confirm.label }}</label>
+  {{ form.confirm.errors }}
+  <div class="account-actions"><a class="button" href="{% url 'lobby' %}">Cancel</a><button type="submit" class="account-danger">Delete my account and saves</button></div>
+ </form>
+ {% endif %}
+</section>
+{% endblock %}

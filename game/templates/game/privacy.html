@@ -1,0 +1,14 @@
+{% extends "game/base.html" %}
+{% block title %}Privacy · Lost Shadows{% endblock %}
+{% block content %}
+<section class="panel padded account-delete-card">
+ <p class="eyebrow">Lost Shadows · Private playtest</p>
+ <h1>Data and privacy</h1>
+ <p>This edition is a privately hosted game. The server stores your username, authentication information (passwords are hashed), saved adventures, and login sessions to let you continue your adventure across devices.</p>
+ <p>Game preferences may be stored in your browser. The hosting system may keep technical request logs and database backups for maintenance. No AI generation credentials are needed to play.</p>
+ <h2>Export or delete your account</h2>
+ <p>Sign in to export your saved adventures or permanently remove your account, its saved adventures and login sessions from the active game database. Older server backups may retain earlier copies until the server operator removes or expires them.</p>
+ <a class="button" href="{% url 'account_delete' %}">Manage or delete my account</a>
+ <p class="muted">This information describes the private development edition. A public release will need a published privacy policy, support contact and documented retention schedule.</p>
+</section>
+{% endblock %}

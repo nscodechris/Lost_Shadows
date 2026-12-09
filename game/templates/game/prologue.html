@@ -1,5 +1,5 @@
-{% extends 'game/base.html' %}{% load static %}{% block title %}Prologue · Lost Shadows{% endblock %}{% block content %}
-<div class="game-heading"><div><p class="eyebrow">{{ adventure.name }} · The origin</p><h1>{% if s.phase == 'prologue' %}The Portal of Time{% else %}Chapter One{% endif %}</h1></div><div class="meta"><span class="saved">✓ Auto-saved</span><button type="button" id="audio-toggle" class="small" aria-pressed="false">♪ Enable music</button></div></div>
+{% extends 'game/base.html' %}{% load static %}{% block title %}Prologue · Lost Shadows{% endblock %}{% block body_class %}prologue-page{% endblock %}{% block content %}
+<div class="game-heading"><a class="button prologue-return" href="{% url 'lobby' %}" aria-label="Return to adventures">↩</a><div><p class="eyebrow">{{ adventure.name }} · The origin</p><h1>{% if s.phase == 'prologue' %}The Portal of Time{% else %}Chapter One{% endif %}</h1></div><div class="meta"><span class="saved">✓ Auto-saved</span><button type="button" id="audio-toggle" class="small" aria-pressed="false">♪ Enable music</button></div></div>
 <audio id="soundtrack" data-track="{{ track }}" preload="none" loop src="{% url 'music' track %}"></audio>
 <section class="panel cinematic {% if s.phase == 'chapter_intro' %}chapter-cinematic{% endif %}" data-cinematic>
   <div class="cinematic-shade"></div>
