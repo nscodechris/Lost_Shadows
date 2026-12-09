@@ -1,0 +1,31 @@
+services:
+  web:
+    image: ${LOSTSHADOWS_IMAGE:?Set candidate image in release.env}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - /srv/lostshadows/shared/runtime.env
+    environment:
+      DJANGO_SETTINGS_MODULE: lost_shadows.production
+      LOSTSHADOWS_DB: /data/db.sqlite3
+    ports:
+      - "127.0.0.1:18767:8000"
+    volumes:
+      - /srv/lostshadows/shared/data:/data
+      - /srv/lostshadows/shared/music:/app/private_assets/music:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz/', timeout=4).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    mem_limit: 768m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

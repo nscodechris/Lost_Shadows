@@ -1,0 +1,40 @@
+# Dedicated repo in the existing FamilyHub Azure project.
+trigger: none
+pr: none
+parameters:
+- name: productionAction
+  type: string
+  default: preflight
+  values:
+  - preflight
+  - deploy
+  - rollback
+- name: productionApproval
+  type: string
+  default: NOT-APPROVED
+  values:
+  - NOT-APPROVED
+  - DEPLOY-LOSTSHADOWS
+  - ROLLBACK-LOSTSHADOWS
+
+pool:
+  name: StyleLabPool
+  demands:
+  - Agent.Name -equals style-lab-agent08
+
+jobs:
+- job: LostShadows
+  displayName: Test and optionally deploy Lost Shadows
+  timeoutInMinutes: 45
+  steps:
+  - checkout: self
+    clean: true
+    lfs: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      bash scripts/deploy-lostshadows.sh "$ACTION" "$APPROVAL" "$BUILD_BUILDID"
+    displayName: Build, regression tests and guarded deployment
+    env:
+      ACTION: ${{ parameters.productionAction }}
+      APPROVAL: ${{ parameters.productionApproval }}
