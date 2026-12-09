@@ -15,7 +15,14 @@ esac
 ROOT=/srv/lostshadows
 SOURCE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$SOURCE"
-docker info >/dev/null
+# Reuse existing home-server Docker permissions.
+if ! docker info >/dev/null 2>&1; then
+    if ! sudo -n /usr/bin/docker info >/dev/null 2>&1; then
+        echo "Docker unavailable to the deployment agent."
+        exit 1
+    fi
+    docker() { sudo -n /usr/bin/docker "$@"; }
+fi
 docker compose version
 [[ -d "$ROOT/releases" && -f "$ROOT/shared/runtime.env" && -d "$ROOT/shared/data" && -d "$ROOT/shared/music" && -d "$ROOT/backups" ]] || {
     echo "Run the one-time server setup first."; exit 1; }
