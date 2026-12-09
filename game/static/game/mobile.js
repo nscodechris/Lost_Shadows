@@ -14,8 +14,9 @@
  function pouch(open){
    const scene=q('.world-scene'),button=q('[data-mobile-pouch]');
    if(!scene||!button)return;
-   if(open)scene.dataset.mobilePouchOpen='';else delete scene.dataset.mobilePouchOpen;
+   if(open){scene.dataset.mobilePouchOpen='';closeHints();}else delete scene.dataset.mobilePouchOpen;
    button.setAttribute('aria-expanded',String(open));
+   if(!open&&reveal)showHints();
  }
  function moveAudio(){
    const toggle=q('#audio-toggle'),slot=q('.mobile-audio-slot'),meta=q('.rpg-toolbar .meta');
@@ -23,6 +24,22 @@
    const volume=toggle.parentElement.querySelector('.volume-control');
    const dest=isMobile()?slot:meta;
    if(toggle.parentElement!==dest){dest.append(toggle);if(volume)dest.append(volume);}
+ }
+ function closeHints(){q('.mobile-hotspot-list')?.remove();}
+ function showHints(){
+   closeHints();
+   const scene=q('.world-scene');
+   if(!scene||!reveal||!isMobile()||scene.hasAttribute('data-mobile-pouch-open'))return;
+   const points=all(selected?'.puzzle-map [data-puzzle-target]':'.puzzle-map .puzzle-hotspot',scene);
+   if(!points.length)return;
+   const list=document.createElement('div');list.className='mobile-hotspot-list';list.setAttribute('aria-label','Scene hotspots');
+   points.forEach(point=>{
+     const b=document.createElement('button');b.type='button';
+     b.textContent=point.querySelector('small')?.textContent||point.getAttribute('aria-label')||point.title;
+     b.addEventListener('click',()=>{if(!unavailable())point.click();});
+     list.append(b);
+   });
+   scene.append(list);
  }
  function selection(item,text,hints){
    selected=item||'';label=text||'';reveal=!!hints;
@@ -37,6 +54,7 @@
      hint.setAttribute('aria-pressed',String(reveal));
      hint.setAttribute('aria-label',reveal?'Hide hotspots':'Show hotspots');
    }
+   if(!reveal)closeHints();else showHints();
  }
  function sync(){
    const active=mq.matches&&document.body.classList.contains('rpg-page')&&!!q('.game-shell');
@@ -60,7 +78,7 @@
      return;
    }
    if(t.closest('[data-mobile-reveal]')){
-     q('#scene-pouch [data-puzzle-reveal]')?.click();return;
+     pouch(false);q('#scene-pouch [data-puzzle-reveal]')?.click();return;
    }
    if(t.closest('[data-mobile-framing]')){
      q('[data-scene-framing-toggle]')?.click();
@@ -85,6 +103,6 @@
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCombat();pouch(false);}});
  if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);
- window.LostShadowsMobile={sync,selection};
+ window.LostShadowsMobile={sync,selection,pouch};
  sync();
 })();

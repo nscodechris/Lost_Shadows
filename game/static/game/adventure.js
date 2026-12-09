@@ -13,8 +13,87 @@
   document.querySelectorAll('[data-pouch-clear],[data-pouch-scene],[data-pouch-mobile-use]').forEach(e=>e.hidden=!selected);
   window.LostShadowsMobile?.selection(selected,label,reveal);
   document.querySelectorAll('[data-puzzle-reveal]').forEach(e=>e.textContent=reveal?'Hide hotspots':'Show hotspots');
-  document.querySelectorAll('.pouch-instruction').forEach(e=>e.textContent=selected?`${label}: ${e.closest('#inventory-panel')?'choose another item or Use selected item on scene.':'choose a room object or another pouch item.'}`:(e.closest('#inventory-panel')?'Select or drag one item onto another to combine. Use the info button to examine.':'Drag an item onto the scene or another item. On touch, select then tap.'));
+  document.querySelectorAll('.pouch-instruction').forEach(e=>e.textContent=selected?`${label}: ${e.closest('#inventory-panel')?'choose another item or Use selected item on scene.':'choose a room object or another pouch item.'}`:(e.closest('#inventory-panel')?'Select or drag one item onto another to combine. Use the info button to examine.':(mobile()?'Drag artwork to a hotspot or item. Swipe item names to browse.':'Drag an item onto the scene or another item. On touch, select then tap.')));
  }
+ // Pointer-based touch drag: native HTML drag/drop is unreliable on iOS.
+ let drag=null, suppressUntil=0;
+ const mobile=()=>document.body.classList.contains('mobile-game');
+ const blocked=()=>document.querySelector('#game-actions[aria-busy="true"]')||window.LostShadowsPresentation?.isPlaying();
+ function dropAt(x,y){
+  const node=document.elementFromPoint(x,y);
+  const target=node?.closest('[data-puzzle-target],[data-pouch-item]');
+  if(!target||target.disabled||!target.isConnected)return null;
+  if(target.dataset.pouchItem===drag?.item.dataset.pouchItem)return null;
+  return target;
+ }
+ function markTarget(target){
+  if(drag.target===target)return;
+  drag.target?.classList.remove('touch-drop-target');
+  drag.target=target;
+  target?.classList.add('touch-drop-target');
+ }
+ function finishDrag(e,cancel=false){
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;
+  if(d.active){
+   const target=cancel?null:dropAt(e.clientX,e.clientY);
+   markTarget(null);
+   d.ghost?.remove();document.body.classList.remove('pouch-dragging');
+   suppressUntil=performance.now()+400;
+   drag=null;
+   if(document.body.hasPointerCapture?.(d.id))document.body.releasePointerCapture(d.id);
+   if(!cancel&&!blocked()&&target){
+    if(target.dataset.puzzleTarget)use(d.item.dataset.pouchItem,target.dataset.puzzleTarget);
+    else combine(d.item.dataset.pouchItem,target.dataset.pouchItem);
+   }else if(d.scene){window.LostShadowsMobile?.pouch(true);}
+   if(cancel)clear();
+  }else drag=null;
+ }
+ document.addEventListener('pointerdown',e=>{
+  if(!mobile()||e.pointerType==='mouse'||!e.isPrimary||blocked()||drag)return;
+  // Swipe on the item name or tray background; drag the actual illustration.
+  const art=e.target.closest('.pouch-art,.pouch-symbol');
+  const item=art?.closest('[data-pouch-item]');
+  if(!item||item.disabled)return;
+  drag={id:e.pointerId,item,x:e.clientX,y:e.clientY,active:false,scene:!!item.closest('#scene-pouch'),target:null};
+ },true);
+ document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.active){
+   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+   if(blocked()){drag=null;return;}
+   drag.active=true;choose(drag.item);
+   const ghost=document.createElement('div');ghost.className='pouch-drag-ghost';ghost.setAttribute('aria-hidden','true');
+   const art=drag.item.querySelector('.pouch-art,.pouch-symbol');
+   if(art)ghost.append(art.cloneNode(true));
+   (drag.item.closest('dialog[open]')||document.body).append(ghost);drag.ghost=ghost;
+   document.body.classList.add('pouch-dragging');
+   try{document.body.setPointerCapture(e.pointerId);}catch(_){}
+  }
+  if(e.cancelable)e.preventDefault();
+  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  if(drag.scene){
+   const tray=document.querySelector('#scene-pouch');
+   const dock=document.querySelector('[data-mobile-pouch]');
+   const r=tray?.getBoundingClientRect();
+   const b=dock?.getBoundingClientRect();
+   // Retract on leaving the tray toward the scene. Returning to the pouch
+   // control reopens it, allowing a different item to be combined.
+   if(b&&e.clientY>=b.top&&e.clientX>=b.left&&e.clientX<=b.right){
+    if(!r?.height){window.LostShadowsMobile?.pouch(true);drag.reopened=true;}
+   }else if(r?.height&&(e.clientY<r.top-8||e.clientX<r.left-8||e.clientX>r.right+8||(!drag.reopened&&e.clientY<drag.y-30))){
+    window.LostShadowsMobile?.pouch(false);drag.reopened=false;
+   }
+  }
+  markTarget(dropAt(e.clientX,e.clientY));
+ },{capture:true,passive:false});
+ document.addEventListener('pointerup',e=>finishDrag(e),true);
+ document.addEventListener('pointercancel',e=>finishDrag(e,true),true);
+ document.body.addEventListener('lostpointercapture',e=>{if(e.target===document.body&&drag?.id===e.pointerId)finishDrag(e,true);});
+ document.addEventListener('click',e=>{
+  if(performance.now()<suppressUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressUntil=0;}
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag)finishDrag({pointerId:drag.id},true);},true);
  function clear(){selected='';label='';sync();}
  function choose(e){selected=e.dataset.pouchItem;label=e.dataset.label;sync();}
  function submit(action,origin){

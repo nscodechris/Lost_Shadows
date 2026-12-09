@@ -8,7 +8,10 @@
  // usable; Full painting reveals the exact original object position.
  const framingKey='lost-shadows:scene-framing:'+document.body.dataset.player;
  let framing='';try{const saved=localStorage.getItem(framingKey);if(['fill','original'].includes(saved))framing=saved;}catch(_){}
- const original=()=>framing==='original'||(!framing&&innerWidth<=650);
+ const mobileKey=framingKey+':mobile';
+ let mobileFraming='';try{const saved=localStorage.getItem(mobileKey);if(['fill','original'].includes(saved))mobileFraming=saved;}catch(_){}
+ const mobileMode=()=>mobileFraming||(['crossing','town','forest','mountains','snow','castle_approach'].includes(document.querySelector('.world-scene')?.dataset.scene)?'fill':'original');
+ const original=()=>document.body.classList.contains('mobile-game')?mobileMode()==='original':framing==='original'||(!framing&&innerWidth<=650);
  let resizeObserver, battleObserver, frameRequest=0;
  function fitBattle(){
   const scene=document.querySelector('.battle-scene'),stage=scene?.querySelector('.battle-stage'),image=stage?.querySelector('.battle-terrain');
@@ -26,7 +29,8 @@
  }
  function updateFraming(){
   fitBattle();
-  if(framing)document.body.dataset.sceneFraming=framing;else delete document.body.dataset.sceneFraming;
+  const mode=document.body.classList.contains('mobile-game')?mobileMode():framing;
+  if(mode)document.body.dataset.sceneFraming=mode;else delete document.body.dataset.sceneFraming;
   document.querySelectorAll('[data-scene-framing-toggle]').forEach(button=>{
    button.textContent=original()?'Fill scene':'Full painting';button.setAttribute('aria-pressed',String(original()));
    const mobile=document.querySelector('[data-mobile-framing]');if(mobile){mobile.textContent=button.textContent;mobile.setAttribute('aria-pressed',String(original()));}
@@ -37,6 +41,7 @@
   if(image?.naturalWidth&&image.naturalHeight)map.style.setProperty('--painting-ratio',String(image.naturalWidth/image.naturalHeight));
   const p=plane.getBoundingClientRect(),m=map.getBoundingClientRect();
   if(!m.width||!m.height)return;
+  const mobile=document.body.classList.contains('mobile-game'), placed=[];
   map.querySelectorAll('.puzzle-hotspot').forEach(button=>{
    const x=parseFloat(button.style.getPropertyValue('--x')), y=parseFloat(button.style.getPropertyValue('--y'));
    if(!Number.isFinite(x)||!Number.isFinite(y))return;
@@ -47,9 +52,25 @@
    button.title=button.dataset.framingTitle+(edge?' — at edge of view; select Full painting to see its exact position':'');
    const r=button.getBoundingClientRect();
    const marginX=Math.min(p.width/2,Math.max(22,r.width/2+3)),marginY=Math.min(p.height/2,Math.max(22,r.height/2+3));
-   const vx=Math.max(p.left+marginX,Math.min(p.right-marginX,bx)),vy=Math.max(p.top+marginY,Math.min(p.bottom-marginY,by));
-   button.style.setProperty('--framed-x',((original()?bx:vx)-m.left)+'px');
-   button.style.setProperty('--framed-y',((original()?by:vy)-m.top)+'px');
+   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+   let vx=clamp(bx,p.left+marginX,p.right-marginX),vy=clamp(by,p.top+marginY,p.bottom-marginY);
+   if(mobile){
+    const bounds=original()?{left:Math.max(p.left,m.left),right:Math.min(p.right,m.right),top:Math.max(p.top,m.top),bottom:Math.min(p.bottom,m.bottom)}:p;
+    const clampX=x=>clamp(x,bounds.left+22,bounds.right-22),clampY=y=>clamp(y,bounds.top+22,bounds.bottom-22);
+    vx=clampX(bx);vy=clampY(by);
+    const free=(x,y)=>placed.every(a=>Math.abs(a.x-x)>=44||Math.abs(a.y-y)>=44);
+    if(!free(vx,vy)){
+     const candidates=[];
+     for(const distance of [24,36,48,60])for(let k=0;k<8;k++){const angle=k*Math.PI/4;const x=clampX(bx+Math.cos(angle)*distance),y=clampY(by+Math.sin(angle)*distance);if(free(x,y))candidates.push({x,y,d:Math.hypot(x-bx,y-by)});}
+     candidates.sort((a,b)=>a.d-b.d);if(candidates.length){vx=candidates[0].x;vy=candidates[0].y;}
+    }
+    placed.push({x:vx,y:vy});
+   }
+   const leader=Math.hypot(bx-vx,by-vy);
+   button.classList.toggle('mobile-offset-point',mobile&&!edge&&leader>8);
+   if(mobile&&!edge&&leader>8){button.style.setProperty('--leader-length',leader+'px');button.style.setProperty('--leader-angle',Math.atan2(by-vy,bx-vx)+'rad');}
+   button.style.setProperty('--framed-x',((original()&&!mobile?bx:vx)-m.left)+'px');
+   button.style.setProperty('--framed-y',((original()&&!mobile?by:vy)-m.top)+'px');
   });
  }
  function queueFraming(){cancelAnimationFrame(frameRequest);frameRequest=requestAnimationFrame(updateFraming);}
@@ -67,8 +88,8 @@
  if(window.MutationObserver)new MutationObserver(queueFraming).observe(document.body,{attributes:true,attributeFilter:['data-battle-art']});
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-scene-framing-toggle]')){
-   framing=original()?'fill':'original';
-   try{localStorage.setItem(framingKey,framing);}catch(_){}
+   if(document.body.classList.contains('mobile-game')){mobileFraming=original()?'fill':'original';try{localStorage.setItem(mobileKey,mobileFraming);}catch(_){}}
+   else{framing=original()?'fill':'original';try{localStorage.setItem(framingKey,framing);}catch(_){}}
    queueFraming();
   }else if(e.target.closest('[data-puzzle-reveal]'))queueFraming();
  });
