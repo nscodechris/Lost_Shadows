@@ -14,7 +14,7 @@ def markup():
     )
     puzzle=f'''<dialog id="puzzle-panel" class="rpg-dialog panel"><header class="rpg-dialog-heading"><h2>Two boxes</h2><button type="button" data-close-panel>×</button></header><div class="rpg-dialog-content"><section class="panel padded"><h2>Two boxes on the table</h2><p>Each lock has four number wheels. Use the clues you have discovered; a wrong code may awaken the room.</p><div class="mobile-only box-tabs"><button type="button" data-box-tab="rectangle">Rectangle</button><button type="button" data-box-tab="triangle">Triangle</button><button type="button" data-box-clues>Clues</button></div><div class="box-gallery">{box_cards}</div><div class="box-clue-section"><h3>Discovered puzzle clues</h3><p>Previously discovered clue</p></div></section></div></dialog>'''
     world=map_markup().replace("<h2>World map</h2>",'<h2>World map</h2><button type="button" class="mobile-only map-details-toggle" data-map-details>Journey</button>')
-    html=explore().replace('<div class="scene-exit-rail">','<button type="button" class="mobile-only mobile-frame-icon" data-mobile-framing>⛶</button><button type="button" class="mobile-only mobile-scene-info" data-open-panel="scene-info-panel">ⓘ</button><div class="scene-exit-rail">')
+    html=explore().replace('<div class="scene-exit-rail">','<button type="button" class="mobile-only mobile-scene-info" data-open-panel="scene-info-panel">ⓘ</button><div class="scene-exit-rail">')
     html=html.replace('class="world-scene"','class="world-scene"')
     html=html.replace('data-scene="forest"','data-scene="item_shop"')
     html=html.replace('<div class="scene-context">','<div class="scene-context" hidden>')
@@ -39,11 +39,13 @@ def main():
             stage=p.locator(".scene-art-plane").bounding_box()
             assert stage["height"]>=h*.70,(w,h,stage)
             hit(p.locator(".scene-exit-rail button"),w,h)
-            hit(p.locator(".mobile-frame-icon"),w,h)
-            p.locator(".mobile-frame-icon").click()
-            p.wait_for_timeout(120)
-            assert p.locator("body").get_attribute("data-scene-framing")=="original"
-            p.locator(".mobile-frame-icon").click()
+            initial="fill" if w>h else "original"
+            assert p.locator("body").get_attribute("data-scene-framing")==initial
+            for expected in ("original" if initial=="fill" else "fill",initial):
+                p.locator(".mobile-explore-dock [data-open-panel=mobile-menu-panel]").click()
+                p.locator("#mobile-menu-panel [data-mobile-framing]").click()
+                p.wait_for_timeout(120)
+                assert p.locator("body").get_attribute("data-scene-framing")==expected
             p.locator(".mobile-scene-info").click()
             assert p.locator("#scene-info-panel").is_visible()
             p.locator("#scene-info-panel [data-close-panel]").click()
@@ -89,6 +91,7 @@ def main():
             rect.locator("[aria-label='Increase digit 1']").click()
             rect.locator("[aria-label='Decrease digit 4']").click()
             assert rect.locator("input").input_value()=="1009"
+            rect.locator(".lock-keyboard").click()
             rect.locator("input").fill("12")
             p.locator("[data-box-tab=triangle]").click()
             assert not rect.is_visible() and tri.is_visible()
@@ -96,6 +99,7 @@ def main():
             p.locator("[data-box-clues]").click()
             assert p.locator(".box-clue-section").is_visible() and not p.locator(".box-gallery").is_visible()
             p.locator("[data-box-clues]").click()
+            tri.locator(".lock-keyboard").click()
             tri.locator("input").fill("4321")
             data=p.evaluate("Object.fromEntries(new FormData(document.getElementById('game-actions')))")
             assert data["triangle_code"]=="4321" and "rectangle_code" not in data,data

@@ -44,7 +44,7 @@ class MobileScreens412(TestCase):
         response = self.scene("crossing")
         for marker in ('data-map-details', 'data-inventory-tab="supplies"',
                        'data-inventory-tab="clues"', 'settings-audio-slot',
-                       'mobile-frame-icon', 'scene-info-panel'):
+                       'data-mobile-framing', 'scene-info-panel'):
             self.assertContains(response, marker)
         self.assertContains(response, reverse("account_delete"))
         self.assertContains(response, 'id="audio-toggle"', count=1)

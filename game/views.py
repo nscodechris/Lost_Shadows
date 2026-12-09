@@ -238,6 +238,7 @@ def game_action(request,pk):
         if any(not value or not value.isascii() or not value.replace('_','').isalnum() or len(value)>40 for value in values):
             messages.warning(request,'Select two objects first.');return redirect('play',pk=pk)
         action='puzzle:'+('use' if action=='puzzle_use' else 'combine')+':'+':'.join(values)
+    before_interaction=copy.deepcopy(state)
     try:
         with presentation.capture() as events:
             act(state,action,get_catalogue())
@@ -261,8 +262,9 @@ def game_action(request,pk):
             result=state.get('story_flags',{}).get('ttt',{}).get('result')
             events.append({'kind':'info','text':result or 'Your opponent considers the board.','actor':'','target':''})
         discoveries=reward_ui.discoveries(before,state,action)
-        if events or discoveries:
-            request.session[f'action_feedback:{pk}']={'revision':revision+1,'discoveries':discoveries,'events':events,'combat':before['phase']=='battle','encounter':state['phase']=='battle' and before['phase']!='battle'}
+        interaction=reward_ui.interaction_feedback(before_interaction,state,action,discoveries)
+        if events or discoveries or interaction:
+            request.session[f'action_feedback:{pk}']={'revision':revision+1,'discoveries':discoveries,'events':events,'combat':before['phase']=='battle','encounter':state['phase']=='battle' and before['phase']!='battle','interaction':interaction}
     return redirect('play',pk=pk)
 
 @login_required

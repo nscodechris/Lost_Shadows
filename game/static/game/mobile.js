@@ -129,17 +129,41 @@
    });
    all('[data-box-tab]',panel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.boxTab===shape)));
    q('[data-box-clues]',panel)?.setAttribute('aria-expanded','false');
-   const details=q('details',box);if(details)details.open=true;
+   const details=q('details',box);if(details){
+     details.open=true;
+     const summary=q('summary',details);
+     if(summary&&!summary.hasAttribute("data-closeup-bound")){
+       summary.dataset.closeupBound='';summary.setAttribute('aria-label','Enlarge lock illustration');
+       summary.addEventListener('click',e=>{
+         if(!isMobile())return;
+         e.preventDefault();const zoom=!details.hasAttribute('data-lock-closeup');
+         details.toggleAttribute('data-lock-closeup',zoom);
+         summary.setAttribute('aria-label',zoom?'Restore complete lock illustration':'Enlarge lock illustration');
+         window.LostShadowsExperience?.effect('select');
+       });
+     }
+   }
    const entry=q('.lock-entry',box), input=entry?.querySelector('input');
    if(input&&!q('.lock-wheels',entry)){
      const wheels=document.createElement('div');wheels.className='mobile-only lock-wheels';wheels.setAttribute('aria-label','Four number wheels');
      if(!input.value)input.value='0000';
+     entry.classList.add('interactive-lock');
+     const keyboard=document.createElement('button');keyboard.type='button';keyboard.className='mobile-only lock-keyboard';keyboard.textContent='Keyboard';keyboard.setAttribute('aria-expanded','false');
+     keyboard.addEventListener('click',()=>{const show=!entry.hasAttribute('data-keyboard-open');entry.toggleAttribute('data-keyboard-open',show);keyboard.setAttribute('aria-expanded',String(show));keyboard.textContent=show?'Use wheels':'Keyboard';if(show)input.focus();});
+     entry.prepend(keyboard);
+     const hint=document.createElement('p');hint.className='mobile-only lock-gesture-hint';hint.textContent='Swipe a wheel or tap its arrows.';entry.insertBefore(hint,entry.querySelector('button[form]'));
+
      const values=()=>/^[0-9]{4}$/.test(input.value)?input.value.split('').map(Number):[0,0,0,0];
      function paint(){const v=values();all('output',wheels).forEach((o,i)=>o.textContent=v[i]);}
      for(let i=0;i<4;i++){
        const wheel=document.createElement('div');wheel.className='lock-wheel';
        const output=document.createElement('output');output.setAttribute('aria-label',`Digit ${i+1}`);
-       function step(delta){const v=values();v[i]=(v[i]+delta+10)%10;input.value=v.join('');paint();}
+       function step(delta){const v=values();v[i]=((v[i]+delta)%10+10)%10;input.value=v.join('');paint();window.LostShadowsExperience?.effect('wheel');if(window.LostShadowsExperience?.motion()&&output.animate)output.animate([{transform:'translateY('+Math.sign(delta)*5+'px)',opacity:.65},{transform:'translateY(0)',opacity:1}],{duration:130});}
+       let start=null;
+       output.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;start={id:e.pointerId,y:e.clientY};output.setPointerCapture?.(e.pointerId);});
+       output.addEventListener('pointermove',e=>{if(!start||start.id!==e.pointerId)return;const delta=Math.trunc((start.y-e.clientY)/18);if(delta){step(delta);start.y-=delta*18;}});
+       const release=e=>{if(start?.id===e.pointerId)start=null;};
+       output.addEventListener('pointerup',release);output.addEventListener('pointercancel',release);output.addEventListener('lostpointercapture',release);
        for(const [delta,text] of [[1,'▲'],[-1,'▼']]){
          const b=document.createElement('button');b.type='button';b.textContent=text;
          b.setAttribute('aria-label',`${delta>0?'Increase':'Decrease'} digit ${i+1}`);

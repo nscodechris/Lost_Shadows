@@ -1,8 +1,8 @@
 /* Adventure interaction. Server validates every use and combination. */
 (() => {
  const key='lost-shadows:preferences:'+document.body.dataset.player;
- const defaults={feedback:true,turns:true,damage:true,animations:true,speed:'2500',art:'cinematic'};
- let prefs={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');for(const k of Object.keys(defaults)){if(typeof defaults[k]==='boolean'&&typeof saved[k]==='boolean')prefs[k]=saved[k];}if(['1000','2500','4000','manual'].includes(saved.speed))prefs.speed=saved.speed;if(['cinematic','original','immersive'].includes(saved.art))prefs.art=saved.art;}catch(_){}
+ const defaults={feedback:true,turns:true,damage:true,animations:true,motion:true,effects:true,ambience:true,soundLevel:'quiet',speed:'2500',art:'cinematic'};
+ let prefs={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');for(const k of Object.keys(defaults)){if(typeof defaults[k]==='boolean'&&typeof saved[k]==='boolean')prefs[k]=saved[k];}if(['1000','2500','4000','manual'].includes(saved.speed))prefs.speed=saved.speed;if(['cinematic','original','immersive'].includes(saved.art))prefs.art=saved.art;if(['quiet','normal','loud'].includes(saved.soundLevel))prefs.soundLevel=saved.soundLevel;}catch(_){}
  let selected='',label='',reveal=false;
  function sync(){
   document.body.dataset.battleArt=prefs.art;
@@ -12,6 +12,7 @@
   document.querySelectorAll('[data-pouch-item]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.pouchItem===selected)));
   document.querySelectorAll('[data-pouch-clear],[data-pouch-scene],[data-pouch-mobile-use]').forEach(e=>e.hidden=!selected);
   window.LostShadowsMobile?.selection(selected,label,reveal);
+  window.LostShadowsExperience?.sync();
   document.querySelectorAll('[data-puzzle-reveal]').forEach(e=>e.textContent=reveal?'Hide hotspots':'Show hotspots');
   document.querySelectorAll('.pouch-instruction').forEach(e=>e.textContent=selected?`${label}: ${e.closest('#inventory-panel')?'choose another item or Use selected item on scene.':'choose a room object or another pouch item.'}`:(e.closest('#inventory-panel')?'Select or drag one item onto another to combine. Use the info button to examine.':(mobile()?'Drag artwork to a hotspot or item. Swipe item names to browse.':'Drag an item onto the scene or another item. On touch, select then tap.')));
  }
@@ -62,7 +63,7 @@
   if(!drag.active){
    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
    if(blocked()){drag=null;return;}
-   drag.active=true;choose(drag.item);
+   drag.active=true;choose(drag.item);window.LostShadowsExperience?.effect("select");
    const ghost=document.createElement('div');ghost.className='pouch-drag-ghost';ghost.setAttribute('aria-hidden','true');
    const art=drag.item.querySelector('.pouch-art,.pouch-symbol');
    if(art)ghost.append(art.cloneNode(true));

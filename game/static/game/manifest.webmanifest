@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Lost Shadows Reborn",
+  "short_name": "Lost Shadows",
+  "start_url": "/adventures/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101722",
+  "theme_color": "#101722",
+  "icons": [
+    {
+      "src": "app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

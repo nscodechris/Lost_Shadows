@@ -12,6 +12,7 @@
 **/*.db
 **/*.mp3
 **/*.wav
+!game/static/game/sfx/*.wav
 **/*.flac
 **/*.pem
 **/*.key

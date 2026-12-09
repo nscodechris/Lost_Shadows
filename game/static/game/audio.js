@@ -21,7 +21,7 @@
   const range=document.createElement('input');range.type='range';range.min='0';range.max='1';range.step='.05';range.value=audio.volume;range.setAttribute('aria-label','Music volume');
   range.addEventListener('input',()=>{audio.volume=Number(range.value);save();});label.append(range);t.after(label);update();
  }
- window.LostShadowsAudio={bind,effect(){/* Remove synthesized bleeps; dedicated SFX can be added later. */},switchTrack(track,src,loop=true){
+ window.LostShadowsAudio={bind,effect(kind){window.LostShadowsExperience?.effect(kind);},switchTrack(track,src,loop=true){
   if(!track||!src)return;
   audio.loop=loop&&track!=='victory';
   if(track!==audio.dataset.track||src!==audio.getAttribute('src')){

@@ -656,3 +656,115 @@ body.rpg-page.mobile-game .world-scene .scene-top .scene-exit-rail button {flex:
 body.rpg-page.mobile-game .world-scene .scene-context:has(.chapter-trial):not(:has(.scene-conversation)) {inset:auto 0 0;padding:0 4px 4px}
 
 body.rpg-page.mobile-game .mobile-art-note {display:block!important;color:#c5cbd3;font-size:.73rem!important;margin:0}
+
+
+/* v4.1.3 — the scene is the app surface. Safe areas stay reserved for touch
+   controls. No permanent frame/zoom control is required to fill the display. */
+.game-ui-icon {width:19px;height:19px;flex:none;vertical-align:middle}
+body.rpg-page.mobile-game .container:has(.game-shell) {padding:max(0px,env(safe-area-inset-top,0px)) max(0px,env(safe-area-inset-right,0px)) max(0px,env(safe-area-inset-bottom,0px)) max(0px,env(safe-area-inset-left,0px))}
+body.rpg-page.mobile-game .game-shell {gap:0;grid-template-rows:minmax(0,1fr) 48px}
+body.rpg-page.mobile-game .game-shell:has(.battle-scene) {grid-template-rows:minmax(0,1fr)}
+body.rpg-page.mobile-game .scene.world-scene[data-scene],
+body.rpg-page.mobile-game .scene.battle-scene[data-scene] {border-radius:0;border:0;box-shadow:none}
+body.rpg-page.mobile-game .world-scene .scene-top .mobile-frame-icon {display:none!important}
+body.rpg-page.mobile-game .world-scene .scene-top {padding:2px 4px;gap:4px}
+body.rpg-page.mobile-game .world-scene .scene-top>span:first-child {margin:3px 0;font-size:.68rem}
+body.rpg-page.mobile-game .world-scene .scene-top .scene-exit-rail button,
+body.rpg-page.mobile-game .world-scene .scene-top .scene-dialogue-toggle,
+body.rpg-page.mobile-game .world-scene .scene-top .mobile-scene-info {box-shadow:none;background:#0b1520c9;border-color:#c5a36b66}
+body.rpg-page.mobile-game .mobile-explore-dock,
+body.rpg-page.mobile-game .battle-scene .battle-command-row {background:#0e1b29;border:0;border-top:1px solid #aa8b5855;border-radius:0;gap:2px;padding:1px 3px}
+body.rpg-page.mobile-game .mobile-explore-dock button {max-width:none;border-radius:6px}
+body.rpg-page.mobile-game .battle-command-row>button {font:600 .75rem/1.1 var(--sans);background:#192b3bcc;border-color:#aa8b504d;border-radius:6px;box-shadow:none}
+body.rpg-page.mobile-game .battle-command-row>button.gold {background:linear-gradient(180deg,#e1c38a,#b99456);color:#1b1710}
+body.rpg-page.mobile-game .battle-command-row>button .game-ui-icon {width:18px;height:18px}
+body.rpg-page.mobile-game .battle-command-row>button[aria-expanded=true] {background:#51432d;border-color:#dfbf84}
+body.rpg-page.mobile-game .battle-scene .enemy-hud .enemy-label strong {font-family:var(--sans);font-weight:650}
+body.rpg-page.mobile-game .scene-context .scene-conversation {border-radius:9px;box-shadow:0 6px 25px #0007}
+body.rpg-page.mobile-game .scene-context .conversation-options button {font:600 .82rem var(--sans);box-shadow:none}
+body.rpg-page.mobile-game .world-scene .scene-location-note {width:min(94%,690px)}
+/* Brief information belongs over the scene, not in an empty fullscreen page. */
+body.rpg-page.mobile-game dialog#scene-info-panel[open] {
+ width:min(92vw,560px);height:auto;max-height:calc(100dvh - 60px);inset:auto 0 54px;margin:0 auto;border-radius:10px;
+}
+body.rpg-page.mobile-game #scene-info-panel .rpg-dialog-content {padding:8px 12px 12px;max-height:46dvh}
+body.rpg-page.mobile-game #scene-info-panel .rpg-dialog-content p {margin:0 0 5px}
+body.rpg-page.mobile-game #scene-info-panel::backdrop {background:#020a1455;backdrop-filter:none}
+body.rpg-page.mobile-game .mobile-menu-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}
+body.rpg-page.mobile-game .mobile-menu-section {min-width:0;background:#111f2e;border-radius:8px;padding:6px}
+body.rpg-page.mobile-game .mobile-menu-section h3 {font:600 .73rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#cfb47d;margin:0 0 4px}
+body.rpg-page.mobile-game .mobile-menu-tiles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.rpg-page.mobile-game .mobile-menu-tiles>button,
+body.rpg-page.mobile-game .mobile-menu-tiles>a {min-height:44px;min-width:0;padding:5px 7px;justify-content:flex-start;background:#1a2c3e;border:1px solid #c5a36b44;border-radius:6px;box-shadow:none;font:600 .79rem/1.15 var(--sans);white-space:normal;text-align:left}
+body.rpg-page.mobile-game .mobile-menu-tiles>button .game-ui-icon,
+body.rpg-page.mobile-game .mobile-menu-tiles>a .game-ui-icon {color:#dfc184}
+body.rpg-page.mobile-game .mobile-menu-status {padding:7px 10px}
+body.rpg-page.mobile-game .mobile-audio-slot:not(:empty) {padding:4px 8px;background:#111f2e;border-radius:6px}
+body.rpg-page.mobile-game .mobile-menu-grid .volume-control input {min-height:44px}
+body.rpg-page.mobile-game .rpg-dialog .rpg-dialog-heading {border-bottom:1px solid #b89a5f55}
+body.rpg-page.mobile-game .rpg-dialog-heading button {box-shadow:none}
+body.rpg-page.mobile-game .rpg-dialog .rpg-dialog-content .hero-selector>button {box-shadow:none;border-radius:8px}
+body.rpg-page.mobile-game .rpg-dialog .rpg-dialog-content .hero-selector>button img {object-fit:cover}
+body.rpg-page.mobile-game .inventory-card summary {background:#172a3c;border-radius:6px}
+body.rpg-page.mobile-game .adventure-settings fieldset {border-color:#b89a5f44}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry.interactive-lock {grid-template-columns:minmax(0,1fr) auto;gap:3px}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry.interactive-lock .lock-code-label,
+body.rpg-page.mobile-game #puzzle-panel .lock-entry.interactive-lock label:has(input) {
+ grid-column:1/-1;display:none;
+}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry.interactive-lock[data-keyboard-open] label:has(input) {display:flex;align-items:center;gap:4px}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry.interactive-lock .lock-keyboard {display:inline-flex!important;grid-column:2;grid-row:1;min-height:44px;padding:2px 8px;box-shadow:none}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry .lock-wheels {grid-column:1/-1;gap:4px}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry .lock-gesture-hint {display:block!important;grid-column:1;grid-row:1;align-self:center;font-size:.68rem!important;color:#c5b68f;margin:0}
+body.rpg-page.mobile-game #puzzle-panel .lock-wheel {background:linear-gradient(90deg,#4b371f,#a07e49 20%,#c4a66d 50%,#795b32 82%,#4b371f);border:1px solid #c3a36a;border-radius:8px;padding:2px}
+body.rpg-page.mobile-game #puzzle-panel .lock-wheel output {display:grid;place-items:center;min-height:44px;background:linear-gradient(180deg,#5b452d,#d0b77e 38%,#e0c58c 50%,#99763e 95%);color:#23180d;font:700 1.65rem var(--serif);touch-action:none;user-select:none;cursor:ns-resize}
+body.rpg-page.mobile-game #puzzle-panel .lock-wheel button {background:#142536cc;border-color:#c5a36b55;box-shadow:none}
+body.rpg-page.mobile-game #puzzle-panel .lock-entry>button[form] {grid-column:1/-1;min-height:44px;box-shadow:none}
+body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box details[open] {gap:6px}
+body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box summary>img {max-height: min(61dvh,390px);object-fit:contain}
+body.rpg-page.mobile-game #puzzle-panel .rpg-dialog-content>.padded>p {font-size:.68rem;margin:0 0 3px}
+body.rpg-page.mobile-game #puzzle-panel .box-tabs {margin-bottom:2px}
+body.rpg-page.mobile-game #puzzle-panel .box-tabs button {box-shadow:none}
+@media (orientation:landscape) and (max-height:430px) {
+ body.rpg-page.mobile-game #puzzle-panel .rpg-dialog-heading {min-height:44px}
+ body.rpg-page.mobile-game #puzzle-panel .rpg-dialog-content {padding:3px 6px}
+ body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box {padding:0}
+ body.rpg-page.mobile-game #puzzle-panel .lock-wheel {gap:0;padding:0}
+ body.rpg-page.mobile-game #puzzle-panel .lock-wheel output {min-height:44px}
+ body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box summary>img {max-height:calc(100dvh - 148px)}
+}
+@media (orientation:portrait) {
+ body.rpg-page.mobile-game .mobile-menu-grid {grid-template-columns:minmax(0,1fr)}
+ body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box summary>img {max-height:31dvh}
+}
+.interaction-success>span {animation:ls-confirm-pulse .65s ease-out}
+.interaction-neutral>span {animation:ls-neutral-pulse .48s ease-out}
+.confirmed-item-snap {position:fixed;z-index:2147483640;width:58px;height:58px;object-fit:contain;pointer-events:none;animation:ls-item-snap .65s ease-out both}
+@keyframes ls-confirm-pulse {0%{box-shadow:0 0 0 0 #f7d78e}70%{box-shadow:0 0 0 18px #f7d78e00}100%{box-shadow:none}}
+@keyframes ls-neutral-pulse {0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes ls-item-snap {0%{transform:translate(-50%,-90%) scale(1.1);opacity:.95}65%{transform:translate(-50%,-50%) scale(.7);opacity:.85}100%{transform:translate(-50%,-50%) scale(.55);opacity:0}}
+@media(prefers-reduced-motion:reduce) {.interaction-success>span,.interaction-neutral>span,.confirmed-item-snap {animation:none!important}}
+
+.reward-flight {position:fixed;z-index:2147483640;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 8px #0008)}
+@media (orientation:landscape) and (min-width:560px) {
+ body.rpg-page.mobile-game .map-dialog:has([data-map-details]):not([data-map-details-open]) .rpg-dialog-heading {
+  inset:0;height:100%;display:block;padding:0;
+ }
+ body.rpg-page.mobile-game .map-dialog:has([data-map-details]):not([data-map-details-open]) .rpg-dialog-heading h2 {
+  position:absolute;top:4px;left:4px;margin:0;
+ }
+ body.rpg-page.mobile-game .map-dialog:has([data-map-details]):not([data-map-details-open]) .rpg-dialog-heading [data-close-panel] {
+  position:absolute;right:4px;top:4px;
+ }
+ body.rpg-page.mobile-game .map-dialog:has([data-map-details]):not([data-map-details-open]) .rpg-dialog-heading [data-map-details] {
+  position:absolute;left:4px;bottom:28px;
+ }
+}
+body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box details>summary {overflow:hidden;position:relative;cursor:zoom-in}
+body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box details[data-lock-closeup]>summary {cursor:zoom-out}
+body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box details[data-lock-closeup]>summary img {transform:scale(1.7);transform-origin:50% 65%}
+
+.rune-icon {width:23px;height:23px;display:block}
+body.rpg-page.mobile-game .scene-art-plane .rune-point>span {width:31px;height:31px;border-radius:6px;background:linear-gradient(145deg,#8b7146d9,#182634eb);color:#ffe3a3}
+body.rpg-page.mobile-game .scene-art-plane .rune-point small {display:none}
+body.rpg-page.mobile-game.show-puzzle-hotspots .scene-art-plane .rune-point small {display:none}

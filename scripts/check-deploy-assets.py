@@ -24,7 +24,24 @@ for name in sorted(required):
 coverage = root / "docs/battle-art-coverage.csv"
 if not coverage.is_file():
     missing.append("docs/battle-art-coverage.csv")
+# Only these deliberately bundled local effects are allowed in the image.
+# Private music remains external; do not broaden the Docker exclusions.
+sound_names = ("select", "wheel", "pickup", "mechanism", "no-change", "door",
+               "footsteps", "attack", "magic", "chest", "ambient-wind",
+               "ambient-forest", "ambient-room", "ambient-fire", "ambient-cave")
+for name in sound_names:
+    path = assets / "sfx" / (name + ".wav")
+    if not path.is_file():
+        missing.append(str(path.relative_to(assets)))
+        continue
+    with path.open("rb") as stream:
+        header = stream.read(12)
+    if len(header) != 12 or header[:4] != b"RIFF" or header[8:12] != b"WAVE":
+        missing.append(str(path.relative_to(assets)) + " (invalid WAV / LFS pointer)")
+for name in ("manifest.webmanifest", "app-icon-192.png", "app-icon-512.png"):
+    if not (assets / name).is_file():
+        missing.append(name)
 if missing:
     print("Missing or invalid production assets:", *missing, sep="\n", file=sys.stderr)
     sys.exit(1)
-print(f"PASS: {len(required)} required WebP assets and coverage CSV present")
+print(f"PASS: {len(required)} required WebP assets, coverage CSV, {len(sound_names)} WAV effects and web-app assets present")

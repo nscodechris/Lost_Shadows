@@ -68,3 +68,49 @@ def clue_cards(state):
         title,source=CLUE_META.get(k,(k.replace('_',' ').title(),'Adventure journal'))
         cards.append(dict(title=title,source=source,text=text))
     return cards
+
+
+def interaction_feedback(before, after, action, discoveries=()):
+    """Describe only a committed action. Never disclose hidden puzzle answers.
+
+    State changes, not English message matching, determine whether a mechanism
+    reacted. Repeated or ineffective attempts have neutral feedback.
+    """
+    from engine.world import current_scene
+
+    old_scene, new_scene = current_scene(before), current_scene(after)
+    moved = old_scene != new_scene
+    puzzle_action = action.startswith(("puzzle:use:", "puzzle:combine:", "puzzle:operate:"))
+    lock_action = action.startswith(("rectangle:", "triangle:"))
+    fields = ("puzzle_data", "inventory", "story_flags", "gil")
+    changed = moved or any(before.get(k) != after.get(k) for k in fields)
+    target = ""
+    if action.startswith(("puzzle:use:", "puzzle:inspect:", "puzzle:operate:")):
+        target = action.rsplit(":", 1)[-1]
+    if lock_action:
+        shape = action.split(":", 1)[0]
+        opened = bool(after.get("story_flags", {}).get(shape + "_opened")) and not before.get("story_flags", {}).get(shape + "_opened")
+        kind = "mechanism" if opened else "no-change"
+    elif action.startswith("chapter1:rune:"):
+        old_flags, new_flags = before.get("story_flags", {}), after.get("story_flags", {})
+        sequence = old_scene + "_sequence"
+        complete_flag = {"tree_door":"root_trial", "snow_pass":"snow_cache",
+                         "forest_gate":"winter_gate", "forest_depths":"moonwell"}.get(old_scene)
+        awakened = (new_flags.get(sequence, 0) > old_flags.get(sequence, 0)
+                    or bool(complete_flag and new_flags.get(complete_flag) and not old_flags.get(complete_flag)))
+        kind = "mechanism" if awakened else "no-change"
+        target = "rune:" + action.rsplit(":", 1)[-1]
+    elif puzzle_action:
+        kind = ("combine" if action.startswith("puzzle:combine:") else "mechanism") if changed else "no-change"
+    elif action == "open_chest":
+        kind = "chest"
+    elif discoveries:
+        kind = "pickup"
+    elif moved:
+        kind = "travel"
+    elif action.startswith("puzzle:inspect:"):
+        kind = "inspect"
+    else:
+        return None
+    return {"kind": kind, "target": target, "moved": moved,
+            "pickup": bool(discoveries), "scene": new_scene}

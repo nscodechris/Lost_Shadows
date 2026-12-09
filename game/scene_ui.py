@@ -57,7 +57,7 @@ def context(scene, phase, choices, puzzle, shop=False):
         xy=POINTS.get(scene,{}).get(action)
         if xy:
             exit=(action in EXITS and label.lower().startswith(('leave','return','back','decline'))) or action=='snow:escape' or action=='wake_up'
-            points.append(dict(action=action,label=label,x=xy[0],y=xy[1],exit=exit,chapter=action.startswith('chapter1:')))
+            points.append(dict(action=action,label=label,x=xy[0],y=xy[1],exit=exit,chapter=action.startswith('chapter1:'),rune=action.rsplit(':',1)[-1] if action.startswith('chapter1:rune:') else ''))
         elif not action.startswith('puzzle:inspect:') or not any(action=='puzzle:inspect:'+p['key'] for p in puzzle['hotspots']):
             remaining.append((action,label))
     if shop and scene in SHOP_POINTS:

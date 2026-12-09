@@ -8,9 +8,9 @@
  // usable; Full painting reveals the exact original object position.
  const framingKey='lost-shadows:scene-framing:'+document.body.dataset.player;
  let framing='';try{const saved=localStorage.getItem(framingKey);if(['fill','original'].includes(saved))framing=saved;}catch(_){}
- const mobileKey=framingKey+':mobile';
- let mobileFraming='';try{const saved=localStorage.getItem(mobileKey);if(['fill','original'].includes(saved))mobileFraming=saved;}catch(_){}
- const mobileMode=()=>mobileFraming||(['crossing','town','forest','mountains','snow','castle_approach','item_shop','weapon_shop','materia_shop','inn','reception'].includes(document.querySelector('.world-scene')?.dataset.scene)?'fill':'original');
+ // Mobile fill is automatic; inspecting the complete composition is temporary.
+ let mobileFraming='';
+ const mobileMode=()=>mobileFraming||(matchMedia('(orientation:landscape)').matches?'fill':'original');
  const original=()=>document.body.classList.contains('mobile-game')?mobileMode()==='original':framing==='original'||(!framing&&innerWidth<=650);
  let resizeObserver, battleObserver, frameRequest=0;
  function fitBattle(){
@@ -33,7 +33,7 @@
   if(mode)document.body.dataset.sceneFraming=mode;else delete document.body.dataset.sceneFraming;
   document.querySelectorAll('[data-scene-framing-toggle]').forEach(button=>{
    button.textContent=original()?'Fill scene':'Full painting';button.setAttribute('aria-pressed',String(original()));
-   document.querySelectorAll('[data-mobile-framing]').forEach(mobile=>{if(!mobile.classList.contains('mobile-frame-icon'))mobile.textContent=button.textContent;else{mobile.title=button.textContent;mobile.setAttribute('aria-label',button.textContent);}mobile.setAttribute('aria-pressed',String(original()));});
+   document.querySelectorAll('[data-mobile-framing]').forEach(mobile=>{if(!mobile.classList.contains('mobile-frame-icon'))mobile.textContent=original()?'Fill display':'Inspect complete painting';else{mobile.title=button.textContent;mobile.setAttribute('aria-label',button.textContent);}mobile.setAttribute('aria-pressed',String(original()));});
   });
   const plane=document.querySelector('.scene-art-plane'),map=plane?.querySelector('.puzzle-map');
   if(!map)return;
@@ -89,7 +89,7 @@
  if(window.MutationObserver)new MutationObserver(queueFraming).observe(document.body,{attributes:true,attributeFilter:['data-battle-art']});
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-scene-framing-toggle]')){
-   if(document.body.classList.contains('mobile-game')){mobileFraming=original()?'fill':'original';try{localStorage.setItem(mobileKey,mobileFraming);}catch(_){}}
+   if(document.body.classList.contains('mobile-game')){mobileFraming=original()?'fill':'original';}
    else{framing=original()?'fill':'original';try{localStorage.setItem(framingKey,framing);}catch(_){}}
    queueFraming();
   }else if(e.target.closest('[data-puzzle-reveal]'))queueFraming();
@@ -122,7 +122,7 @@
   const action=String(data.get('action')||'');
   const openSheet=button.dataset.returnPanel||button.closest('dialog[open]')?.id;
   const fromMap=button.closest('.world-map');
-  if(action==='open_chest'||action.startsWith('buy'))window.LostShadowsAudio?.effect(action);
+  const interaction=window.LostShadowsExperience?.capture(document.querySelector('main.container'),action);
   try {
    const response=await fetch(url.href,{method:'POST',body:data,credentials:'same-origin',redirect:'follow'});
    // A failed POST may have committed; never retry the action automatically.
@@ -146,6 +146,8 @@
    }
    const scroll=window.scrollY;
    const sceneChanged=main.querySelector('[data-scene]')?.dataset.scene!==next.querySelector('[data-scene]')?.dataset.scene;
+   await window.LostShadowsExperience?.beforeTransition(main,feedback,interaction);
+   if(sceneChanged)mobileFraming='';
    main.replaceWith(next);document.title=doc.title;bindFraming();
    window.scrollTo({top:0,left:0,behavior:'instant'});
    if(response.url!==location.href)history.replaceState(null,'',response.url);
@@ -162,6 +164,7 @@
     }
     if(openSheet==='inventory-panel'&&action.startsWith('use:')){const result=next.querySelector('.discovery-feedback');if(result&&!notice){const feedback=result.cloneNode(true);sheet.querySelector('.rpg-dialog-content')?.prepend(feedback);}const item=action.split(':')[2];[...sheet.querySelectorAll('[data-item]')].find(d=>d.dataset.item===item)?.setAttribute('open','');}}
    else if(fromMap){const heading=next.querySelector('.scene-top');heading?.setAttribute('tabindex','-1');heading?.focus();}
+   window.LostShadowsExperience?.confirmed(next,feedback,interaction);
    await window.LostShadowsPresentation?.afterSwap(next,feedback,action);
   } catch(err) {
    uncertain=true;
