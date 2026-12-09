@@ -101,7 +101,9 @@ if docker image inspect "$image" >/dev/null 2>&1; then
 fi
 docker build --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" -t "$image" .
 docker run --rm --network none "$image" python manage.py check
-docker run --rm --network none "$image" python manage.py test game engine --verbosity 1
+docker run --rm --network none \
+  -v "$ROOT/shared/music:/app/private_assets/music:ro" \
+  "$image" python manage.py test game engine --verbosity 1
 docker run --rm --network none -v "$SOURCE:/src:ro" -w /src node:22-bookworm-slim node scripts/test_presentation.js
 docker run --rm --network none -v "$SOURCE:/src:ro" -w /src node:22-bookworm-slim node scripts/test_audio402.js
 # Exercise real production settings on a disposable container database.
