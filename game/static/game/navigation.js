@@ -10,7 +10,7 @@
  let framing='';try{const saved=localStorage.getItem(framingKey);if(['fill','original'].includes(saved))framing=saved;}catch(_){}
  const mobileKey=framingKey+':mobile';
  let mobileFraming='';try{const saved=localStorage.getItem(mobileKey);if(['fill','original'].includes(saved))mobileFraming=saved;}catch(_){}
- const mobileMode=()=>mobileFraming||(['crossing','town','forest','mountains','snow','castle_approach'].includes(document.querySelector('.world-scene')?.dataset.scene)?'fill':'original');
+ const mobileMode=()=>mobileFraming||(['crossing','town','forest','mountains','snow','castle_approach','item_shop','weapon_shop','materia_shop','inn','reception'].includes(document.querySelector('.world-scene')?.dataset.scene)?'fill':'original');
  const original=()=>document.body.classList.contains('mobile-game')?mobileMode()==='original':framing==='original'||(!framing&&innerWidth<=650);
  let resizeObserver, battleObserver, frameRequest=0;
  function fitBattle(){
@@ -33,7 +33,7 @@
   if(mode)document.body.dataset.sceneFraming=mode;else delete document.body.dataset.sceneFraming;
   document.querySelectorAll('[data-scene-framing-toggle]').forEach(button=>{
    button.textContent=original()?'Fill scene':'Full painting';button.setAttribute('aria-pressed',String(original()));
-   const mobile=document.querySelector('[data-mobile-framing]');if(mobile){mobile.textContent=button.textContent;mobile.setAttribute('aria-pressed',String(original()));}
+   document.querySelectorAll('[data-mobile-framing]').forEach(mobile=>{if(!mobile.classList.contains('mobile-frame-icon'))mobile.textContent=button.textContent;else{mobile.title=button.textContent;mobile.setAttribute('aria-label',button.textContent);}mobile.setAttribute('aria-pressed',String(original()));});
   });
   const plane=document.querySelector('.scene-art-plane'),map=plane?.querySelector('.puzzle-map');
   if(!map)return;
@@ -42,6 +42,7 @@
   const p=plane.getBoundingClientRect(),m=map.getBoundingClientRect();
   if(!m.width||!m.height)return;
   const mobile=document.body.classList.contains('mobile-game'), placed=[];
+  const controls=mobile?[...plane.closest('.world-scene').querySelectorAll('.scene-top button')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect()):[];
   map.querySelectorAll('.puzzle-hotspot').forEach(button=>{
    const x=parseFloat(button.style.getPropertyValue('--x')), y=parseFloat(button.style.getPropertyValue('--y'));
    if(!Number.isFinite(x)||!Number.isFinite(y))return;
@@ -58,7 +59,7 @@
     const bounds=original()?{left:Math.max(p.left,m.left),right:Math.min(p.right,m.right),top:Math.max(p.top,m.top),bottom:Math.min(p.bottom,m.bottom)}:p;
     const clampX=x=>clamp(x,bounds.left+22,bounds.right-22),clampY=y=>clamp(y,bounds.top+22,bounds.bottom-22);
     vx=clampX(bx);vy=clampY(by);
-    const free=(x,y)=>placed.every(a=>Math.abs(a.x-x)>=44||Math.abs(a.y-y)>=44);
+    const free=(x,y)=>placed.every(a=>Math.abs(a.x-x)>=44||Math.abs(a.y-y)>=44)&&controls.every(a=>x+22<=a.left||x-22>=a.right||y+22<=a.top||y-22>=a.bottom);
     if(!free(vx,vy)){
      const candidates=[];
      for(const distance of [24,36,48,60])for(let k=0;k<8;k++){const angle=k*Math.PI/4;const x=clampX(bx+Math.cos(angle)*distance),y=clampY(by+Math.sin(angle)*distance);if(free(x,y))candidates.push({x,y,d:Math.hypot(x-bx,y-by)});}
@@ -151,7 +152,7 @@
    window.LostShadowsAudio?.bind();window.LostShadowsCharacters?.();window.LostShadowsPreferences?.clear();window.LostShadowsMobile?.sync();queueFraming();
 
    const sheet=openSheet&&document.getElementById(openSheet);
-   if(sheet&&openSheet!=='map-panel'&&!(openSheet==='puzzle-panel'&&next.querySelector('.battle-stage'))&&typeof sheet.showModal==='function'){sheet.showModal();const notice=next.querySelector('.notice');if(notice)sheet.querySelector('.rpg-dialog-content, .sheet-header')?.prepend(notice);if(openSheet==='inventory-panel'&&action.startsWith('puzzle:combine:')){
+   if(sheet&&openSheet!=='map-panel'&&!(openSheet==='puzzle-panel'&&next.querySelector('.battle-stage'))&&typeof sheet.showModal==='function'){sheet.showModal();window.LostShadowsMobile?.panelState(sheet,action);const notice=next.querySelector('.notice');if(notice)sheet.querySelector('.rpg-dialog-content, .sheet-header')?.prepend(notice);if(openSheet==='inventory-panel'&&action.startsWith('puzzle:combine:')){
      const reward=next.querySelector('.discovery-reward');const content=sheet.querySelector('.rpg-dialog-content');
      if(reward){reward.classList.add('inventory-discovery');content?.prepend(reward);}
      else if(!notice&&feedback?.events?.length){const status=document.createElement('p');status.className='notice';status.setAttribute('role','status');status.textContent=feedback.events.at(-1).text;content?.prepend(status);}

@@ -89,6 +89,11 @@
  },{capture:true,passive:false});
  document.addEventListener('pointerup',e=>finishDrag(e),true);
  document.addEventListener('pointercancel',e=>finishDrag(e,true),true);
+ function interruptDrag(){if(drag)finishDrag({pointerId:drag.id},true);}
+ window.addEventListener('pagehide',interruptDrag);
+ window.addEventListener('blur',interruptDrag);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptDrag();});
+
  document.body.addEventListener('lostpointercapture',e=>{if(e.target===document.body&&drag?.id===e.pointerId)finishDrag(e,true);});
  document.addEventListener('click',e=>{
   if(performance.now()<suppressUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressUntil=0;}

@@ -22,7 +22,7 @@
    const toggle=q('#audio-toggle'),slot=q('.mobile-audio-slot'),meta=q('.rpg-toolbar .meta');
    if(!toggle||!slot||!meta)return;
    const volume=toggle.parentElement.querySelector('.volume-control');
-   const dest=isMobile()?slot:meta;
+   const dest=isMobile()?(q('#settings-panel[open] .settings-audio-slot')||slot):meta;
    if(toggle.parentElement!==dest){dest.append(toggle);if(volume)dest.append(volume);}
  }
  function closeHints(){q('.mobile-hotspot-list')?.remove();}
@@ -60,6 +60,11 @@
    const active=mq.matches&&document.body.classList.contains('rpg-page')&&!!q('.game-shell');
    document.body.classList.toggle('mobile-game',active);
    closeCombat();pouch(false);moveAudio();selection(selected,label,reveal);
+   if(active){
+     all('dialog[open]').forEach(panel=>panelState(panel));
+     all('#puzzle-panel:not([open]) .lock-entry input').forEach(i=>{if(!i.disabled){i.disabled=true;i.dataset.mobileLockDisabled='';}});
+   }
+   else all('#puzzle-panel .lock-entry input[data-mobile-lock-disabled]').forEach(i=>{i.disabled=false;delete i.dataset.mobileLockDisabled;});
  }
  function unavailable(){
    return q('#game-actions[aria-busy="true"]')||window.LostShadowsPresentation?.isPlaying();
@@ -103,6 +108,81 @@
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCombat();pouch(false);}});
  if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);
- window.LostShadowsMobile={sync,selection,pouch};
+ 
+ function inventoryView(panel,view){
+   if(!panel?.querySelector('[data-inventory-tab]'))return;
+   panel.dataset.inventoryView=view;
+   all('[data-inventory-tab]',panel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inventoryTab===view)));
+ }
+ function boxView(panel,shape){
+   if(!panel?.querySelector('[data-box-tab]'))return;
+   const box=all('[data-box-shape]',panel).find(b=>b.dataset.boxShape===shape);
+   if(!box)return;
+   panel.dataset.boxView=shape;delete panel.dataset.boxCluesOpen;
+   all('[data-box-shape]',panel).forEach(b=>{
+     b.toggleAttribute('data-box-active',b===box);
+     const input=q('.lock-entry input',b);
+     if(input){
+       if(b!==box&&!input.disabled){input.disabled=true;input.dataset.mobileLockDisabled='';}
+       if(b===box&&input.hasAttribute('data-mobile-lock-disabled')){input.disabled=false;delete input.dataset.mobileLockDisabled;}
+     }
+   });
+   all('[data-box-tab]',panel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.boxTab===shape)));
+   q('[data-box-clues]',panel)?.setAttribute('aria-expanded','false');
+   const details=q('details',box);if(details)details.open=true;
+   const entry=q('.lock-entry',box), input=entry?.querySelector('input');
+   if(input&&!q('.lock-wheels',entry)){
+     const wheels=document.createElement('div');wheels.className='mobile-only lock-wheels';wheels.setAttribute('aria-label','Four number wheels');
+     if(!input.value)input.value='0000';
+     const values=()=>/^[0-9]{4}$/.test(input.value)?input.value.split('').map(Number):[0,0,0,0];
+     function paint(){const v=values();all('output',wheels).forEach((o,i)=>o.textContent=v[i]);}
+     for(let i=0;i<4;i++){
+       const wheel=document.createElement('div');wheel.className='lock-wheel';
+       const output=document.createElement('output');output.setAttribute('aria-label',`Digit ${i+1}`);
+       function step(delta){const v=values();v[i]=(v[i]+delta+10)%10;input.value=v.join('');paint();}
+       for(const [delta,text] of [[1,'▲'],[-1,'▼']]){
+         const b=document.createElement('button');b.type='button';b.textContent=text;
+         b.setAttribute('aria-label',`${delta>0?'Increase':'Decrease'} digit ${i+1}`);
+         b.addEventListener('click',()=>step(delta));wheel.append(b);
+         if(delta>0)wheel.append(output);
+       }
+       wheels.append(wheel);
+     }
+     input.addEventListener('input',paint);entry.insertBefore(wheels,entry.querySelector('button[form]'));paint();
+   }
+ }
+ function panelState(panel,action=''){
+   if(!isMobile()||!panel)return;
+   if(panel.id==='inventory-panel')inventoryView(panel,action.startsWith('puzzle:combine:')?'clues':panel.dataset.inventoryView||'supplies');
+   if(panel.id==='puzzle-panel'){
+     const shape=action==='rectangle_code'?'rectangle':action==='triangle_code'?'triangle':panel.dataset.boxView||q('[data-box-tab]',panel)?.dataset.boxTab;
+     if(shape)boxView(panel,shape);
+   }
+   if(panel.id==='map-panel'&&q('[data-map-details]',panel)){
+     delete panel.dataset.mapDetailsOpen;
+     q('[data-map-details]',panel).setAttribute('aria-expanded','false');
+     q('[data-map-details]',panel).textContent='Journey';
+   }
+   moveAudio();
+ }
+ document.addEventListener('click',e=>{
+   if(!isMobile())return;
+   const open=e.target.closest('[data-open-panel]');
+   if(open){const panel=document.getElementById(open.dataset.openPanel);if(panel?.open)panelState(panel);}
+   const tab=e.target.closest('[data-inventory-tab]');
+   if(tab)inventoryView(tab.closest('dialog'),tab.dataset.inventoryTab);
+   const box=e.target.closest('[data-box-tab]');
+   if(box)boxView(box.closest('dialog'),box.dataset.boxTab);
+   const clues=e.target.closest('[data-box-clues]');
+   if(clues){const panel=clues.closest('dialog');const next=!panel.hasAttribute('data-box-clues-open');panel.toggleAttribute('data-box-clues-open',next);clues.setAttribute('aria-expanded',String(next));}
+   const map=e.target.closest('[data-map-details]');
+   if(map){const panel=map.closest('dialog');const next=!panel.hasAttribute('data-map-details-open');panel.toggleAttribute('data-map-details-open',next);map.setAttribute('aria-expanded',String(next));map.textContent=next?'Show map':'Journey';}
+ });
+ document.addEventListener('close',e=>{
+   if(e.target.id==='settings-panel')moveAudio();
+   if(isMobile()&&e.target.id==='puzzle-panel')all('.lock-entry input',e.target).forEach(i=>{if(!i.disabled){i.disabled=true;i.dataset.mobileLockDisabled='';}});
+ },true);
+ window.LostShadowsMobile={sync,selection,pouch,panelState};
+
  sync();
 })();
