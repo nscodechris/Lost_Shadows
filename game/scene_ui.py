@@ -47,7 +47,12 @@ POINTS['castle_approach']['chapter1:finish']=(50,76)
 SHOP_POINTS={'item_shop':(70,43),'weapon_shop':(25,44),'materia_shop':(37,43)}
 EXITS={'back_town','crossing','go:inn','go:alley','go:round_room','leave_chest'}
 EXITS.update({'chapter1:cave','chapter1:forest','chapter1:gate','chapter1:depths'})
-DIALOGUE_SCENES={'green_hat','wall','wall_offer','reception','umbrella'}
+from engine.story421 import NPCS
+DIALOGUE_SCENES={'green_hat','wall','wall_offer','reception','umbrella',*NPCS}
+POINTS['mountains']['story:visit:mountain_refuge']=(17,40)
+POINTS['snow_pass']['story:visit:snow_shelter']=(24,32)
+POINTS['forest_depths']['story:visit:forest_keeper']=(80,32)
+POINTS['dark_alley']['story:visit:castle_passage']=(63,44)
 def context(scene, phase, choices, puzzle, shop=False):
     if phase not in ('town','explore'): return [], list(choices)
     # Legal exit actions get their own protected rail; decline stays a response.
@@ -59,6 +64,7 @@ def context(scene, phase, choices, puzzle, shop=False):
             x,y=POINTS.get(scene,{}).get(action,(50,93))
             points.append(dict(action=action,label=label,x=x,y=y,exit=True,chapter=action.startswith('chapter1:')))
             continue
+        if action.startswith("puzzle:inspect:") and any(action=="puzzle:inspect:"+p["key"] for p in puzzle["hotspots"]):continue
         if scene in DIALOGUE_SCENES:
             remaining.append((action,label))
             continue

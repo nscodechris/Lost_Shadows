@@ -53,4 +53,4 @@ class RewardUI313Tests(unittest.TestCase):
         pts,rest=scene_ui.context('item_shop','town',world.options(self.before),puzzles.context(self.before,'item_shop'),True)
         self.assertTrue(any(x.get('panel')=='catalogue-panel' for x in pts))
         self.assertTrue(any(x.get('action')=='back_town' for x in pts))
-        self.assertEqual(rest,[])
+        self.assertEqual(rest,[("story:talk:supplies","Ask Lisa about supplies")])

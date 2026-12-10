@@ -1,4 +1,5 @@
 """Chapter I continuation. Original combat calculations remain in rules.py."""
+from .story421 import route_required, physical_trial
 SCENES={
  'tree_door':('Mountain · Root shrine','mountain','cave','Three ancient carvings surround a root-covered altar.'),
  'lion_door':('Mountain · Lion sanctuary','mountain','cave','An iron guardian watches the sanctuary.'),
@@ -36,15 +37,16 @@ def migrate(s):
 def options(s,scene):
     f=flags(s)
     if scene=='tree_door':
-        return ([('chapter1:inspect','Read the root shrine')]+[('chapter1:rune:'+k,k.title()) for k in ('leaf','root','rain')] if not f.get('root_trial') else [])+[('chapter1:cave','Return to the chamber'),('crossing','Return to the Crossing')]
+        return ([('chapter1:inspect','Read the root shrine')]+[('chapter1:rune:'+k,k.title()) for k in ('leaf','root','rain')] if not f.get('root_trial') and not physical_trial(s,scene) else [])+[('chapter1:cave','Return to the chamber'),('crossing','Return to the Crossing')]
     if scene=='lion_door':
         return ([] if f.get('lion_trial') else [('chapter1:boss','Challenge the Lion Sentinel')])+[('chapter1:cave','Return to the chamber'),('crossing','Return to the Crossing')]
     if scene=='snow_pass':
         return ([('chapter1:inspect','Read the frozen chest engraving')]+[('chapter1:rune:'+k,k.title()) for k in ('chest','lantern','bridge')] if not f.get('snow_cache') else [])+([] if f.get('snow_trial') else [('chapter1:boss','Cross the bridge · Frost Wyrm')])+[('crossing','Return to the Crossing')]
     if scene=='forest_gate':
+        if physical_trial(s,scene) and not f.get('winter_gate'):return [('chapter1:forest','Return to the forest entrance')]
         return ([('chapter1:inspect','Read the winter stones')]+[('chapter1:rune:'+k,k.title()) for k in ('star','snow','tree')] if not f.get('winter_gate') else [('chapter1:depths','Enter the enchanted forest')])+[('chapter1:forest','Return to the forest entrance')]
     if scene=='forest_depths':
-        return ([('chapter1:inspect','Read the moonwell inscription')]+[('chapter1:rune:'+k,k.title()) for k in ('star','moon','water')] if not f.get('moonwell') else [])+([] if f.get('forest_trial') else [('chapter1:boss','Challenge the Heartwood Guardian')])+([('chapter1:castle','Follow the castle road')] if f.get('forest_trial') else [])+[('chapter1:gate','Return to the winter gate')]
+        return ([('chapter1:inspect','Read the moonwell inscription')]+[('chapter1:rune:'+k,k.title()) for k in ('star','moon','water')] if not f.get('moonwell') else [])+([] if f.get('forest_trial') else [('chapter1:boss','Challenge the Heartwood Guardian')])+([('chapter1:castle','Follow the castle road')] if f.get('forest_trial') and not route_required(s) else [])+[('chapter1:gate','Return to the winter gate')]
     if scene=='castle_approach':return ([('chapter1:finish','Continue your adventure')] if f.get('chapter_one_complete') and not f.get('ending_seen') else [])+[('chapter1:depths','Return to the moonwell'),('crossing','Return to the Crossing')]
     return None
 

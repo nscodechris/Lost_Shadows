@@ -67,8 +67,17 @@ def clue_cards(state):
             if flags.get(shape+'_opened'):
                 cards.append(dict(title=shape.title()+' box',source='The Round Room',
                                   text='Opened; a key fragment was discovered.'))
+    from engine.story421 import TOPICS, SCENES as STORY_SCENES
+    from engine.world import SCENES
+    topic_meta={'story_'+scene+'_'+key:(label,SCENES[scene][0]) for scene,topics in TOPICS.items() for key,label,_ in topics}
+    courier_meta={'courier_mountain':('Rowan’s survey','Northern Mountains · Refuge'),
+                  'courier_snow':('Asta’s dispatch','Southern Snow · Shelter'),
+                  'courier_forest':('Ilyra’s chart','Eastern Forest · Glade'),
+                  'courier_root':('Root relief','Northern Mountains · Root shrine'),
+                  'courier_gate':('Winter gate','Eastern Forest'),
+                  'courier_arch':('The old castle road','Abreheim · Dark alley')}
     for k,text in recorded.items():
-        title,source=CLUE_META.get(k,(k.replace('_',' ').title(),'Adventure journal'))
+        title,source=topic_meta.get(k,courier_meta.get(k,CLUE_META.get(k,(k.replace('_',' ').title(),'Adventure journal'))))
         cards.append(dict(title=title,source=source,text=text))
     return cards
 

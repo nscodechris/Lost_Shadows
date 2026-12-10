@@ -860,3 +860,31 @@ body.rpg-page.mobile-game .battle-actions .battle-wallet {padding:0;text-align:l
 }
 
 .prologue-frames img[hidden] {display:none!important}
+
+/* 4.2.1: scope portrait geometry to dialogue, not the broad scene image rules. */
+.rpg-page .scene.world-scene .scene-illustration .npc-dialogue-portrait {
+ width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important;
+ flex:0 0 64px;object-fit:cover!important;object-position:center 35%;margin:0;border-radius:7px;
+ float:none;box-shadow:none;
+}
+.story-conversation-line {display:flex;align-items:flex-start;gap:10px;min-width:0}
+.story-conversation-copy {flex:1;min-width:0}
+.rpg-page .scene-context .story-conversation .eyebrow {font-size:.67rem;letter-spacing:.07em;margin-bottom:4px}
+.rpg-page .scene-context .story-conversation .conversation-options {display:flex;flex-wrap:wrap;gap:5px}
+.story-art-pending {position:absolute;top:15%;left:50%;transform:translateX(-50%);padding:4px 8px;background:#102131e8;border-radius:5px;color:#e5c181;font-size:.7rem;z-index:4;pointer-events:none}
+.story-art-fallback .puzzle-hotspot[data-puzzle-target] small {display:block!important;opacity:1!important;visibility:visible!important;background:#102131ed;color:#ffe4ae;max-width:110px}
+@media (orientation:landscape) and (max-height:520px) {
+ body.rpg-page.mobile-game .scene-context .story-conversation {max-height:48dvh;overflow:auto;overscroll-behavior:contain}
+ body.rpg-page.mobile-game .scene.world-scene .scene-illustration .npc-dialogue-portrait {
+  width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;flex-basis:52px;
+ }
+ body.rpg-page.mobile-game .scene-context .story-conversation .conversation-options {max-height:96px;overflow:auto}
+ body.rpg-page.mobile-game .scene-context .story-conversation .conversation-options button {min-height:44px}
+}
+
+body.rpg-page.mobile-game .scene-art-plane [data-puzzle-target=root_panel] small,
+body.rpg-page.mobile-game .scene-art-plane [data-puzzle-target=gate_socket] small,
+body.rpg-page.mobile-game .scene-art-plane [data-puzzle-target=road_arch] small,
+body.rpg-page.mobile-game .scene-art-plane [data-puzzle-target=dispatch_ledge] small {display:block}
+
+body.rpg-page.mobile-game .scene-art-plane .scene-nav-point[value^="story:visit:"] small {display:block!important;opacity:1!important;visibility:visible!important;background:#102131ed;color:#ffe4ae;max-width:130px}

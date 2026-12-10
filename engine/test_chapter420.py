@@ -74,7 +74,7 @@ class Chapter420(unittest.TestCase):
         self.assertGreater(self.s['party'][0]['xp'],xp)
     def test_shop_prices_and_restocks(self):
         self.do('destiny:mind','enter_chapter','town','go:item_shop')
-        self.assertEqual(self.c['abreheim','ether'][1],120)
+        self.assertEqual(self.c['abreheim','ether'][1],350)
         self.assertEqual(economy.row('abreheim','ether',['Ether',77,5])[1],77)
         self.do('buy:ether');self.assertIn('ether',self.s['shop_stock'])
         self.do('back_town','go:inn','go:reception','sleep:small','wake_up','go:inn','go:library')

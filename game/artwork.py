@@ -13,6 +13,8 @@ SCENE_IMAGES = {
     'climb':'mountains','climb_left':'mountains','cave_entrance':'cave','cave':'cave',
     'tree_door':'cave','lion_door':'cave','snow_pass':'snow','forest_gate':'forest','forest_depths':'forest','castle_approach':'forest',
 }
+from engine.story421 import SCENES as STORY_SCENES, ART as STORY_ART
+SCENE_IMAGES.update({scene:details[2] for scene,details in STORY_SCENES.items()})
 MONSTERS = frozenset(('spider','snake','dragon','giant','lizard'))
 
 BATTLE_SCENE_BASE = {
@@ -39,6 +41,13 @@ SPELL_ART = {
 
 def scene_image(scene, phase, state=None):
     if phase != 'battle':
+        if state is not None:
+            from engine.story421 import physical_trial
+            story_variant={'mountains':'mountains-courier','snow_pass':'snow-pass-courier','forest_depths':'moonwell-courier','dark_alley':'dark-alley-road'}.get(scene)
+            if scene=='dark_alley' and state.get('story_flags',{}).get('courier_arch_open'):story_variant='dark-alley-open'
+            if physical_trial(state,scene):story_variant={'tree_door':'root-relief','forest_gate':'winter-gate-socket'}[scene]
+            if story_variant and (_ASSET_DIR/f'scene-{story_variant}.webp').is_file():return story_variant
+        if scene in STORY_ART and (_ASSET_DIR/f'scene-{STORY_ART[scene]}.webp').is_file():return STORY_ART[scene]
         enhanced={'snow_pass':'snow-pass-discovery','forest_depths':'moonwell-discovery'}.get(scene)
         if enhanced and (_ASSET_DIR/f'scene-{enhanced}.webp').is_file():return enhanced
         special={'climb':'mountain-cliff','climb_left':'mountain-ledge','cave_entrance':'mountain-cave-entrance','basement_trap':'basement-trap','basement_chest':'basement-treasure','tic_tac_toe':'basement-challenge','tree_door':'root-shrine','lion_door':'lion-sanctuary','snow_pass':'snow-pass','forest_gate':'winter-gate','forest_depths':'moonwell','castle_approach':'castle-approach'}.get(scene)

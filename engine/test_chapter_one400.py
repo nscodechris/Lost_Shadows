@@ -108,8 +108,8 @@ class ChapterOneTests(unittest.TestCase):
             self.place(scene)
             opts=world.options(self.s)
             points,remaining=scene_ui.context(scene,'explore',opts,puzzles.context(self.s,scene))
-            self.assertEqual(remaining,[],scene)
-            self.assertEqual(set(a for a,_ in opts),set(p['action'] for p in points) | {'puzzle:inspect:'+p['key'] for p in puzzles.context(self.s,scene)['hotspots']})
+            self.assertTrue(all(a.startswith('story:talk:') for a,_ in remaining),scene)
+            self.assertEqual(set(a for a,_ in opts),set(p['action'] for p in points) | {'puzzle:inspect:'+p['key'] for p in puzzles.context(self.s,scene)['hotspots']} | {a for a,_ in remaining})
     def test_boot_reward_after_boss_resume(self):
         before=copy.deepcopy(self.s);before.update(phase='victory',chapter1_boss='lion_door')
         after=copy.deepcopy(self.s);after['story_flags']['snow_boots']=True;after['inventory']['snow_boots']=1

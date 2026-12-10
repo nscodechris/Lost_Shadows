@@ -62,7 +62,7 @@ def new_game(request):
     name=request.POST.get('name','').strip()[:80] or 'The Crossing'
     cloud=request.POST.get('hero1','').strip()[:30] or 'Cloud'
     elena=request.POST.get('hero2','').strip()[:30] or 'Elena'
-    a=Adventure.objects.create(owner=request.user,name=name,state=start_prologue(puzzles.enable(create_adventure(cloud,elena))))
+    a=Adventure.objects.create(owner=request.user,name=name,state=dict(start_prologue(puzzles.enable(create_adventure(cloud,elena))),chapter_route=421))
     return redirect('play',pk=a.pk)
 
 def get_catalogue():
@@ -175,11 +175,11 @@ def play(request,pk):
     choices=options(s) if phase!='battle' else []
     allowed={action for action,_ in choices}
     # The map mirrors legal actions, rather than inventing travel shortcuts.
-    if scene in TOWN_SCENES or scene in ('round_room','basement','tic_tac_toe','basement_trap','basement_chest'):
+    if scene in TOWN_SCENES or scene in ('castle_passage','round_room','basement','tic_tac_toe','basement_trap','basement_chest'):
         region='town'
     elif scene in ('crossing','chest'): region='crossing'
-    elif scene in ('forest','forest_gate','forest_depths'): region='forest'
-    elif scene in ('snow','snow_pass'): region='snow'
+    elif scene in ('forest','forest_gate','forest_depths','forest_keeper'): region='forest'
+    elif scene in ('snow','snow_pass','snow_shelter'): region='snow'
     elif scene=='castle_approach': region='castle'
     else: region='mountains'
     map_nodes=[dict(position=position,label=label,action=action,icon=icon,region=subtitle,
@@ -196,6 +196,16 @@ def play(request,pk):
     if battle: enemies=battle['enemies']
     battle_scene=battle['file'] if battle else ''
     puzzle=puzzles.context(s,scene)
+    from engine import story421
+    if story421.physical_trial(s,scene):
+        description={'tree_door':'The shrine’s ancient relief hides survey markings. Compare it with the history of the old courier road.','forest_gate':'A silver crescent socket lies in the living gate. Investigate the courier’s lost belongings.'}[scene]
+        f=s.get('story_flags',{})
+        if scene=='tree_door' and f.get('root_trial'):description='The relief has awakened. Return to the chamber and investigate the lion sanctuary.'
+        if scene=='forest_gate' and f.get('winter_gate'):description='The gate is open. Enter the enchanted forest through the living arch.'
+    story_art_missing=scene in story421.ART and scene_image!=story421.ART[scene]
+    if story_art_missing:
+        # The same action/target buttons are available until new art is approved.
+        puzzle['hotspots']=[dict(point,x=18+(i%3)*32,y=35+(i//3)*25) for i,point in enumerate(puzzle['hotspots'])]
     for item in puzzle['items']:
         filename='clue-'+item['key'].replace('_','-')+'.webp'
         if (Path(__file__).parent/'static'/'game'/filename).is_file(): item['art']=filename
@@ -215,10 +225,13 @@ def play(request,pk):
     from engine.journey import objective
     journey_objective=objective(s)
     chapter_trial=None
-    if scene in chapter_one.SEQUENCES and phase=='explore':
+    if scene in chapter_one.SEQUENCES and phase=='explore' and not story421.physical_trial(s,scene):
         f=s.get('story_flags',{}); done=f.get({'tree_door':'root_trial','forest_gate':'winter_gate','snow_pass':'snow_cache','forest_depths':'moonwell'}[scene]); key=scene+'_sequence'
         current_note=s.get('dialogue','') if feedback and not (feedback.get('interaction') or {}).get('moved') else ''
         chapter_trial=dict(note=current_note,actions=[(action,label) for action,label in choices if action.startswith('chapter1:rune:')],title=title,hint=puzzles.data(s).get('clues',{}).get(scene,description),progress=len(chapter_one.SEQUENCES[scene]) if done else f.get(key,0),total=len(chapter_one.SEQUENCES[scene]),status='Complete' if done else (s.get('dialogue') if s.get('dialogue','').startswith(('A carving glows.','The carvings fade.')) else 'Examine the inscription.'))
+    if chapter_trial and done:
+        next_steps={'tree_door':'Return to the chamber and investigate the lion sanctuary.','snow_pass':('The bridge is safe. Visit Asta’s shelter or return to the Crossing.' if f.get('snow_trial') else 'The chest is open. Challenge the Frost Wyrm to secure the bridge.'),'forest_gate':'Enter the enchanted forest through the living arch.','forest_depths':('The guardian has fallen. Visit Ilyra’s glade or continue your journey.' if f.get('forest_trial') else 'The moonwell has restored the party. Challenge the guardian when ready.')}
+        chapter_trial['hint']=next_steps[scene]
     from engine.minigame import LINES
     board=s.get('story_flags',{}).get('ttt',{}).get('board',[])
     ttt_line=next((line for line in LINES if len(board)==9 and board[line[0]] and len({board[i] for i in line})==1),())
@@ -226,10 +239,10 @@ def play(request,pk):
         return preferred if (Path(__file__).parent/'static'/'game'/preferred).is_file() else fallback
     ending_shots=[
         dict(art=cinematic_art('cinematic-ending-heroes.webp','scene-crossing.webp'),title='A world worth saving',text=f'{s["party"][0]["name"]}: We thought the portal would give us an answer. Instead, it gave us a world to understand.'),
-        dict(art=cinematic_art('cinematic-ending-valley.webp','scene-'+scene_image+'.webp'),title='Beyond the winter gate',text=f'{s["party"][1]["name"]}: The people of Abreheim are part of our story now. Whatever waits beyond the castle, we face it together.'),
+        dict(art=cinematic_art('cinematic-ending-valley.webp','scene-'+scene_image+'.webp'),title='The forgotten road' if s.get('story_flags',{}).get('courier_arch_open') else 'Beyond the winter gate',text=(f'{s["party"][1]["name"]}: Rowan, Asta and Ilyra showed us the way. That star above the gate is the same one we saw at the portal. Perhaps our two worlds were never truly separate.' if s.get('story_flags',{}).get('courier_arch_open') else f'{s["party"][1]["name"]}: The people of Abreheim are part of our story now. Whatever waits beyond the castle, we face it together.')),
         dict(art=cinematic_art('cinematic-ending-castle.webp','scene-'+scene_image+'.webp'),title='Chapter I complete',text='The castle awaits. Chapter II is a new road. Continue exploring, training and gathering supplies at your own pace.'),
     ]
-    npc_key={'umbrella':'umbrella-girl','green_hat':'green-hat','wall':'wall','wall_offer':'wall','reception':'michelle','tic_tac_toe':'rival'}.get(scene)
+    npc_key={'umbrella':'umbrella-girl','green_hat':'green-hat','wall':'wall','wall_offer':'wall','reception':'michelle','tic_tac_toe':'rival',**story421.NPCS}.get(scene)
     npc_portrait=f'npc-{npc_key}.webp' if npc_key and (Path(__file__).parent/'static'/'game'/f'npc-{npc_key}.webp').is_file() else ''
     box_cards=[]
     if scene=='round_room':
@@ -237,7 +250,7 @@ def play(request,pk):
             opened=bool(s.get('story_flags',{}).get(shape+'_opened'))
             filename=f'lock-{shape}-'+('open' if opened else 'closed')+'.webp'
             box_cards.append(dict(shape=shape,opened=opened,art=filename if (Path(__file__).parent/'static'/'game'/filename).is_file() else '',field=shape+'_code'))
-    return render(request,'game/play.html',{'adventure':a,'s':s,'journey_objective':journey_objective,'ending_shots':ending_shots,'ending_movie':(Path(__file__).parent/'static'/'game'/'chapter-ending.mp4').is_file(),'ttt_line':ttt_line,'npc_portrait':npc_portrait,'box_cards':box_cards,'chapter_trial':chapter_trial,'feedback':feedback,'discoveries':discoveries,'clue_cards':reward_ui.clue_cards(s),'puzzle':puzzle,'map_art':map_art,'navigation_points':navigation_points,'remaining_choices':remaining_choices,'conversation_scene':scene in scene_ui.DIALOGUE_SCENES,'victory_report':s.get('victory_report') if phase=='victory' else None,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'music_version':soundtrack.track_version(settings.BASE_DIR,track),'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
+    return render(request,'game/play.html',{'adventure':a,'s':s,'journey_objective':journey_objective,'ending_shots':ending_shots,'ending_movie':(Path(__file__).parent/'static'/'game'/'chapter-ending.mp4').is_file(),'ttt_line':ttt_line,'npc_portrait':npc_portrait,'story_art_missing':story_art_missing,'physical_trial':story421.physical_trial(s,scene),'box_cards':box_cards,'chapter_trial':chapter_trial,'feedback':feedback,'discoveries':discoveries,'clue_cards':reward_ui.clue_cards(s),'puzzle':puzzle,'map_art':map_art,'navigation_points':navigation_points,'remaining_choices':remaining_choices,'conversation_scene':scene in scene_ui.DIALOGUE_SCENES,'victory_report':s.get('victory_report') if phase=='victory' else None,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'music_version':soundtrack.track_version(settings.BASE_DIR,track),'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
 
 @login_required
 @require_POST

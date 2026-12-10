@@ -1,6 +1,8 @@
 """Spoiler-light Chapter I guidance derived solely from saved progress."""
 def objective(s):
     f=s.get('story_flags',{}); d=s.get('puzzle_data',{}); items=d.get('items',[])
+    from .story421 import objective as story_objective
+    if (new:=story_objective(s)):return new
     if f.get('chapter_one_complete'): return 'Chapter I complete. Return to the Crossing to explore, train and prepare for the castle.'
     if f.get('forest_trial'): return 'Follow the castle road from the moonwell.'
     if f.get('snow_trial'):

@@ -32,8 +32,8 @@
    const s=scene.dataset.scene;
    if(['mountains','climb','climb_left','snow','snow_pass','castle_approach','crossing'].includes(s))return 'ambient-wind';
    if(/forest|moonwell/.test(s))return 'ambient-forest';
-   if(/cave|basement|tunnel|tree_door|lion_door/.test(s))return 'ambient-cave';
-   if(/inn|reception|lobby|room/.test(s)&&s!=='round_room')return 'ambient-fire';
+   if(/cave|basement|tunnel|tree_door|lion_door|castle_passage/.test(s))return 'ambient-cave';
+   if(/inn|reception|lobby|room|mountain_refuge|snow_shelter/.test(s)&&s!=='round_room')return 'ambient-fire';
    return 'ambient-room';
  }
  async function sync(){

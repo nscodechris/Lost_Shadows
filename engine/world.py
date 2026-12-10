@@ -3,7 +3,7 @@ Persisted per adventure; no I/O, recursion, or Excel. Shop and puzzle actions
 are checked here, independently of what the browser chooses to display.
 """
 from .prologue import RING
-from . import quest,gear,puzzles,chapter_one
+from . import quest,gear,puzzles,chapter_one,story421
 
 # id: (display title, soundtrack, scene artwork, introductory narrative)
 SCENES = {
@@ -18,7 +18,7 @@ SCENES = {
     'library': ('Inn · Library','inn','library','A grand room, handmade bookshelves, comfortable armchairs and a beautiful chandelier. Warm candlelight embraces the room.'),
     'sleeping': ('Inn · Sleeping','sleep','inn','The candlelight fades. For a moment, the worries of the journey drift away. Zzzz....'),
     'room': ('Inn · Guest room','wake','inn','You wake in one of the cozy beds. Two beds, a drawer, a closet and a window. A wooden door leads back to the lobby.'),
-    'umbrella': ('Abreheim · Umbrella girl','town','town','A smart-looking girl with an umbrella looks at you. “Hei there. Wanna know a secret?”'),
+    'umbrella': ('Abreheim · Umbrella girl','town','town','A young woman beneath a rose-coloured umbrella watches the road. “You are not from Abreheim, are you? I know someone who might help.”'),
     'alley': ('The Alley','alley','alley','Your heart starts to beat hard. Daylight disappears. In the mist you see shadowed figures, a small door and deeper mist.'),
     'green_hat': ('The Alley · Green hat','alley','alley','“Hello stranger, haven’t seen you around before. You are seeking for something.”'),
     'wall': ('The Alley · Mysterious woman','alley','alley','“One with a flag, one with a broken wing.....” She repeats the words without turning around.'),
@@ -32,6 +32,7 @@ SCENES = {
 }
 SCENES.update(quest.SCENES)
 SCENES.update(chapter_one.SCENES)
+SCENES.update(story421.SCENES)
 TOWN_SCENES={'town','item_shop','weapon_shop','materia_shop','inn','reception','library','sleeping','room','umbrella','alley','green_hat','wall','wall_offer','dark_alley'}
 
 
@@ -48,14 +49,16 @@ def options(s):
     scene=current_scene(s)
     if s['phase'] in ('town','explore'):
         replacement=puzzles.choices(s,scene)
-        if replacement is not None:return replacement+chapter_one.extras(s,scene)
-        return puzzles.extras(s,scene)+chapter_one.extras(s,scene)+_options(s)
+        if replacement is not None:return replacement+chapter_one.extras(s,scene)+story421.extras(s,scene)
+        return puzzles.extras(s,scene)+chapter_one.extras(s,scene)+story421.extras(s,scene)+_options(s)
     return _options(s)
 
 def _options(s):
     scene=current_scene(s); f=s.get('story_flags',{}); alive=any(h['hp']>0 for h in s['party'])
     if s['phase']=='defeat': return [('town','Return to Abreheim'),('recover','Emergency recovery')]
     if s['phase'] in ('victory','escaped'): return [('resume','Continue exploring')]
+    story=story421.options(s,scene)
+    if story is not None:return story
     chapter=chapter_one.options(s,scene)
     if chapter is not None:return chapter
     extra=quest.options(s,scene)
@@ -90,6 +93,7 @@ def handle(s,action,catalogue,rng,start_battle,log):
     if phase=='battle': return False
     if phase in ('prologue','chapter_intro'): return False
     chapter_one.migrate(s)
+    if story421.handle(s,action,scene,move,log):return True
     if chapter_one.handle(s,action,scene,catalogue,rng,start_battle,move,log):return True
     if puzzles.handle(s,action,scene,rng,start_battle,move,log,catalogue):return True
     if puzzles.active(s,scene) and scene=='cave' and action.startswith('cave:'):raise ValueError('Inspect the chamber and use your items.')
@@ -140,7 +144,7 @@ def handle(s,action,catalogue,rng,start_battle,log):
         if dest=='green_hat' and f.get('rumor')=='Tall trees blooms in winter': say('The woman has vanished into the mist. Only her silhouette remains.')
         return True
     if action=='alley:investigate':
-        text='In the age before winter, travellers carried their hopes through these streets and onward to the castle.'
+        text='Before the winter, the couriers used this arch to reach the castle. Three survey marks are carved into the stone, but part of the route is missing. The oldest records may tell you who carried the charts.'
         s.setdefault('puzzle_data',{'items':[],'seen':{},'clues':{}})['clues']['alley_history']=text
         say(text);return True
     if action=='explore':

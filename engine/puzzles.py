@@ -1,6 +1,7 @@
 """Adventure object puzzles. Knowledge, objects and solutions are separate.
 Legacy discoveries migrate into real objects without losing unlocked progress.
 """
+from . import story421
 ITEMS = {
     'brass_disc': ('Brass disc', 'A worn disc with a shallow groove across its face.'),
     'banner_rubbing': ('Banner rubbing', 'A tracing of the old roadside emblem.'),
@@ -38,6 +39,11 @@ HOTSPOTS = {
     'snow_pass': [('satchel',13,58)],
     'forest_depths': [('reflection',49,85)],
 }
+ITEMS.update(story421.ITEMS)
+for _scene,_objects in story421.OBJECTS.items():
+    OBJECTS.setdefault(_scene,{}).update(_objects)
+    HOTSPOTS.setdefault(_scene,[]).extend(story421.POINTS[_scene])
+
 def hotspot_positions(s,scene):
     f=s.get('story_flags',{})
     if scene=='library' and not (f.get('slept_at_inn') and f.get('white_present')):
@@ -72,7 +78,7 @@ def enable(s):
 def active(s,scene):
     if s.get('puzzle_version')!=2:return False
     if scene in ('round_room','library','room','crossing','alley'):return not s.get('legacy_round_puzzle')
-    if scene in ('snow_pass','forest_depths'):return True
+    if scene in story421.OBJECTS or scene in ('snow_pass','forest_depths'):return True
     if scene in ('cave','weapon_shop'):return not s.get('legacy_cave_puzzle')
     return False
 
@@ -85,6 +91,8 @@ def targets(s,scene):
         if 'paintings' in seen(s,scene):result+=['flag','left_wing','right_wing']
         if 'statue' in seen(s,scene):result+=['hand','plinth']
         return result
+    if scene in ('tree_door','forest_gate') and not story421.physical_trial(s,scene):return []
+    if scene=='dark_alley' and s.get('story_flags',{}).get('courier_arch_open'):return []
     return list(OBJECTS.get(scene,{}))
 
 def choices(s,scene):
@@ -98,7 +106,7 @@ def choices(s,scene):
 
 def extras(s,scene):
     if not active(s,scene):return []
-    if scene in ('library','room','crossing','alley','snow_pass','forest_depths'):return [('puzzle:inspect:'+k, 'Examine '+v.lower()) for k,v in OBJECTS[scene].items()]
+    if scene in story421.OBJECTS or scene in ('library','room','crossing','alley','snow_pass','forest_depths'):return [('puzzle:inspect:'+k, 'Examine '+OBJECTS[scene][k].lower()) for k in targets(s,scene)]
     if scene=='weapon_shop':return [('puzzle:inspect:workbench','Examine workbench')]
     return []
 
@@ -137,6 +145,7 @@ def handle(s,action,scene,rng,battle,move,log,catalogue):
     if len(parts)==3 and parts[1]=='inspect':
         k=parts[2]
         if k not in known:raise ValueError('You have not discovered that object.')
+        if story421.puzzle(s,parts,scene,known,say,give,remove,clue,mark):return True
         mark(k)
         if scene=='room' and k=='traveller_chest':
             if not init().get('disc_found'):
@@ -175,6 +184,7 @@ def handle(s,action,scene,rng,battle,move,log,catalogue):
     if len(parts)==4 and parts[1]=='combine':
         a,b=parts[2:]
         if a==b or a not in items or b not in items:raise ValueError('Select two different items you possess.')
+        if story421.puzzle(s,parts,scene,known,say,give,remove,clue,mark):return True
         if {a,b}=={'rectangle_half','triangle_half'}:
             remove(a);remove(b);give('serpent_key');say('The fragments click together. You have assembled the Key of the Serpent!')
         elif {a,b}=={'brass_disc','banner_rubbing'}:
@@ -186,6 +196,7 @@ def handle(s,action,scene,rng,battle,move,log,catalogue):
         if scene=='round_room' and (item,target)==('aligned_seal','plinth') and data(s).get('travellers_cache') and target in known:
             say('The hidden drawer is empty. The relic can be sold to Lisa or Ophelia.');return True
         if item not in items or target not in known:raise ValueError('Choose an item you possess and a discovered object.')
+        if story421.puzzle(s,parts,scene,known,say,give,remove,clue,mark):return True
         if scene=='crossing' and (item,target)==('cloth','banner'):
             if not init().get('rubbing_found'):
                 give('banner_rubbing');init()['rubbing_found']=True

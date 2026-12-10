@@ -1,0 +1,342 @@
+{
+  "mountain_refuge": {
+    "filename": "scene-mountain-refuge.webp",
+    "label": "Rowan’s refuge",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Interior of small stone surveyor watch station. Older grey-haired man Rowan with weathered dark blue coat at x56 y39%, broken brass lantern on box x20 y49%, round amber glass lens on shelf x77 y34%, glowing hearth x86 y53%. Leave open walking space, make all objects clearly visible.",
+    "size": "1536x864",
+    "references": [
+      "scene-mountains.webp"
+    ],
+    "group": "scenes"
+  },
+  "snow_shelter": {
+    "filename": "scene-snow-shelter.webp",
+    "label": "Asta’s shelter",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Snowbound courier shelter with young adult woman Asta, auburn braid and teal fur-lined coat at x51 y38%, coiled rope on rack x19 y43%, iron hook on crate x79 y51%. Frozen river visible outside.",
+    "size": "1536x864",
+    "references": [
+      "scene-snow.webp"
+    ],
+    "group": "scenes"
+  },
+  "forest_keeper": {
+    "filename": "scene-forest-keeper.webp",
+    "label": "Ilyra’s glade",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Enchanted green glade, adult forest keeper Ilyra with silver hair and moss green cloak x54 y32%, hollow reeds x18 y54%, amber resin on tree bark x83 y35%, broken wooden water channel x50 y56%, wilting sapling. Show gap in water channel.",
+    "size": "1536x864",
+    "references": [
+      "scene-forest.webp"
+    ],
+    "group": "scenes"
+  },
+  "castle_passage": {
+    "filename": "scene-castle-passage.webp",
+    "label": "Old castle road",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Hidden stone road through open underground arch, leading into distant golden daylight and castle silhouette. Ancient star-carved milestones, worn stone paving, no people.",
+    "size": "1536x864",
+    "references": [
+      "scene-dark-alley.webp",
+      "scene-mountains.webp"
+    ],
+    "group": "scenes"
+  },
+  "mountains_courier": {
+    "filename": "scene-mountains-courier.webp",
+    "label": "Mountain road and refuge",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Preserve reference composition and main climb approach x50 y40%. Clearly visible small stone watch refuge with lantern and side path at x17 y40%.",
+    "size": "1536x864",
+    "references": [
+      "scene-mountains.webp"
+    ],
+    "group": "scenes"
+  },
+  "snow_pass_courier": {
+    "filename": "scene-snow-pass-courier.webp",
+    "label": "Frozen bridge and shelter",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Keep original bridge, chest and satchel on left, lantern and icy river. Small courier shelter entrance at x24 y32%, leather dispatch case caught by strap on unreachable rock ledge x72 y39%. Match original existing interactive objects.",
+    "size": "1536x864",
+    "references": [
+      "scene-snow-pass-discovery.webp"
+    ],
+    "group": "scenes"
+  },
+  "moonwell_courier": {
+    "filename": "scene-moonwell-courier.webp",
+    "label": "Moonwell and keeper path",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Preserve existing moonwell, rune stones and reflection objects. Visible side path to green glade at x80 y32%, distinct from central guardian area.",
+    "size": "1536x864",
+    "references": [
+      "scene-moonwell-discovery.webp"
+    ],
+    "group": "scenes"
+  },
+  "dark_alley_road": {
+    "filename": "scene-dark-alley-road.webp",
+    "label": "Sealed courier arch",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Preserve dim alley composition, with prominent ancient sealed stone arch and a relief depicting three joined chart fragments at x63 y44%, old faded star emblem at x70 y49%.",
+    "size": "1536x864",
+    "references": [
+      "scene-dark-alley.webp"
+    ],
+    "group": "scenes"
+  },
+  "dark_alley_open": {
+    "filename": "scene-dark-alley-open.webp",
+    "label": "Opened courier arch",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Same alley as reference, ancient arch at x63 y44% now open with golden light illuminating paved road beyond, same star relief and surrounding masonry.",
+    "size": "1536x864",
+    "references": [
+      "scene-dark-alley.webp"
+    ],
+    "group": "scenes"
+  },
+  "root_relief": {
+    "filename": "scene-root-relief.webp",
+    "label": "Surveyor relief",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Same root shrine composition and torch-lit cavern, prominent root-shaped carved stone relief with three survey lines at x50 y34%. Keep original exit door and surroundings. Physical relief, not a row of floating magical buttons.",
+    "size": "1536x864",
+    "references": [
+      "scene-root-shrine.webp"
+    ],
+    "group": "scenes"
+  },
+  "winter_gate_socket": {
+    "filename": "scene-winter-gate-socket.webp",
+    "label": "Winter gate socket",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Same enchanted forest gate and stone surroundings, prominent silver crescent-shaped socket at x50 y34% in gate, matching engraving on supplied pendant. Keep gate pathway clear.",
+    "size": "1536x864",
+    "references": [
+      "scene-winter-gate.webp",
+      "clue-winter-pendant.webp"
+    ],
+    "group": "scenes"
+  },
+  "portrait_rowan": {
+    "filename": "npc-rowan.webp",
+    "label": "Rowan",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Older grey-haired male surveyor with weathered dark blue coat, warm hearth lighting, kind tired expression. Square head and shoulders composition with face fully within central 60%, no cropped head.",
+    "size": "1024x1024",
+    "references": [
+      "npc-michelle.webp"
+    ],
+    "group": "scenes",
+    "candidate_references": [
+      "mountain_refuge"
+    ]
+  },
+  "portrait_asta": {
+    "filename": "npc-asta.webp",
+    "label": "Asta",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Adult auburn-braided woman courier, teal fur-lined coat, snowbound shelter light, determined expression. Square head and shoulders composition with face fully within central 60%, no cropped head.",
+    "size": "1024x1024",
+    "references": [
+      "npc-michelle.webp"
+    ],
+    "group": "scenes",
+    "candidate_references": [
+      "snow_shelter"
+    ]
+  },
+  "portrait_ilyra": {
+    "filename": "npc-ilyra.webp",
+    "label": "Ilyra",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Adult silver-haired woman forest keeper, moss green cloak, quiet confident expression, green forest light. Square head and shoulders composition with face fully within central 60%, no cropped head.",
+    "size": "1024x1024",
+    "references": [
+      "npc-michelle.webp"
+    ],
+    "group": "scenes",
+    "candidate_references": [
+      "forest_keeper"
+    ]
+  },
+  "lantern_shell": {
+    "filename": "clue-lantern-shell.webp",
+    "label": "Signal lantern shell",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. An empty brass lantern with a missing glass lens. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "lantern_lens": {
+    "filename": "clue-lantern-lens.webp",
+    "label": "Signal lens",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A round amber lens that fits a brass lantern. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "signal_lantern": {
+    "filename": "clue-signal-lantern.webp",
+    "label": "Repaired signal lantern",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. The restored lantern needs a flame from Rowan’s hearth. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "lantern_shell",
+      "lantern_lens"
+    ]
+  },
+  "lit_lantern": {
+    "filename": "clue-lit-lantern.webp",
+    "label": "Lit signal lantern",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A warm signal light, proof that the old watch station is working again. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "signal_lantern"
+    ]
+  },
+  "mountain_chart": {
+    "filename": "clue-mountain-chart.webp",
+    "label": "Surveyor’s chart",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Rowan’s section of the old courier road. The torn edge suggests a larger map. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible. Three separate sections share one antique parchment design: mountain section is left, river section middle, roots section right; joined chart is left+middle, complete chart all three; no readable writing.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "courier_rope": {
+    "filename": "clue-courier-rope.webp",
+    "label": "Courier rope",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A strong length of rope recovered from the shelter. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "courier_hook": {
+    "filename": "clue-courier-hook.webp",
+    "label": "Iron hook",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A hook with an eye for a rope. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "retrieval_line": {
+    "filename": "clue-retrieval-line.webp",
+    "label": "Hook and line",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A sturdy rope tied to an iron hook. It can reach objects beyond the bridge. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "courier_rope",
+      "courier_hook"
+    ]
+  },
+  "dispatch_case": {
+    "filename": "clue-dispatch-case.webp",
+    "label": "Courier dispatch case",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A sealed leather dispatch case bearing Asta’s mark. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "snow_chart": {
+    "filename": "clue-snow-chart.webp",
+    "label": "Courier’s chart",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Asta’s section of the old road. It traces the underground river. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible. Three separate sections share one antique parchment design: mountain section is left, river section middle, roots section right; joined chart is left+middle, complete chart all three; no readable writing.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "mountain_chart"
+    ]
+  },
+  "hollow_reed": {
+    "filename": "clue-hollow-reed.webp",
+    "label": "Hollow reed",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A straight reed with an open centre, suitable for carrying water. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "tree_resin": {
+    "filename": "clue-tree-resin.webp",
+    "label": "Tree resin",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Sticky natural resin, useful for sealing a joint. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues"
+  },
+  "channel_patch": {
+    "filename": "clue-channel-patch.webp",
+    "label": "Sealed reed conduit",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. A hollow reed sealed with resin, shaped to bridge the cracked channel. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "hollow_reed",
+      "tree_resin"
+    ]
+  },
+  "forest_chart": {
+    "filename": "clue-forest-chart.webp",
+    "label": "Keeper’s chart",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Ilyra’s chart marks the roots above the old road. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible. Three separate sections share one antique parchment design: mountain section is left, river section middle, roots section right; joined chart is left+middle, complete chart all three; no readable writing.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "snow_chart"
+    ]
+  },
+  "joined_chart": {
+    "filename": "clue-joined-chart.webp",
+    "label": "Joined road chart",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Two connected sections of the ancient road. One section is missing. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible. Three separate sections share one antique parchment design: mountain section is left, river section middle, roots section right; joined chart is left+middle, complete chart all three; no readable writing.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "mountain_chart",
+      "snow_chart"
+    ]
+  },
+  "castle_chart": {
+    "filename": "clue-castle-chart.webp",
+    "label": "Complete courier chart",
+    "prompt": "Original Lost Shadows game artwork, match supplied references: ornate high fantasy painted realism, gold and deep blue accents, coherent lighting. No text, letters, UI, markers or watermark. Three charts form the old road and show a hidden entrance in Abreheim’s misty alley. One isolated illustrated inventory object centered inside a matching dark blue antique gold square frame, entire object visible. Three separate sections share one antique parchment design: mountain section is left, river section middle, roots section right; joined chart is left+middle, complete chart all three; no readable writing.",
+    "size": "1024x1024",
+    "references": [
+      "clue-winter-pendant.webp"
+    ],
+    "group": "clues",
+    "candidate_references": [
+      "joined_chart",
+      "forest_chart"
+    ]
+  }
+}
