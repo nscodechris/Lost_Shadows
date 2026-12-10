@@ -33,7 +33,7 @@ class ExperienceWeb413(TestCase):
         response = self.client.get(reverse("play", args=[save.pk]))
         for marker in ("manifest.webmanifest", "apple-mobile-web-app-capable", "game/experience.js",
                        'data-game-pref="motion"', 'data-game-pref="effects"', 'data-game-pref="ambience"',
-                       'data-game-pref="soundLevel"', "Inspect complete painting"):
+                       'data-game-pref="effectsVolume"', 'data-game-pref="ambienceVolume"', "Inspect complete painting"):
             self.assertContains(response, marker)
         self.assertNotContains(response, 'class="mobile-only mobile-frame-icon"')
         self.assertContains(response, 'id="audio-toggle"', count=1)

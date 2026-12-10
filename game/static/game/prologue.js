@@ -12,7 +12,7 @@
   let index=0;
   opening.hidden=false; choice.hidden=true; skip.hidden=false;
   function showChoice(){clearInterval(timer);opening.hidden=true;scene.hidden=true;skip.hidden=true;choice.hidden=false;choice.querySelector('button').focus();}
-  function showScene(){opening.hidden=true;scene.hidden=false;document.getElementById('story-number').textContent=`Prologue · ${index+1} / ${passages.length}`;next.textContent='Reveal text';typeInto(target,passages[index],()=>{next.textContent='Continue →';});next.focus();}
+  function showScene(){document.querySelectorAll('[data-prologue-frame]').forEach((frame,i)=>frame.hidden=i!==index);opening.hidden=true;scene.hidden=false;document.getElementById('story-number').textContent=`Prologue · ${index+1} / ${passages.length}`;next.textContent='Reveal text';typeInto(target,passages[index],()=>{next.textContent='Continue →';});next.focus();}
   document.getElementById('begin-story').addEventListener('click',()=>{const audio=document.getElementById('soundtrack');if(audio&&audio.paused)document.getElementById('audio-toggle').click();showScene();});
   next.addEventListener('click',()=>{if(offset<text.length){clearInterval(timer);target.textContent=text;offset=text.length;next.textContent='Continue →';return;}index++;if(index>=passages.length)showChoice();else showScene();});
   skip.addEventListener('click',showChoice);

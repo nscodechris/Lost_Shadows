@@ -4,8 +4,8 @@ SCENES={
  'tic_tac_toe':('The Basement · Challenge','basement','basement','“I have something you want, but you need to earn it.” First to three wins.'),
  'basement_trap':('The Basement · Dark tunnel','basement','basement','You slip. Shadows approach. Will you try to escape?'),
  'basement_chest':('The Basement · Treasure','basement','basement','Your opponents have left a chest.'),
- 'climb':('Northern Mountains · Cliff','mountain','mountain','A light appears to the left. Shadows move on the right.'),
- 'climb_left':('Northern Mountains · Ledge','mountain','mountain','A loose-looking stone and an old branch offer two ways up.'),
+ 'climb':('Northern Mountains · Cliff','mountain','mountain','Your Iron Gloves bite into the rock. A lantern glimmers to the left; loose shale and shadows lie to the right.'),
+ 'climb_left':('Northern Mountains · Ledge','mountain','mountain','You reach a narrow ledge. A loose stone offers an uncertain handhold; a weathered branch stretches towards a dark opening.'),
  'cave_entrance':('Northern Mountains · Cave entrance','mountain','cave','Two torches burn at the mouth of a dark cave.'),
  'cave':('Hidden mountain chamber','mountain','cave','A strange skeleton, a rod tied with rope, and two hardwood doors: tree and lion.'),
  'tree_door':('Beyond the Tree door','mountain','cave','The door closes behind you. This is the boundary of the original written branch.'),
@@ -35,6 +35,7 @@ def handle(s,action,scene,c,rng,battle,move,log):
         if f.get('iron_gloves'):say('The young woman has already given you the Iron Gloves.');return True
         f['ttt']=minigame.start();go('tic_tac_toe');say('The young woman welcomes you to her tic-tac-toe challenge.');return True
     if action=='basement:right' and scene=='basement':go('basement_trap');return True
+    if action=='resume' and scene=='cave_entrance' and s['phase']=='victory':go('cave');s['enemy']=None;s.pop('enemies',None);say('The shadows retreat. Beyond the torches, you discover a hidden chamber.');return True
     if action=='resume' and scene=='basement_trap' and s['phase']=='victory':go('basement_chest');s['enemy']=None;s.pop('enemies',None);return True
     if action=='resume' and scene=='tic_tac_toe' and s['phase'] in ('victory','escaped'):go('basement');s['enemy']=None;s.pop('enemies',None);return True
     if action=='climb:start' and scene=='mountains':
@@ -63,8 +64,8 @@ def handle(s,action,scene,c,rng,battle,move,log):
     if action=='trap:loot':
         amount=rng.randint(10,150)*2;s['gil']+=amount;go('basement');say(f'You receive {amount} party gil.');s['chest_result']={'kind':'gil','quantity':amount,'message':s['dialogue']};return True
     if action=='trap:leave':go('basement');return True
-    if action=='climb:left':go('climb_left');return True
-    if action=='climb:right':go('crossing');return True
+    if action=='climb:left':go('climb_left');say(f'{s["party"][1]["name"]}: There is a ledge above us. Test the handholds before you climb.');return True
+    if action=='climb:right':go('crossing');say('The shale gives way. The companions steady each other and retreat to the Crossing. The lantern on the left may mark a safer route.');return True
     if action=='climb:stone':
         n=min(s['inventory'].get('potion',0),rng.randint(1,2)*2);s['inventory']['potion']=s['inventory'].get('potion',0)-n;go('cave_entrance');say(f'The stone slips. You lose {n} potions.');return True
     if action=='climb:branch':go('cave');say('The branch lowers and a hidden door opens. You slide down into a chamber.');return True

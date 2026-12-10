@@ -22,7 +22,7 @@
    const toggle=q('#audio-toggle'),slot=q('.mobile-audio-slot'),meta=q('.rpg-toolbar .meta');
    if(!toggle||!slot||!meta)return;
    const volume=toggle.parentElement.querySelector('.volume-control');
-   const dest=isMobile()?(q('#settings-panel[open] .settings-audio-slot')||slot):meta;
+   const dest=q('#settings-panel[open] .settings-audio-slot')||(isMobile()?slot:meta);
    if(toggle.parentElement!==dest){dest.append(toggle);if(volume)dest.append(volume);}
  }
  function closeHints(){q('.mobile-hotspot-list')?.remove();}
@@ -202,6 +202,7 @@
    const map=e.target.closest('[data-map-details]');
    if(map){const panel=map.closest('dialog');const next=!panel.hasAttribute('data-map-details-open');panel.toggleAttribute('data-map-details-open',next);map.setAttribute('aria-expanded',String(next));map.textContent=next?'Show map':'Journey';}
  });
+ document.addEventListener('click',e=>{if(e.target.closest('[data-open-panel="settings-panel"]'))moveAudio();});
  document.addEventListener('close',e=>{
    if(e.target.id==='settings-panel')moveAudio();
    if(isMobile()&&e.target.id==='puzzle-panel')all('.lock-entry input',e.target).forEach(i=>{if(!i.disabled){i.disabled=true;i.dataset.mobileLockDisabled='';}});

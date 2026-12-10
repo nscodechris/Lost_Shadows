@@ -23,7 +23,7 @@ SCENES = {
     'green_hat': ('The Alley · Green hat','alley','alley','“Hello stranger, haven’t seen you around before. You are seeking for something.”'),
     'wall': ('The Alley · Mysterious woman','alley','alley','“One with a flag, one with a broken wing.....” She repeats the words without turning around.'),
     'wall_offer': ('The Alley · Mysterious woman','alley','alley','She turns around. “I have something that may interest you..... Do you want to try to find it?”'),
-    'dark_alley': ('The Dark Alley','dark-alley','alley','You walk deeper into the mist. Will you survive? The original game did not complete this branch.'),
+    'dark_alley': ('The Dark Alley','dark-alley','alley','The mist swallows the daylight. A weathered lantern illuminates a narrow passage. A faded inscription is carved into the wall.'),
     'forest': ('Forest in east','forest','forest','The forest has tall trees reaching all the way to the sky. There is a rumour about this forest. Have you heard about it?'),
     'mountains': ('Mountains in north','mountain','mountain','The cliffs are sharp and steep. There is no way to climb without Iron Gloves.'),
     'snow': ('Snow in south','snow','snow','Without Snow Boots it is impossible to walk. You fall into the deep snow and something is moving beneath it!'),
@@ -70,15 +70,15 @@ def _options(s):
     if scene=='sleeping': return [('wake_up','Wake up')]
     if scene=='room': return [('search:drawer','Open the drawer'),('search:closet','Open the closet'),('search:window','Look out the window'),('go:inn','Return to the lobby')]
     if scene=='umbrella': return [('rumor:yes','Yes, tell me'),('back_town','Leave')]
-    if scene=='alley': return ([] if f.get('rumor')=='Tall trees blooms in winter' else [('go:green_hat','Woman in a green hat')])+[('go:wall','Woman facing the wall'),('talk:couple','Talk to the two women'),('inspect:door','Inspect the small door'),('go:dark_alley','Walk deeper into the mist'),('back_town','Return to town')]
+    if scene=='alley': return ([] if f.get('rumor')=='Tall trees blooms in winter' else [('go:green_hat','Woman in a green hat')])+([('go:round_room','Revisit the Round Room')] if f.get('iron_gloves') else [('go:wall','Woman facing the wall')])+[('talk:couple','Talk to the two women'),('inspect:door','Inspect the small door'),('go:dark_alley','Walk deeper into the mist'),('back_town','Return to town')]
     if scene=='green_hat' and f.get('rumor')=='Tall trees blooms in winter': return [('go:alley','Back to the alley')]
     if scene=='green_hat': return ([('rumor:answer','Ask about the rumour')] if f.get('rumor')=='rumor' else [])+[('talk:items','Ask about items'),('talk:weapons','Ask about weapons'),('talk:sleep','Ask about sleep'),('go:alley','Back to the alley')]
     if scene=='wall': return [('say:flag','Say “flag”'),('say:wing','Say “wing”'),('go:alley','Back to the alley')]
     if scene=='wall_offer': return [('go:round_room','Accept her challenge'),('go:alley','Decline')]
-    if scene=='dark_alley': return [('go:alley','Return to the alley')]
+    if scene=='dark_alley': return [('alley:investigate','Read the faded inscription'),('go:alley','Return to the alley')]
     if scene=='forest': return ([] if f.get('snow_trial') and f.get('rumor')=='Tall trees blooms in winter' else [('forest:rumor','Share the rumour')])+[('crossing','Return to the Crossing')]
     if scene=='mountains': return ([('climb:start','Climb with the Iron Gloves')] if f.get('iron_gloves') else [])+[('crossing','Return to the Crossing')]
-    if scene=='snow': return [('crossing','Return to the Crossing')] if f.get('snow_boots') else [('snow:escape','Try to escape the snow')]
+    if scene=='snow': return [('crossing','Return to the Crossing')] if f.get('snow_boots') else [('snow:escape','Try to escape the snow'),('crossing','Retreat to the Crossing')]
     if scene=='round_room': return [('inspect:paintings','Inspect paintings'),('inspect:flag','Clean the flag'),('inspect:left_wing','Inspect left wing'),('inspect:right_wing','Inspect right wing'),('inspect:statue','Inspect statue'),('touch:axe','Touch the axe'),('inspect:paper','Search the clay hand'),('burn:paper','Burn the paper'),('move:arm','Move the left arm'),('open:serpent','Open the door'),('go:alley','Return to the alley')]
     if scene=='basement': return [('basement:left','Explore the left tunnel'),('basement:right','Explore the right tunnel'),('go:round_room','Return to the Round Room')]
     return []
@@ -131,7 +131,7 @@ def handle(s,action,catalogue,rng,start_battle,log):
         say('Michelle helps the defeated party recover.'); return True
     if action.startswith('go:'):
         dest=action[3:]; travel(dest)
-        if dest=='library': f['white_present']=(rng.randint(0,8)>=3 and bool(f.get('slept_at_inn')))
+        if dest=='library': f['white_present']=bool(f.get('slept_at_inn'))
         if dest=='wall' and f.get('iron_gloves'):
             travel('alley');say('You have earned the Iron Gloves. The mysterious woman smiles and disappears into the mist.');return True
         if dest=='round_room': f['room_actions']=0
@@ -139,6 +139,10 @@ def handle(s,action,catalogue,rng,start_battle,log):
             f['rectangle_code']=str(rng.randint(1001,9898)); f['triangle_code']=''.join(str(rng.randint(0,9)) for _ in range(4))
         if dest=='green_hat' and f.get('rumor')=='Tall trees blooms in winter': say('The woman has vanished into the mist. Only her silhouette remains.')
         return True
+    if action=='alley:investigate':
+        text='In the age before winter, travellers carried their hopes through these streets and onward to the castle.'
+        s.setdefault('puzzle_data',{'items':[],'seen':{},'clues':{}})['clues']['alley_history']=text
+        say(text);return True
     if action=='explore':
         if not any(h['hp']>0 for h in s['party']): raise ValueError('Recover at the inn first.')
         f['chest_count']=f.get('chest_count',0)%6+1; travel('chest'); return True
@@ -155,7 +159,7 @@ def handle(s,action,catalogue,rng,start_battle,log):
             say('Nothing inside.'); s['chest_result']={'kind':'empty','quantity':0,'message':s['dialogue']}
         return True
     if action.startswith('sleep:'):
-        s['gil']-=price; f['slept_at_inn']=True
+        s['gil']-=price; f['slept_at_inn']=True; s['shop_stock']={}
         for h in s['party']: h.update(hp=h['max_hp'],mp=h['max_mp'],defending=False,poison_turns=0,paralyzed=False)
         f['room_type']='small' if action=='sleep:small' else 'grand'; travel('sleeping'); say('You spend the night at Abreheim Inn. HP and MP are fully restored.'); return True
     if action=='wake_up':

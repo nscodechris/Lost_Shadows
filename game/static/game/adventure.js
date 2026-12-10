@@ -1,8 +1,8 @@
 /* Adventure interaction. Server validates every use and combination. */
 (() => {
  const key='lost-shadows:preferences:'+document.body.dataset.player;
- const defaults={feedback:true,turns:true,damage:true,animations:true,motion:true,effects:true,ambience:true,soundLevel:'quiet',speed:'2500',art:'cinematic'};
- let prefs={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');for(const k of Object.keys(defaults)){if(typeof defaults[k]==='boolean'&&typeof saved[k]==='boolean')prefs[k]=saved[k];}if(['1000','2500','4000','manual'].includes(saved.speed))prefs.speed=saved.speed;if(['cinematic','original','immersive'].includes(saved.art))prefs.art=saved.art;if(['quiet','normal','loud'].includes(saved.soundLevel))prefs.soundLevel=saved.soundLevel;}catch(_){}
+ const defaults={feedback:true,turns:true,damage:true,animations:true,motion:true,effects:true,ambience:true,soundLevel:'quiet',effectsVolume:'0.22',ambienceVolume:'0.12',speed:'2500',art:'cinematic'};
+ let prefs={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');for(const k of Object.keys(defaults)){if(typeof defaults[k]==='boolean'&&typeof saved[k]==='boolean')prefs[k]=saved[k];}if(['1000','2500','4000','manual'].includes(saved.speed))prefs.speed=saved.speed;if(['cinematic','original','immersive'].includes(saved.art))prefs.art=saved.art;if(['quiet','normal','loud'].includes(saved.soundLevel))prefs.soundLevel=saved.soundLevel;for(const k of ['effectsVolume','ambienceVolume']){if(saved[k]!==undefined&&Number.isFinite(Number(saved[k])))prefs[k]=String(Math.max(0,Math.min(1,Number(saved[k]))));else if(saved.soundLevel&&k==='effectsVolume')prefs[k]=String(({quiet:.22,normal:.42,loud:.65})[prefs.soundLevel]);}}catch(_){}
  let selected='',label='',reveal=false;
  function sync(){
   document.body.dataset.battleArt=prefs.art;
@@ -109,7 +109,9 @@
  }
  function use(item,target){if(item&&target)submit(`puzzle:use:${item}:${target}`);}
  function combine(a,b){if(a&&b&&a!==b)submit(`puzzle:combine:${a}:${b}`,document.querySelector('#inventory-panel[open]')?'inventory-panel':'');}
- document.addEventListener('change',e=>{const el=e.target.closest('[data-game-pref]');if(!el)return;prefs[el.dataset.gamePref]=el.type==='checkbox'?el.checked:el.value;try{localStorage.setItem(key,JSON.stringify(prefs));}catch(_){}sync();});
+ function updatePreference(e){const el=e.target.closest('[data-game-pref]');if(!el)return;if(e.type==='input'&&el.type!=='range')return;const k=el.dataset.gamePref;if(!(k in defaults))return;prefs[k]=el.type==='checkbox'?el.checked:el.type==='range'?String(Math.max(0,Math.min(1,Number(el.value)))):el.value;try{localStorage.setItem(key,JSON.stringify(prefs));}catch(_){}sync();}
+ document.addEventListener('change',updatePreference);
+ document.addEventListener('input',updatePreference);
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-dismiss-reward]')){e.target.closest('.discovery-reward')?.remove();return;}
   if(e.target.closest('[data-pouch-scene]')){document.querySelector('#inventory-panel[open]')?.close();return;}

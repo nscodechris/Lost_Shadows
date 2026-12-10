@@ -1,0 +1,213 @@
+{
+  "mountain_cliff": {
+    "filename": "scene-mountain-cliff.webp",
+    "label": "Cliff face",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. First-person perspective halfway up a steep rocky cliff, NOT a road or flat courtyard. Snowy valley far below, a visible safe ledge and glowing lantern at x26%, y43%; unstable dark shale path at x75%, y45%. Both choices visibly distinct, no people blocking routes.",
+    "size": "1536x864",
+    "references": [
+      "scene-mountains.webp"
+    ],
+    "group": "scenes"
+  },
+  "mountain_ledge": {
+    "filename": "scene-mountain-ledge.webp",
+    "label": "Mountain ledge",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Close first-person view on a narrow exposed ledge, a small loose stone handhold at x32%, y56%, and sturdy weathered tree branch at x70%, y49% leading to a dark opening. Valley and height visible. No flat plaza.",
+    "size": "1536x864",
+    "references": [
+      "scene-mountains.webp"
+    ],
+    "group": "scenes"
+  },
+  "cave_entrance": {
+    "filename": "scene-mountain-cave-entrance.webp",
+    "label": "Cave entrance",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. An exterior rocky cave mouth at the end of the climbing route, two flaming torches framing a dark tunnel centered at x52%, y47%. Do not show the centaur skeleton or carved doors; those are beyond this entrance.",
+    "size": "1536x864",
+    "references": [
+      "scene-mountains.webp",
+      "scene-cave.webp"
+    ],
+    "group": "scenes"
+  },
+  "basement_trap": {
+    "filename": "scene-basement-trap.webp",
+    "label": "Basement dark tunnel",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. A narrow descending underground passage, broken stair and ominous darkness ahead, dim torch lighting, original basement architectural motifs. No visible monsters.",
+    "size": "1536x864",
+    "references": [
+      "scene-basement.webp"
+    ],
+    "group": "scenes"
+  },
+  "basement_treasure": {
+    "filename": "scene-basement-treasure.webp",
+    "label": "Basement treasure alcove",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. A secret basement alcove with the remains of an ancient stone treasury, a closed brass treasure chest centered on a pedestal, visible floor and exit.",
+    "size": "1536x864",
+    "references": [
+      "scene-basement.webp",
+      "treasure-chest.webp"
+    ],
+    "group": "scenes"
+  },
+  "iron_gloves": {
+    "filename": "clue-iron-gloves.webp",
+    "label": "Iron Gloves",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Pair of rugged iron climbing gauntlets with leather straps and worn metal gripping surfaces, isolated centered object on ornate dark navy inventory card, clear silhouette. Not a weapon.",
+    "size": "1024x1024",
+    "references": [
+      "item-ring.webp",
+      "item-armor.webp"
+    ],
+    "group": "clues"
+  },
+  "winter_pendant": {
+    "filename": "clue-winter-pendant.webp",
+    "label": "Winter pendant",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Silver antique pendant, crescent moon reflecting above rippled water engraving, blue stone, matching ornate dark navy item card, centered.",
+    "size": "1024x1024",
+    "references": [
+      "item-ring.webp"
+    ],
+    "group": "clues"
+  },
+  "snow_discovery": {
+    "filename": "scene-snow-pass-discovery.webp",
+    "label": "Frozen bridge with satchel",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Edit supplied frozen bridge painting; maintain every major feature, framing and existing rune positions. Add a clearly visible frost-covered leather traveller satchel tied by a strap at x13%, y58%, visible within central landscape crop. Do not remove bridge, lantern or chest.",
+    "size": "1536x864",
+    "references": [
+      "scene-snow-pass.webp"
+    ],
+    "group": "scenes"
+  },
+  "moonwell_discovery": {
+    "filename": "scene-moonwell-discovery.webp",
+    "label": "Moonwell reflection",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Edit supplied moonwell scene, preserve existing layout, rune positions and landmarks exactly; add a subtle crescent-shaped reflection in water at x49%, y85%, no text.",
+    "size": "1536x864",
+    "references": [
+      "scene-moonwell.webp"
+    ],
+    "group": "scenes"
+  },
+  "intro_world": {
+    "filename": "cinematic-intro-world.webp",
+    "label": "Prologue: dying world",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Wide cinematic view of a once flourishing world now torn by unnatural climate: flooded desert, snow on forests in distance, two tiny travellers silhouetted. Atmospheric, melancholic, original world mythology.",
+    "size": "1536x864",
+    "references": [
+      "scene-crossing.webp",
+      "scene-mountains.webp"
+    ],
+    "group": "scenes"
+  },
+  "intro_heroes": {
+    "filename": "cinematic-intro-heroes.webp",
+    "label": "Prologue: two travellers",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Wide cinematic shot of the two supplied original game protagonists standing together against a fractured landscape, their expressions determined but uncertain, maintain visual continuity with reference portraits; avoid recognizable franchise symbols.",
+    "size": "1536x864",
+    "references": [
+      "cloud.webp",
+      "elena.webp",
+      "scene-crossing.webp"
+    ],
+    "group": "scenes"
+  },
+  "intro_portal": {
+    "filename": "cinematic-intro-portal.webp",
+    "label": "Prologue: portal opens",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Cinematic wide scene of the Portal of Time opening, the two travellers silhouetted before a luminous ancient gateway. Preserve portal design and overall color identity.",
+    "size": "1536x864",
+    "references": [
+      "portal.webp",
+      "cloud.webp",
+      "elena.webp"
+    ],
+    "group": "scenes"
+  },
+  "ending_heroes": {
+    "filename": "cinematic-ending-heroes.webp",
+    "label": "Ending: companions",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Two travellers quietly standing side by side, looking towards the distant castle after the winter trials; warm dawn, relief and friendship, original portraits as continuity reference.",
+    "size": "1536x864",
+    "references": [
+      "cloud.webp",
+      "elena.webp",
+      "scene-castle-approach.webp"
+    ],
+    "group": "scenes"
+  },
+  "ending_valley": {
+    "filename": "cinematic-ending-valley.webp",
+    "label": "Ending: valley reveal",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Sweeping aerial fantasy vista revealing the Abreheim region and a much larger unknown world beyond the castle, distant roads and ranges, hopeful dawn.",
+    "size": "1536x864",
+    "references": [
+      "region-map.webp",
+      "scene-castle-approach.webp"
+    ],
+    "group": "scenes"
+  },
+  "ending_castle": {
+    "filename": "cinematic-ending-castle.webp",
+    "label": "Ending: castle awaits",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Wide cinematic view of the imposing castle gate from below at dawn, two tiny travelling silhouettes in foreground, room for subtitle overlay, majestic but mysterious.",
+    "size": "1536x864",
+    "references": [
+      "scene-castle-approach.webp"
+    ],
+    "group": "scenes"
+  },
+  "portrait_umbrella_girl": {
+    "filename": "npc-umbrella-girl.webp",
+    "label": "Umbrella girl",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. A thoughtful young adult woman holding a pale pink umbrella, chest-up portrait, kind but knowing expression. Match the character and costume in the reference scene, isolated portrait with subtle dark background.",
+    "size": "1024x1024",
+    "references": [
+      "scene-town.webp"
+    ],
+    "group": "clues"
+  },
+  "portrait_green_hat": {
+    "filename": "npc-green-hat.webp",
+    "label": "Woman in a green hat",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. A mysterious adult woman with green hat and dark green cloak, chest-up portrait in fog. Match the character and costume in the reference scene, isolated portrait with subtle dark background.",
+    "size": "1024x1024",
+    "references": [
+      "scene-alley.webp"
+    ],
+    "group": "clues"
+  },
+  "portrait_wall": {
+    "filename": "npc-wall.webp",
+    "label": "Woman facing the wall",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. A reserved adult woman wearing the blue cloak seen in the alley, turned slightly toward viewer, thoughtful expression. Match the character and costume in the reference scene, isolated portrait with subtle dark background.",
+    "size": "1024x1024",
+    "references": [
+      "scene-alley.webp"
+    ],
+    "group": "clues"
+  },
+  "portrait_michelle": {
+    "filename": "npc-michelle.webp",
+    "label": "Michelle",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. Friendly adult innkeeper Michelle, wearing blue and gold dress, chest-up portrait in warm inn light. Match the character and costume in the reference scene, isolated portrait with subtle dark background.",
+    "size": "1024x1024",
+    "references": [
+      "scene-inn.webp"
+    ],
+    "group": "clues"
+  },
+  "portrait_rival": {
+    "filename": "npc-rival.webp",
+    "label": "Basement challenger",
+    "prompt": "Use the supplied Lost Shadows original game art as the visual reference. Richly detailed high fantasy painted realism, antique gold and deep blue accents. No text, numbers, UI or watermark. The mysterious adult woman who challenges the travellers, a playful knowing expression, warm underground torch light. Match the character and costume in the reference scene, isolated portrait with subtle dark background.",
+    "size": "1024x1024",
+    "references": [
+      "scene-basement-challenge.webp"
+    ],
+    "group": "clues"
+  }
+}

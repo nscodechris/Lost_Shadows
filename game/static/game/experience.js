@@ -9,8 +9,10 @@
  const anchor=document.body.dataset.sfxAnchor;
  const Ctx=window.AudioContext||window.webkitAudioContext;
  let context=null, unlocked=false, ambient=null, desired='', generation=0, pending='', active=new Set(), lastEffect=0,effectEpoch=0;
- const buffers=new Map();
- function level(){return ({quiet:.22,normal:.42,loud:.65})[settings().soundLevel]||.22;}
+ const buffers=new Map(), effectGains=new Map();
+ function volume(key,fallback){const value=settings()[key];return value===undefined||!Number.isFinite(Number(value))?fallback:Math.max(0,Math.min(1,Number(value)));}
+ function level(){return volume('effectsVolume',({quiet:.22,normal:.42,loud:.65})[settings().soundLevel]||.22);}
+ function ambientLevel(){return volume('ambienceVolume',level()*.24);}
  async function buffer(name){
    if(!anchor||!known.has(name)||!context)return null;
    if(!buffers.has(name)){
@@ -28,19 +30,20 @@
    const scene=q('.world-scene[data-scene]');
    if(!scene)return '';
    const s=scene.dataset.scene;
-   if(['mountains','snow','snow_pass','castle_approach','crossing'].includes(s))return 'ambient-wind';
-   if(/forest|root|moonwell/.test(s))return 'ambient-forest';
-   if(/cave|basement|tunnel/.test(s))return 'ambient-cave';
+   if(['mountains','climb','climb_left','snow','snow_pass','castle_approach','crossing'].includes(s))return 'ambient-wind';
+   if(/forest|moonwell/.test(s))return 'ambient-forest';
+   if(/cave|basement|tunnel|tree_door|lion_door/.test(s))return 'ambient-cave';
    if(/inn|reception|lobby|room/.test(s)&&s!=='round_room')return 'ambient-fire';
    return 'ambient-room';
  }
  async function sync(){
    const prefs=settings();
+   for(const gain of effectGains.values())gain.gain.value=level();
    if(prefs.effects===false){effectEpoch++;for(const s of active){try{s.stop();}catch(_){}}active.clear();}
    desired=prefs.ambience!==false&&!document.hidden?sceneBed():'';
    if(!desired){if(ambient||pending)stopAmbient();return;}
    if(!unlocked||!context||context.state!=='running')return;
-   if(ambient?.name===desired){ambient.gain.gain.value=level()*.24;return;}
+   if(ambient?.name===desired){ambient.gain.gain.value=ambientLevel();return;}
    if(pending===desired)return;
    stopAmbient();
    const token=generation,name=desired;pending=name;
@@ -49,7 +52,7 @@
    pending='';
    if(!data||desired!==name||document.hidden||settings().ambience===false||context.state!=='running')return;
    const source=context.createBufferSource(),gain=context.createGain();
-   source.buffer=data;source.loop=true;gain.gain.value=level()*.24;
+   source.buffer=data;source.loop=true;gain.gain.value=ambientLevel();
    source.connect(gain);gain.connect(context.destination);source.start();
    ambient={source,gain,name};
  }
@@ -81,8 +84,8 @@
    if(active.size>=4){try{active.values().next().value.stop();}catch(_){}}
    const source=context.createBufferSource(),gain=context.createGain();
    source.buffer=data;gain.gain.value=level();source.connect(gain);gain.connect(context.destination);
-   source.onended=()=>{active.delete(source);source.disconnect();gain.disconnect();};
-   active.add(source);source.start();
+   source.onended=()=>{active.delete(source);effectGains.delete(source);source.disconnect();gain.disconnect();};
+   active.add(source);effectGains.set(source,gain);source.start();
  }
  function capture(root,action){
    if(!root)return {};
@@ -95,7 +98,7 @@
    return {scene:q('[data-scene]',root)?.dataset.scene,position:b?{x:b.left+b.width/2,y:b.top+b.height/2}:null,src:art?.getAttribute('src')};
  }
  function pulse(root,target,kind,old){
-   const el=target.startsWith('rune:')?[...root.querySelectorAll('[data-rune]')].find(x=>x.dataset.rune===target.slice(5)):[...root.querySelectorAll('[data-puzzle-target]')].find(x=>x.dataset.puzzleTarget===target);
+   const el=target.startsWith('rune:')?[...root.querySelectorAll('[data-rune]')].find(x=>x.dataset.rune===target.slice(5)&&x.getClientRects().length):[...root.querySelectorAll('[data-puzzle-target]')].find(x=>x.dataset.puzzleTarget===target);
    if(el){
      el.classList.remove('interaction-success','interaction-neutral');void el.offsetWidth;
      el.classList.add(['no-change','inspect'].includes(kind)?'interaction-neutral':'interaction-success');

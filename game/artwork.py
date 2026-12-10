@@ -39,7 +39,9 @@ SPELL_ART = {
 
 def scene_image(scene, phase, state=None):
     if phase != 'battle':
-        special={'tic_tac_toe':'basement-challenge','tree_door':'root-shrine','lion_door':'lion-sanctuary','snow_pass':'snow-pass','forest_gate':'winter-gate','forest_depths':'moonwell','castle_approach':'castle-approach'}.get(scene)
+        enhanced={'snow_pass':'snow-pass-discovery','forest_depths':'moonwell-discovery'}.get(scene)
+        if enhanced and (_ASSET_DIR/f'scene-{enhanced}.webp').is_file():return enhanced
+        special={'climb':'mountain-cliff','climb_left':'mountain-ledge','cave_entrance':'mountain-cave-entrance','basement_trap':'basement-trap','basement_chest':'basement-treasure','tic_tac_toe':'basement-challenge','tree_door':'root-shrine','lion_door':'lion-sanctuary','snow_pass':'snow-pass','forest_gate':'winter-gate','forest_depths':'moonwell','castle_approach':'castle-approach'}.get(scene)
         if special and (_ASSET_DIR/f'scene-{special}.webp').is_file():return special
         # Optional approved replacements, originals remain on disk.
         if scene in ('town','umbrella') and (_ASSET_DIR/'scene-town-lisa.webp').is_file():

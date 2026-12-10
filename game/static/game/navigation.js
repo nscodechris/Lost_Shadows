@@ -151,7 +151,7 @@
    main.replaceWith(next);document.title=doc.title;bindFraming();
    window.scrollTo({top:0,left:0,behavior:'instant'});
    if(response.url!==location.href)history.replaceState(null,'',response.url);
-   window.LostShadowsAudio?.bind();window.LostShadowsCharacters?.();window.LostShadowsPreferences?.clear();window.LostShadowsMobile?.sync();queueFraming();
+   window.LostShadowsAudio?.bind();window.LostShadowsCharacters?.();window.LostShadowsPreferences?.clear();window.LostShadowsMobile?.sync();window.LostShadowsChapter?.bind();queueFraming();
 
    const sheet=openSheet&&document.getElementById(openSheet);
    if(sheet&&openSheet!=='map-panel'&&!(openSheet==='puzzle-panel'&&next.querySelector('.battle-stage'))&&typeof sheet.showModal==='function'){sheet.showModal();window.LostShadowsMobile?.panelState(sheet,action);const notice=next.querySelector('.notice');if(notice)sheet.querySelector('.rpg-dialog-content, .sheet-header')?.prepend(notice);if(openSheet==='inventory-panel'&&action.startsWith('puzzle:combine:')){

@@ -66,7 +66,8 @@ def new_game(request):
     return redirect('play',pk=a.pk)
 
 def get_catalogue():
-    return {(d.category,d.key):d.data['values'] for d in Definition.objects.all()}
+    from engine.economy import row
+    return {(d.category,d.key):row(d.category,d.key,d.data['values']) for d in Definition.objects.all()}
 
 USABLE_ITEMS = ('potion', 'ether', 'antidote', 'phoenix_down', 'silver_dust')
 
@@ -95,7 +96,8 @@ def play(request,pk):
     feedback=request.session.pop(f"action_feedback:{pk}", None)
     if not feedback or feedback.get("revision")!=a.revision: feedback=None
     if s['phase'] in ('prologue','chapter_intro'):
-        return render(request,'game/prologue.html',{'adventure':a,'s':s,'passages':PASSAGES,'chapter_text':CHAPTER_TEXT,'track':'intro' if s['phase']=='prologue' else 'prologue'})
+        intro_shots=[name if (Path(__file__).parent/'static'/'game'/name).is_file() else fallback for name,fallback in [('cinematic-intro-world.webp','portal.webp'),('cinematic-intro-heroes.webp','scene-crossing.webp'),('cinematic-intro-portal.webp','portal.webp')]]
+        return render(request,'game/prologue.html',{'intro_movie':(Path(__file__).parent/'static'/'game'/'chapter-intro.mp4').is_file(),'intro_shots':intro_shots,'adventure':a,'s':s,'passages':PASSAGES,'chapter_text':CHAPTER_TEXT,'track':'intro' if s['phase']=='prologue' else 'prologue'})
     phase=s['phase']; scene=current_scene(s); title,scene_track,art,description=SCENES[scene]; track=soundtrack.select_track(settings.BASE_DIR,scene,phase,scene_track,s.get('chapter1_boss'))
     if scene=='snow' and s.get('story_flags',{}).get('snow_boots'):description='With Snow Boots, the southern snow can now be crossed. Follow the frozen pass.'
     chest_result=s.get('chest_result')
@@ -108,19 +110,19 @@ def play(request,pk):
         chest_result=None
     elif chest_result:
         chest_result=dict(chest_result, art={'potion':'reward-chest-potion.webp','empty':'reward-chest-empty.webp','gil':'reward-chest-gil.webp'}.get(chest_result.get('kind'),'treasure-chest.webp'))
+    catalogue=get_catalogue()
     shop=[]; browse=[]
     if phase=='town' and scene=='item_shop':
         for d in Definition.objects.filter(category='abreheim'):
-            name,price,initial=d.data['values']; shop.append({'key':name,'label':name.replace('_',' ').title(),'price':price,'stock':s['shop_stock'].get(name,initial)})
+            name,price,initial=catalogue[('abreheim',d.key)]; shop.append({'key':name,'label':name.replace('_',' ').title(),'price':price,'stock':s['shop_stock'].get(name,initial)})
     if scene=='weapon_shop' and phase=='town':
-        browse=[{'key':d.key,'label':d.key.title(),'price':d.data['values'][2], 'verb':'buygear'} for d in Definition.objects.filter(category='shop_buy')]
+        browse=[{'key':d.key,'label':d.key.title(),'price':catalogue[('shop_buy',d.key)][2], 'verb':'buygear'} for d in Definition.objects.filter(category='shop_buy')]
     if scene=='materia_shop' and phase=='town':
-        browse=[{'key':d.key,'label':d.key.title(),'price':d.data['values'][3], 'verb':'buyspell'} for d in Definition.objects.filter(category='magic') if isinstance(d.data['values'][3],int)]
+        browse=[{'key':d.key,'label':d.key.title(),'price':catalogue[('magic',d.key)][3], 'verb':'buyspell'} for d in Definition.objects.filter(category='magic') if isinstance(d.data['values'][3],int)]
     for item in shop+browse:
         key=item['key'].lower().replace('_',' ')
         item['art']=({'blade storm':'blade-storm','excalibur':'excalibur','sand storm':'sand-storm','wind storm':'wind-storm','light armor':'light-armor','heavy armor':'armor','silver ring':'ring','the mark of the serpents':'serpent-ring'}.get(key,'sword') if item.get('verb')=='buygear' else item_image(key))
     party=[]
-    catalogue=get_catalogue()
     for idx,h in enumerate(s['party']):
         weapon=catalogue.get(('weapon_powers',h['weapon']))
         spell=catalogue.get(('magic','fire'),['fire',8,4])
@@ -205,17 +207,37 @@ def play(request,pk):
         if reward.get('art') and not (Path(__file__).parent/'static'/'game'/reward['art']).is_file():
             reward.pop('art',None)
     navigation_points, remaining_choices=scene_ui.context(scene,phase,choices,puzzle,bool(shop or browse))
+    if scene in ('climb','climb_left','cave_entrance') and scene_image in ('mountains','cave'):
+        # Until approved new art is installed, do not pretend the generic image contains these objects.
+        fallback_actions={action for action,_ in choices if action.startswith(('climb:','cave:fight'))}
+        remaining_choices += [(action,label) for action,label in choices if action in fallback_actions and (action,label) not in remaining_choices]
+        navigation_points=[point for point in navigation_points if point.get('action') not in fallback_actions]
+    from engine.journey import objective
+    journey_objective=objective(s)
     chapter_trial=None
     if scene in chapter_one.SEQUENCES and phase=='explore':
         f=s.get('story_flags',{}); done=f.get({'tree_door':'root_trial','forest_gate':'winter_gate','snow_pass':'snow_cache','forest_depths':'moonwell'}[scene]); key=scene+'_sequence'
-        chapter_trial=dict(title=title,hint=puzzles.data(s).get('clues',{}).get(scene,description),progress=len(chapter_one.SEQUENCES[scene]) if done else f.get(key,0),total=len(chapter_one.SEQUENCES[scene]),status='Complete' if done else (s.get('dialogue') or 'Examine the inscription.'))
+        current_note=s.get('dialogue','') if feedback and not (feedback.get('interaction') or {}).get('moved') else ''
+        chapter_trial=dict(note=current_note,actions=[(action,label) for action,label in choices if action.startswith('chapter1:rune:')],title=title,hint=puzzles.data(s).get('clues',{}).get(scene,description),progress=len(chapter_one.SEQUENCES[scene]) if done else f.get(key,0),total=len(chapter_one.SEQUENCES[scene]),status='Complete' if done else (s.get('dialogue') if s.get('dialogue','').startswith(('A carving glows.','The carvings fade.')) else 'Examine the inscription.'))
+    from engine.minigame import LINES
+    board=s.get('story_flags',{}).get('ttt',{}).get('board',[])
+    ttt_line=next((line for line in LINES if len(board)==9 and board[line[0]] and len({board[i] for i in line})==1),())
+    def cinematic_art(preferred,fallback):
+        return preferred if (Path(__file__).parent/'static'/'game'/preferred).is_file() else fallback
+    ending_shots=[
+        dict(art=cinematic_art('cinematic-ending-heroes.webp','scene-crossing.webp'),title='A world worth saving',text=f'{s["party"][0]["name"]}: We thought the portal would give us an answer. Instead, it gave us a world to understand.'),
+        dict(art=cinematic_art('cinematic-ending-valley.webp','scene-'+scene_image+'.webp'),title='Beyond the winter gate',text=f'{s["party"][1]["name"]}: The people of Abreheim are part of our story now. Whatever waits beyond the castle, we face it together.'),
+        dict(art=cinematic_art('cinematic-ending-castle.webp','scene-'+scene_image+'.webp'),title='Chapter I complete',text='The castle awaits. Chapter II is a new road. Continue exploring, training and gathering supplies at your own pace.'),
+    ]
+    npc_key={'umbrella':'umbrella-girl','green_hat':'green-hat','wall':'wall','wall_offer':'wall','reception':'michelle','tic_tac_toe':'rival'}.get(scene)
+    npc_portrait=f'npc-{npc_key}.webp' if npc_key and (Path(__file__).parent/'static'/'game'/f'npc-{npc_key}.webp').is_file() else ''
     box_cards=[]
     if scene=='round_room':
         for shape in ('rectangle','triangle'):
             opened=bool(s.get('story_flags',{}).get(shape+'_opened'))
             filename=f'lock-{shape}-'+('open' if opened else 'closed')+'.webp'
             box_cards.append(dict(shape=shape,opened=opened,art=filename if (Path(__file__).parent/'static'/'game'/filename).is_file() else '',field=shape+'_code'))
-    return render(request,'game/play.html',{'adventure':a,'s':s,'box_cards':box_cards,'chapter_trial':chapter_trial,'feedback':feedback,'discoveries':discoveries,'clue_cards':reward_ui.clue_cards(s),'puzzle':puzzle,'map_art':map_art,'navigation_points':navigation_points,'remaining_choices':remaining_choices,'conversation_scene':scene in scene_ui.DIALOGUE_SCENES,'victory_report':s.get('victory_report') if phase=='victory' else None,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'music_version':soundtrack.track_version(settings.BASE_DIR,track),'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
+    return render(request,'game/play.html',{'adventure':a,'s':s,'journey_objective':journey_objective,'ending_shots':ending_shots,'ending_movie':(Path(__file__).parent/'static'/'game'/'chapter-ending.mp4').is_file(),'ttt_line':ttt_line,'npc_portrait':npc_portrait,'box_cards':box_cards,'chapter_trial':chapter_trial,'feedback':feedback,'discoveries':discoveries,'clue_cards':reward_ui.clue_cards(s),'puzzle':puzzle,'map_art':map_art,'navigation_points':navigation_points,'remaining_choices':remaining_choices,'conversation_scene':scene in scene_ui.DIALOGUE_SCENES,'victory_report':s.get('victory_report') if phase=='victory' else None,'party':party,'active':party[s['turn']], 'shop':shop,'browse':browse,'track':track,'music_version':soundtrack.track_version(settings.BASE_DIR,track),'scene':scene,'scene_title':title,'scene_art':art,'scene_image':scene_image,'battle_scene_file':battle_scene,'battle_view':battle_view,'battle_painted':bool(battle and battle['painted']),'chest_result':chest_result,'chest_open_action':chest_open_action,'ambush_message':ambush_message,'scene_description':description,'npc':{'item_shop':'lisa','weapon_shop':'ophelia','materia_shop':'mystica','inn':'michelle','reception':'michelle'}.get(scene,''),'choices':choices,'map_nodes':map_nodes,'enemies':enemies,'target':s.get('target',0),'ttt':s.get('story_flags',{}).get('ttt',{}),'can_manage':phase in ('town','explore') and scene not in ('sleeping','chest','tic_tac_toe'),'story':s.get('story_flags',{}),'inventory_entries':inventory_entries,'log_entries':log_entries,'journal_groups':journal_groups,'save_slots':request.user.adventures.all(),'inventory':[(k.replace('_',' ').title(),v) for k,v in s['inventory'].items() if v>0]})
 
 @login_required
 @require_POST

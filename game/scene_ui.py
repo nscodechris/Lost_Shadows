@@ -6,14 +6,14 @@ POINTS = {
  'reception': {'go:inn':(50,91)},
  'library': {'talk:white':(80,60),'talk:journal':(25,57),'go:inn':(94,91)},
  'room': {'search:drawer':(37,54),'search:closet':(13,40),'search:window':(34,28),'go:inn':(50,93)},
- 'alley': {'go:green_hat':(17,42),'go:wall':(40,54),'talk:couple':(86,57),'inspect:door':(51,48),'go:dark_alley':(68,39),'back_town':(50,93)},
+ 'alley': {'go:round_room':(40,54),'go:green_hat':(17,42),'go:wall':(40,54),'talk:couple':(86,57),'inspect:door':(51,48),'go:dark_alley':(68,39),'back_town':(50,93)},
  'green_hat': {'go:alley':(50,93)},
  'wall': {'go:alley':(50,93)},
  'wall_offer': {'go:alley':(50,93)},
  'umbrella': {'rumor:yes':(79,63),'back_town':(50,93)},
  'crossing': {'town':(8,67),'go:mountains':(56,44),'go:forest':(86,47),'go:snow':(50,92),'explore':(46,69)},
  'round_room': {'go:alley':(96,83)},
- 'dark_alley': {'go:alley':(50,93)},
+ 'dark_alley': {'go:alley':(50,93),'alley:investigate':(70,49)},
  'item_shop': {'back_town':(50,93)},
  'weapon_shop': {'back_town':(50,93)},
  'materia_shop': {'back_town':(50,93)},
@@ -36,6 +36,14 @@ POINTS['cave'].update({'chapter1:tree':(13,50),'chapter1:lion':(86,50)})
 POINTS['mountains']['chapter1:cave']=(50,40)
 POINTS['snow'].update({'chapter1:snow':(53,42),'crossing':(50,93)})
 POINTS['forest']['chapter1:gate']=(86,38)
+POINTS['climb']={'climb:left':(26,43),'climb:right':(75,45)}
+POINTS['climb_left']={'climb:stone':(32,56),'climb:branch':(70,49)}
+POINTS['cave_entrance']={'cave:fight':(52,47),'crossing':(50,93)}
+POINTS['round_room']['chapter1:ward']=(48,29)
+POINTS['crossing']['chapter1:camp']=(18,76)
+for _scene in ('inn','crossing','mountains','snow','forest','castle_approach'):
+    POINTS[_scene]['chapter1:talk:party']=(9,84)
+POINTS['castle_approach']['chapter1:finish']=(50,76)
 SHOP_POINTS={'item_shop':(70,43),'weapon_shop':(25,44),'materia_shop':(37,43)}
 EXITS={'back_town','crossing','go:inn','go:alley','go:round_room','leave_chest'}
 EXITS.update({'chapter1:cave','chapter1:forest','chapter1:gate','chapter1:depths'})

@@ -2,9 +2,9 @@
 import random
 
 PASSAGES = (
-    'After many decades of miss using the planet.\nOur planet has now become hard to live on\nThe wind is uneven, the rain falls like waterfalls in the desserts\nand snow are covering the rain forest.',
-    'There is one way to stop this madness\nbut it will take a lot of courage to do it.\nHopefully you two can give the planet\nthe humanity\na new place to live on......',
-    'Cause you have been chosen!!\nStanding in front of the portal of time\nthe portal that will lead you to the worlds of times\nand will be able to change the destiny of our planet!!\nWill you enter with your mind or heart?',
+    'For decades humanity took more from the planet than it could give. Now rain falls in the deserts and snow buries the forests. Two travellers stand at the edge of a world they no longer recognise.', 
+    'One carries a sword and a promise to protect the people left behind. The other searches for the truth beneath the old legends. Neither knows where the Portal of Time will lead, only that turning back will not save their home.', 
+    'The portal opens. Beyond its light lie worlds whose histories are woven together. The first step belongs to you: will you enter with your mind or your heart?', 
 )
 CHAPTER_TEXT = 'You open your eyes......'
 RING = 'the mark of the serpents'

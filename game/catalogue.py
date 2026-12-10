@@ -6,4 +6,5 @@ def records():
     for category,table in raw.items():
         # Preserve duplicate/blank column labels in ordered arrays rather than a lossy dict.
         for row in table[1:]:
-            yield category,str(row[0]),{'columns':table[0],'values':row}
+            from engine.economy import row as price_row
+            yield category,str(row[0]),{'columns':table[0],'values':price_row(category,str(row[0]),row)}

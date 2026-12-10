@@ -21,7 +21,7 @@ def discoveries(before, after, action):
     if after.get('gil',0)>before.get('gil',0):
         result.append(dict(label='Gil', quantity=after['gil']-before['gil'], pouch=False))
     if after.get('story_flags',{}).get('iron_gloves') and not before.get('story_flags',{}).get('iron_gloves'):
-        result.append(dict(label='Iron Gloves', quantity=1, pouch=False,
+        result.append(dict(label='Iron Gloves', quantity=1, pouch=False,art='clue-iron-gloves.webp',
                            description='You can now attempt the northern cliffs.'))
     if after.get('story_flags',{}).get('snow_boots') and not before.get('story_flags',{}).get('snow_boots') and not after.get('inventory',{}).get('snow_boots'):
         result.append(dict(label='Snow Boots',quantity=1,pouch=False,art='clue-snow-boots.webp',description='Cross the southern drifts safely.'))
@@ -38,6 +38,9 @@ CLUE_META={
     'note':('Folded note','The Round Room'),
     'burned_note':('Hidden message','The Round Room'),
     'old_hatch':('Awakened mechanism','The Round Room'),
+    'alley_history':('A forgotten age','Abreheim · Dark alley'),
+    'winter_traveller':('Lost traveller’s pendant','Southern Snow'),
+    'winter_memory':('A traveller’s memory','Eastern Forest'),
     'tree_door':('Root shrine riddle','Northern Mountains'),
     'snow_pass':('Frozen chest engraving','Southern Snow'),
     'forest_gate':('Winter gate inscription','Eastern Forest'),

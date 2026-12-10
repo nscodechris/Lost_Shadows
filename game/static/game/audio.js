@@ -4,8 +4,24 @@
  document.body.append(audio);
  const key='lost-shadows-audio';let prev={};try{prev=JSON.parse(sessionStorage.getItem(key)||'{}')}catch(_){}
  let enabled=!!prev.on;
- audio.volume=Number.isFinite(prev.volume)?Math.max(0,Math.min(1,prev.volume)):.3;
- const save=()=>{try{sessionStorage.setItem(key,JSON.stringify({on:enabled,track:audio.dataset.track,src:audio.getAttribute('src'),time:audio.currentTime,volume:audio.volume}))}catch(_){}};
+ let volume=Number.isFinite(prev.volume)?Math.max(0,Math.min(1,prev.volume)):.3;
+ let musicContext=null,musicGain=null;
+ function applyVolume(){if(musicGain){audio.volume=1;musicGain.gain.value=volume;}else audio.volume=volume;}
+ applyVolume();
+ // iOS may ignore HTMLMediaElement.volume; a user-activated Web Audio
+ // gain node provides actual application-level volume control.
+ function unlockMixer(e){
+   if(!e.isTrusted)return;
+   const Ctx=window.AudioContext||window.webkitAudioContext;
+   if(!Ctx)return;
+   try{
+     if(!musicContext){musicContext=new Ctx();const gain=musicContext.createGain();const source=musicContext.createMediaElementSource(audio);source.connect(gain);gain.connect(musicContext.destination);musicGain=gain;applyVolume();}
+     if(musicContext.state!=='running')musicContext.resume().catch(()=>{});
+   }catch(_){}
+ }
+ document.addEventListener?.('click',unlockMixer,true);
+ document.addEventListener?.('input',e=>{if(e.target.getAttribute?.('aria-label')==='Music volume')unlockMixer(e);},true);
+ const save=()=>{try{sessionStorage.setItem(key,JSON.stringify({on:enabled,track:audio.dataset.track,src:audio.getAttribute('src'),time:audio.currentTime,volume:volume}))}catch(_){}};
  const update=()=>{
    const t=document.getElementById('audio-toggle');
    if(t){t.textContent=enabled?'♪ Mute music':'♪ Enable music';t.setAttribute('aria-pressed',String(enabled));}
@@ -18,8 +34,8 @@
   const t=document.getElementById('audio-toggle');if(!t||t.dataset.bound){update();return;}
   t.dataset.bound='1';t.addEventListener('click',()=>{enabled=!enabled;if(enabled){if(audio.ended)audio.currentTime=0;play();}else {playGeneration++;audio.pause();}save();update();});
   const label=document.createElement('label');label.className='volume-control';label.textContent='Volume ';
-  const range=document.createElement('input');range.type='range';range.min='0';range.max='1';range.step='.05';range.value=audio.volume;range.setAttribute('aria-label','Music volume');
-  range.addEventListener('input',()=>{audio.volume=Number(range.value);save();});label.append(range);t.after(label);update();
+  const range=document.createElement('input');range.type='range';range.min='0';range.max='1';range.step='.05';range.value=volume;range.setAttribute('aria-label','Music volume');
+  range.addEventListener('input',()=>{volume=Math.max(0,Math.min(1,Number(range.value)));applyVolume();save();});label.append(range);t.after(label);update();
  }
  window.LostShadowsAudio={bind,effect(kind){window.LostShadowsExperience?.effect(kind);},switchTrack(track,src,loop=true){
   if(!track||!src)return;

@@ -89,13 +89,35 @@ class GameIntegrationTests(TestCase):
     def test_v271_map_uses_available_actions_and_current_region(self):
         from engine.world import move
         state=create_adventure();url=reverse('play',args=[self.a.pk])
-        for scene,enabled,current in [('crossing',{'town','go:forest','go:mountains','go:snow'},'center'),('town',{'crossing'},'west'),('item_shop',set(),'west'),('basement_chest',set(),'west'),('snow',set(),'south')]:
+        for scene,enabled,current in [('crossing',{'town','go:forest','go:mountains','go:snow'},'center'),('town',{'crossing'},'west'),('item_shop',set(),'west'),('basement_chest',set(),'west'),('snow',{'crossing'},'south')]:
             with self.subTest(scene=scene):
                 move(state,scene);Adventure.objects.filter(pk=self.a.pk).update(state=state)
                 response=self.client.get(url);self.assertEqual(response.status_code,200)
                 nodes=response.context['map_nodes'];self.assertEqual({n['action'] for n in nodes if n['enabled']},enabled)
                 self.assertEqual([n['position'] for n in nodes if n['current']],[current]);from pathlib import Path;self.assertContains(response, 'region-map-castle.webp' if (Path(__file__).parent/'static'/'game'/'region-map-castle.webp').is_file() else 'region-map.webp')
         self.a.refresh_from_db();self.assertEqual(self.a.revision,0)
+
+    def test_v420_snow_retreat_is_legal_with_and_without_boots(self):
+        from engine.world import move, options
+        url=reverse('play',args=[self.a.pk])
+        action=reverse('game_action',args=[self.a.pk])
+        for boots in (False,True):
+            with self.subTest(boots=boots):
+                state=create_adventure();move(state,'snow')
+                if boots:state.setdefault('story_flags',{})['snow_boots']=True
+                else:state.setdefault('story_flags',{}).pop('snow_boots',None)
+                allowed=dict(options(state))
+                self.assertIn('crossing',allowed)
+                self.assertEqual('snow:escape' in allowed,not boots)
+                Adventure.objects.filter(pk=self.a.pk).update(state=state,revision=0)
+                response=self.client.get(url)
+                self.assertEqual(response.status_code,200)
+                self.assertEqual({n['action'] for n in response.context['map_nodes'] if n['enabled']},{'crossing'})
+                response=self.client.post(action,{'revision':0,'action':'crossing'})
+                self.assertEqual(response.status_code,302)
+                self.a.refresh_from_db()
+                self.assertEqual(self.a.state['scene'],'crossing')
+                self.assertEqual(self.a.revision,1)
 
     def test_v271_village_art_and_explicit_action_endpoint(self):
         from engine.world import move

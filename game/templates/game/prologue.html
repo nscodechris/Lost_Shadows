@@ -2,10 +2,10 @@
 <div class="game-heading"><a class="button prologue-return" href="{% url 'lobby' %}" aria-label="Return to adventures">↩</a><div><p class="eyebrow">{{ adventure.name }} · The origin</p><h1>{% if s.phase == 'prologue' %}The Portal of Time{% else %}Chapter One{% endif %}</h1></div><div class="meta"><span class="saved">✓ Auto-saved</span><button type="button" id="audio-toggle" class="small" aria-pressed="false">♪ Enable music</button></div></div>
 <audio id="soundtrack" data-track="{{ track }}" preload="none" loop src="{% url 'music' track %}"></audio>
 <section class="panel cinematic {% if s.phase == 'chapter_intro' %}chapter-cinematic{% endif %}" data-cinematic>
-  <div class="cinematic-shade"></div>
+  <div class="cinematic-shade"></div><div class="prologue-frames" aria-hidden="true">{% for shot in intro_shots %}<img src="{% static 'game/'|add:shot %}" alt="" data-prologue-frame="{{ forloop.counter0 }}" {% if not forloop.first %}hidden{% endif %}>{% endfor %}</div>
   <div class="cinematic-content">
     {% if s.phase == 'prologue' %}
-    <div id="story-opening" hidden><p class="eyebrow">The original 2022 story</p><h2>Every world has a beginning.</h2><p>Two heroes stand before a choice that will change their destiny.</p><button type="button" class="gold" id="begin-story">▶ Begin prologue</button></div>
+    <div id="story-opening" hidden><p class="eyebrow">The original 2022 story</p><h2>Every world has a beginning.</h2><p>Two heroes stand before a choice that will change their destiny.</p><button type="button" class="gold" id="begin-story">▶ Begin prologue</button>{% if intro_movie %}<button type="button" data-film-open="intro-film">Watch opening film</button>{% endif %}</div>
     <div id="story-scene" hidden><p class="eyebrow" id="story-number">Prologue</p><p id="typewriter" class="story-text"></p><button type="button" class="gold" id="story-next">Continue →</button></div>
     <div id="destiny-choice"><p class="eyebrow">The Portal of Time</p><h2>Will you enter with your mind or heart?</h2><p>Choose your destiny. The portal decides what awaits you.</p>
       <form method="post" action="{% url 'game_action' adventure.pk %}" id="game-actions">{% csrf_token %}<input type="hidden" name="revision" value="{{ adventure.revision }}"><div class="destiny-grid"><button name="action" value="destiny:mind" class="destiny-button"><span class="destiny-icon">◈</span><strong>Mind</strong><small>Reason and fortune</small></button><button name="action" value="destiny:heart" class="destiny-button"><span class="destiny-icon">♥</span><strong>Heart</strong><small>Courage and uncertainty</small></button></div></form>
@@ -18,5 +18,5 @@
   </div>
 </section>
 {% if s.phase == 'prologue' %}<noscript><section class="panel padded"><h2>Prologue</h2>{% for passage in passages %}<p style="white-space:pre-line">{{ passage }}</p>{% endfor %}</section></noscript>{% endif %}
-<script src="{% static 'game/prologue.js' %}" defer></script>
+{% if intro_movie %}<dialog class="chapter-film" id="intro-film"><button type="button" data-film-close aria-label="Close film">×</button><video playsinline controls muted preload="none" src="{% static 'game/chapter-intro.mp4' %}"></video></dialog>{% endif %}<script src="{% static 'game/prologue.js' %}" defer></script>
 {% endblock %}

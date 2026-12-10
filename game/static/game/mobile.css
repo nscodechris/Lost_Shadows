@@ -768,3 +768,95 @@ body.rpg-page.mobile-game #puzzle-panel[data-box-view] .lock-box details[data-lo
 body.rpg-page.mobile-game .scene-art-plane .rune-point>span {width:31px;height:31px;border-radius:6px;background:linear-gradient(145deg,#8b7146d9,#182634eb);color:#ffe3a3}
 body.rpg-page.mobile-game .scene-art-plane .rune-point small {display:none}
 body.rpg-page.mobile-game.show-puzzle-hotspots .scene-art-plane .rune-point small {display:none}
+
+/* Chapter I: focused puzzles and readable progression. */
+.chapter-challenge {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px}
+.chapter-challenge .challenge-score {font-weight:700;color:#e8c98c}
+.challenge-score small {display:block;font-weight:400;color:#d0d5df}
+.chapter-challenge .winning-cell {outline:2px solid #f1d28c;background:#594b33;color:#fff4c9}
+.chapter-challenge .challenge-story {min-width:0}
+.chapter-challenge .challenge-story .conversation-options {flex-wrap:wrap}
+.chapter-cinematic-ending {padding:0!important;overflow:hidden!important;width:min(92%,700px)!important}
+.ending-shot {position:relative;min-height:180px;isolation:isolate;display:grid;align-items:end}
+.ending-shot>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ending-shot>div {padding:16px;background:linear-gradient(transparent,#07101af2);text-shadow:0 2px 8px #000}
+.ending-controls {display:flex;justify-content:center;gap:6px;padding:8px}
+.ending-controls button {min-height:44px}
+.prologue-frames {position:absolute;inset:0;z-index:-2;overflow:hidden}
+.prologue-frames img {height:100%;width:100%;object-fit:cover;animation:chapter-pan 10s ease-out both}
+@keyframes chapter-pan {from{transform:scale(1)}to{transform:scale(1.07)}}
+.chapter-lobby .chapter-lobby-title {background:linear-gradient(90deg,#0e1929f5,#0e192955),url("scene-crossing.webp") center/cover;padding:24px;border-radius:12px}
+.chapter-lobby .lobby-grid .panel {background:#132437}
+.chapter-lobby .save-card {min-height:52px}
+.mixer-slider input[type=range] {width:100%;min-height:44px}
+@media (orientation:landscape) and (max-height:520px) {
+ body.rpg-page.mobile-game .scene-art-plane .chapter-challenge {
+  grid-template-columns:minmax(132px,1fr) minmax(0,1.3fr);left:50%;top:50%;
+  width:min(94%,690px);height:auto;max-height:calc(100% - 54px);padding:6px 12px;
+  overflow:auto;gap:12px;text-align:left;align-items:center;
+ }
+ body.rpg-page.mobile-game .chapter-challenge .ttt-board {width:min(100%,calc(100dvh - 136px));max-width:210px;margin:auto}
+ body.rpg-page.mobile-game .chapter-challenge .challenge-story h2 {margin:2px 0;font-size:1.15rem}
+ body.rpg-page.mobile-game .chapter-challenge .challenge-story p {font-size:.77rem;line-height:1.25;margin:3px 0}
+ body.rpg-page.mobile-game .chapter-challenge .challenge-story .eyebrow {font-size:.65rem}
+ body.rpg-page.mobile-game .chapter-challenge .challenge-story small {font-size:.65rem;line-height:1.2}
+ body.rpg-page.mobile-game .chapter-challenge .conversation-options button {font-size:.78rem;padding:4px 8px;min-height:44px}
+ body.rpg-page.mobile-game .scene-art-plane .chapter-cinematic-ending {max-height:calc(100% - 6px);width:95%!important}
+ body.rpg-page.mobile-game .ending-shot {min-height:0;height:calc(100dvh - 125px);max-height:225px}
+ body.rpg-page.mobile-game .ending-shot>div {padding:6px 10px}
+ body.rpg-page.mobile-game .ending-shot p {font-size:.78rem;margin:2px 0}
+ body.rpg-page.mobile-game .ending-shot h2 {font-size:1.05rem;margin:2px 0}
+ body.rpg-page.mobile-game .ending-controls {padding:3px}
+ body.chapter-lobby .chapter-lobby-title {padding:10px 15px;margin-bottom:8px}
+ body.chapter-lobby .chapter-lobby-title h1 {font-size:1.5rem;margin:3px 0}
+ body.chapter-lobby .lobby-grid {grid-template-columns:1fr 1fr;gap:8px}
+ body.chapter-lobby .lobby-grid input {min-height:44px}
+ body.chapter-home .landing {min-height:calc(100dvh - 65px);margin:0}
+}
+body.rpg-page.mobile-game .scene-top .mobile-wallet {display:inline-flex!important;white-space:nowrap;align-items:center;color:#ffe1a3;font-size:.72rem;background:#0b1520cf;border-radius:5px;padding:5px;flex:none}
+body.rpg-page.mobile-game .battle-actions .battle-wallet {display:block!important;grid-column:1/-1;color:#e8c98c;text-align:right;font-size:.72rem;padding:2px 5px}
+body.rpg-page.mobile-game .world-scene .trial-controls {display:flex!important;position:absolute;z-index:11;inset:auto 4px 5px;justify-content:center;align-items:center;gap:3px;background:#0d1926e8;border:1px solid #ac905966;border-radius:7px;padding:3px;pointer-events:auto}
+body.rpg-page.mobile-game .trial-controls button {min-height:44px;padding:3px 7px;font:600 .75rem var(--sans)}
+body.rpg-page.mobile-game .trial-controls>span {font-size:.75rem;color:#e5c181;padding:0 4px}
+body.rpg-page.mobile-game .world-scene:has(.trial-controls) .scene-context:has(.chapter-trial) {bottom:58px}
+body.rpg-page.mobile-game .world-scene:has(.trial-controls) .scene-art-plane .rune-point {display:none!important}
+body.rpg-page.mobile-game .world-scene:has(.trial-controls) .scene-art-plane .scene-nav-point[value="chapter1:inspect"] {display:none!important}
+body.rpg-page.mobile-game .world-scene:has(.trial-controls) .scene-context .chapter-trial {padding:4px 8px;max-height:78px;font-size:.73rem}
+body.rpg-page.mobile-game .world-scene:has(.trial-controls) .scene-context .chapter-trial strong {display:none}
+body.rpg-page.mobile-game .discovery-reward .reward-item img {width:min(24dvh,100px);height:min(24dvh,100px);object-fit:contain}
+@media (orientation:portrait) {
+ body.rpg-page.mobile-game .chapter-challenge {grid-template-columns:1fr}
+ body.rpg-page.mobile-game .trial-controls {flex-wrap:wrap}
+ body.rpg-page.mobile-game .world-scene:has(.trial-controls) .scene-context:has(.chapter-trial) {bottom:104px}
+}
+@media(prefers-reduced-motion:reduce){.prologue-frames img{animation:none}}
+
+body.rpg-page.mobile-game .scene-art-plane [data-puzzle-target=satchel] small,
+body.rpg-page.mobile-game .scene-art-plane [data-puzzle-target=reflection] small {display:block}
+body.rpg-page.mobile-game .world-scene .scene-top .mobile-wallet {order:1}
+body.rpg-page.mobile-game .world-scene .scene-top .scene-exit-rail {order:3}
+body.rpg-page.mobile-game .world-scene .scene-top .scene-dialogue-toggle,
+body.rpg-page.mobile-game .world-scene .scene-top .mobile-scene-info {order:2}
+
+.npc-dialogue-portrait {float:left;width:64px;height:64px;object-fit:cover;border-radius:8px;margin:0 10px 4px 0;border:1px solid #aa8b58}
+@media (orientation:landscape) and (max-height:420px) {.chapter-challenge .npc-dialogue-portrait{width:44px;height:44px}}
+
+.chapter-film[open] {position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:#050a10;z-index:30}
+.chapter-film>video {width:100%;height:100%;object-fit:contain}
+.chapter-film>button {position:absolute;right:max(5px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));z-index:1;min-width:44px;min-height:44px}
+
+body.rpg-page.mobile-game .trial-controls button {display:inline-flex;align-items:center;gap:4px}
+body.rpg-page.mobile-game .scene-art-plane:has(.discovery-reward) .trial-controls {visibility:hidden}
+body.rpg-page.mobile-game .battle-actions .battle-wallet {padding:0;text-align:left}
+.settings-audio-slot .volume-control {display:flex;align-items:center;gap:8px}
+.settings-audio-slot input[type=range] {flex:1;min-width:0;min-height:44px}
+
+.ending-shot[hidden],.ending-controls [hidden] {display:none!important}
+@media (max-width:1000px) and (pointer:coarse) {
+ body.chapter-home .feature-grid {display:none}
+ body.chapter-home .landing {min-height:calc(100dvh - 92px);border:0}
+ body.chapter-home .landing-content {padding:clamp(12px,4vw,36px);max-width:520px}
+ body.chapter-lobby .chapter-lobby-title {margin:8px 0}
+}
+
+.prologue-frames img[hidden] {display:none!important}

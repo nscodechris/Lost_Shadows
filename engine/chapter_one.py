@@ -45,21 +45,27 @@ def options(s,scene):
         return ([('chapter1:inspect','Read the winter stones')]+[('chapter1:rune:'+k,k.title()) for k in ('star','snow','tree')] if not f.get('winter_gate') else [('chapter1:depths','Enter the enchanted forest')])+[('chapter1:forest','Return to the forest entrance')]
     if scene=='forest_depths':
         return ([('chapter1:inspect','Read the moonwell inscription')]+[('chapter1:rune:'+k,k.title()) for k in ('star','moon','water')] if not f.get('moonwell') else [])+([] if f.get('forest_trial') else [('chapter1:boss','Challenge the Heartwood Guardian')])+([('chapter1:castle','Follow the castle road')] if f.get('forest_trial') else [])+[('chapter1:gate','Return to the winter gate')]
-    if scene=='castle_approach':return [('chapter1:depths','Return to the moonwell'),('crossing','Return to the Crossing')]
+    if scene=='castle_approach':return ([('chapter1:finish','Continue your adventure')] if f.get('chapter_one_complete') and not f.get('ending_seen') else [])+[('chapter1:depths','Return to the moonwell'),('crossing','Return to the Crossing')]
     return None
 
 def extras(s,scene):
     f=flags(s)
+    result=[]
+    if scene in ('inn','crossing','mountains','snow','forest','castle_approach'):
+        result.append(('chapter1:talk:party','Talk with your companion'))
     if scene=='cave':
-        return ([('chapter1:tree','Re-enter Tree door')] if f.get('tree_used') else [])+([('chapter1:lion','Re-enter Lion door')] if f.get('lion_used') else [])
+        result+=([('chapter1:tree','Re-enter Tree door')] if f.get('tree_used') else [])+([('chapter1:lion','Re-enter Lion door')] if f.get('lion_used') else [])
     if scene=='mountains' and f.get('iron_gloves') and (f.get('tree_used') or f.get('lion_used')):
-        return [('chapter1:cave','Return to hidden chamber')]
-    if scene=='snow' and f.get('snow_boots'):return [('chapter1:snow','Walk onto the frozen pass')]
+        result.append(('chapter1:cave','Return to hidden chamber'))
+    if scene=='snow' and f.get('snow_boots'):result.append(('chapter1:snow','Walk onto the frozen pass'))
     if scene=='forest' and f.get('snow_trial') and f.get('rumor')=='Tall trees blooms in winter':
-        return [('chapter1:gate','Approach the winter gate')]
+        result.append(('chapter1:gate','Approach the winter gate'))
     if scene in ('item_shop','weapon_shop') and s.get('inventory',{}).get(RELIC,0):
-        return [('chapter1:sell_relic','Sell travellers’ relic · 450 gil')]
-    return []
+        result.append(('chapter1:sell_relic','Sell travellers’ relic · 450 gil'))
+    if scene=='crossing' and s.get('inventory',{}).get('tent',0):result.append(('chapter1:camp','Set up a tent · rest party'))
+    if scene=='round_room' and s.get('puzzle_version')==2 and not s.get('legacy_round_puzzle'):
+        result.append(('chapter1:ward','Challenge the restless shadows'))
+    return result
 
 def boots(s,log):
     f=flags(s)
@@ -81,6 +87,28 @@ def handle(s,action,scene,c,rng,battle,move,log):
         raise ValueError('That chapter action is not available here.')
     f=s.setdefault('story_flags',{})
     def say(text):s['dialogue']=text;log(s,text)
+    if action=='chapter1:talk:party':
+        a,b=[h['name'] for h in s['party']]
+        lines={
+            'inn':f'{a}: I used to know what home meant. Now even the weather is a stranger. {b}: We can still make a place feel like home, one kindness at a time.',
+            'crossing':f'{a}: Four roads and no sign of our own world. {b}: The castle is a landmark, not an answer. Let us listen to the people here first.',
+            'mountains':f'{b}: The old stones look as though someone built them to survive centuries. {a}: Then we should learn from them, not fight every shadow.',
+            'snow':f'{a}: Snow in a place that should be green. Just like home. {b}: Perhaps the old stories explain how winter came here.',
+            'forest':f'{b}: Listen. The trees sound almost like voices. {a}: We should remember the legend from Abreheim before going deeper.',
+            'castle_approach':f'{a}: We crossed the portal to save our home, and found another world in need. {b}: Whatever lies beyond those walls, we will face it together.',
+        }
+        say(lines[scene]);return True
+    if action=='chapter1:camp':
+        if not any(h['hp']>0 for h in s['party']):raise ValueError('Recover at the inn first.')
+        if all(h['hp']==h['max_hp'] and h['mp']==h['max_mp'] and not h.get('poison_turns') and not h.get('paralyzed') for h in s['party']):raise ValueError('Your party is already rested.')
+        s['inventory']['tent']-=1
+        for h in s['party']:
+            if h['hp']>0:h.update(hp=h['max_hp'],mp=h['max_mp'],poison_turns=0,paralyzed=False)
+        say('You camp at the Crossing. The living party is restored.');return True
+    if action=='chapter1:ward':
+        say('The shadows gather around the iron guardian. You stand ready to fight.');battle(s,c,rng);return True
+    if action=='chapter1:finish':
+        f['ending_seen']=True;say('Your adventure continues. You can train, explore and return to the castle whenever you wish.');return True
     if action=='chapter1:sell_relic':
         s['inventory'][RELIC]-=1;s['gil']+=RELIC_PRICE;say('The merchant pays 450 gil for the travellers’ relic.');return True
     if action=='chapter1:inspect':

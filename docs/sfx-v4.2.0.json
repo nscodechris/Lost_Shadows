@@ -1,0 +1,77 @@
+{
+  "select": {
+    "seconds": 0.7,
+    "loop": false,
+    "prompt": "Soft polished wooden and brass game UI tap, subtle tactile click, no music, no voice, short clean tail."
+  },
+  "wheel": {
+    "seconds": 0.8,
+    "loop": false,
+    "prompt": "A single small antique brass mechanical number wheel clicks into a detent, dry and close, no music."
+  },
+  "pickup": {
+    "seconds": 1.6,
+    "loop": false,
+    "prompt": "A small object lifted from wood, soft cloth and delicate metallic glint, satisfying natural discovery, no music."
+  },
+  "mechanism": {
+    "seconds": 2.5,
+    "loop": false,
+    "prompt": "Ancient brass and stone mechanism rotates into place, a satisfying latch and resonant metal click, no music."
+  },
+  "no-change": {
+    "seconds": 1.0,
+    "loop": false,
+    "prompt": "A small metal key tries a lock and stops with a dull muted click, no alarm, no music."
+  },
+  "door": {
+    "seconds": 3.0,
+    "loop": false,
+    "prompt": "Ancient heavy oak and stone door unlatches and creaks open slowly, short dungeon reverb, no music."
+  },
+  "footsteps": {
+    "seconds": 2.0,
+    "loop": false,
+    "prompt": "Two or three soft leather boots walking on a stone path, faint clothing movement, no voices."
+  },
+  "attack": {
+    "seconds": 1.1,
+    "loop": false,
+    "prompt": "Fast fantasy sword swing and brief impact against armor, no voices, no music."
+  },
+  "magic": {
+    "seconds": 1.8,
+    "loop": false,
+    "prompt": "Short fantasy elemental spell with an airy shimmer and restrained burst, no melody or voice."
+  },
+  "chest": {
+    "seconds": 2.5,
+    "loop": false,
+    "prompt": "Wooden treasure chest latch opens, old hinge creaks, quiet metallic rustle, no music."
+  },
+  "ambient-wind": {
+    "seconds": 18,
+    "loop": true,
+    "prompt": "Gentle mountain wind flowing across a high valley with very distant water, consistent calm sound bed, no gust spikes, no music or voices."
+  },
+  "ambient-forest": {
+    "seconds": 18,
+    "loop": true,
+    "prompt": "Quiet enchanted woodland ambience, soft leaves, distant sparse birds and stream, even natural bed, no melody or voices."
+  },
+  "ambient-room": {
+    "seconds": 15,
+    "loop": true,
+    "prompt": "Subtle indoor medieval stone and timber room tone, faint outside wind, quiet and consistent, no conversation or music."
+  },
+  "ambient-fire": {
+    "seconds": 18,
+    "loop": true,
+    "prompt": "Warm hearth fire gentle crackling in an inn, subtle spacious room tone, no voices or music."
+  },
+  "ambient-cave": {
+    "seconds": 18,
+    "loop": true,
+    "prompt": "Cool underground cavern ambience, distant trickling water and low natural air, soft even bed, no frightening spikes, no music."
+  }
+}

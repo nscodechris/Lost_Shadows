@@ -13,10 +13,13 @@ ITEMS = {
     'knife': ('Small utility knife', 'A short blade borrowed from Ophelia. Not a combat weapon.'),
     'tree_key': ('Key of the Tree', 'A key with the outline of a tree.'),
     'lion_rod': ('Iron Rod of Lions', 'An iron rod bearing the symbol of a lion.'),
+    'winter_pendant': ('Winter pendant', 'A silver pendant from a lost traveller. Its engraved reflection resembles a moon above water.'),
 }
 OBJECTS = {
     'round_room': {'table':'Mahogany table', 'paintings':'Paintings', 'statue':'Iron statue', 'door':'Wooden door', 'chandelier':'Chandelier', 'flag':'Dusty flag', 'left_wing':'Left wing', 'right_wing':'Right wing', 'hand':'Clay hand', 'plinth':'Statue plinth'},
     'cave': {'skeleton':'Skeleton', 'rope':'Rod and rope', 'tree':'Tree door', 'lion':'Lion door'},
+    'snow_pass': {'satchel':'Frozen traveller’s satchel'},
+    'forest_depths': {'reflection':'Moonwell reflection'},
     'library': {'desk':'Reading desk', 'folio':'Open folio'},
     'room': {'traveller_chest':'Travellers’ chest'},
     'crossing': {'banner':'Weathered banner'},
@@ -32,6 +35,8 @@ HOTSPOTS = {
     'alley': [('wall_emblem',48,43)],
     'weapon_shop': [('workbench',23,64)],
     'cave': [('skeleton',56,36),('rope',34,76),('tree',13,50),('lion',86,50)],
+    'snow_pass': [('satchel',13,58)],
+    'forest_depths': [('reflection',49,85)],
 }
 def hotspot_positions(s,scene):
     f=s.get('story_flags',{})
@@ -67,6 +72,7 @@ def enable(s):
 def active(s,scene):
     if s.get('puzzle_version')!=2:return False
     if scene in ('round_room','library','room','crossing','alley'):return not s.get('legacy_round_puzzle')
+    if scene in ('snow_pass','forest_depths'):return True
     if scene in ('cave','weapon_shop'):return not s.get('legacy_cave_puzzle')
     return False
 
@@ -92,7 +98,7 @@ def choices(s,scene):
 
 def extras(s,scene):
     if not active(s,scene):return []
-    if scene in ('library','room','crossing','alley'):return [('puzzle:inspect:'+k, 'Examine '+v.lower()) for k,v in OBJECTS[scene].items()]
+    if scene in ('library','room','crossing','alley','snow_pass','forest_depths'):return [('puzzle:inspect:'+k, 'Examine '+v.lower()) for k,v in OBJECTS[scene].items()]
     if scene=='weapon_shop':return [('puzzle:inspect:workbench','Examine workbench')]
     return []
 
@@ -154,6 +160,10 @@ def handle(s,action,scene,rng,battle,move,log,catalogue):
                 code=f.get('triangle_code','0000');digits=code[:2] if k=='left_wing' else code[2:];text=f'{OBJECTS[scene][k]}: the painted feathers are marked {digits[0]} and {digits[1]}, in that order.';clue(k,text);say(text);return True
             if k=='hand' and not f.get('burned_paper'):give('note');f['secret_words']=True;clue('note','Folded note: when fire burns I will vanish.')
             say(descriptions[k] if k!='hand' or not f.get('burned_paper') else 'The clay hand is empty.');return True
+        if scene=='snow_pass' and k=='satchel':
+            say('A frozen satchel lies beside the bridge. Its leather strap has hardened around a silver object.' if not init().get('winter_pendant_found') else 'The satchel is empty. The traveller’s pendant is safe.');return True
+        if scene=='forest_depths' and k=='reflection':
+            say('The moonwell reflects a silver crescent which is not in the sky. A matching object might reveal a memory.' if not init().get('winter_memory') else 'The moonwell rests quietly. The traveller’s memory has been recorded.');return True
         if scene=='cave':
             if k=='skeleton':
                 f['seen_skeleton']=True
@@ -198,6 +208,18 @@ def handle(s,action,scene,rng,battle,move,log,catalogue):
         if scene=='round_room' and item=='serpent_key' and target=='plinth':
             if not f.get('burned_paper'):say('The key fits, but the mechanism remains cold and motionless.');return True
             move(s,'basement');say('The key turns. The statue arm swings aside and a hidden hatch opens. You descend into darkness.');return True
+        if scene=='snow_pass' and (item,target)==('knife','satchel'):
+            if not init().get('winter_pendant_found'):
+                init()['winter_pendant_found']=True;give('winter_pendant')
+                clue('winter_traveller','A silver pendant was left by a traveller at the frozen bridge. The engraving shows the moon reflected in water.')
+                say('The frozen strap parts. Inside is a winter pendant.');return True
+            say('The satchel is already empty.');return True
+        if scene=='forest_depths' and (item,target)==('winter_pendant','reflection'):
+            if not init().get('winter_memory'):
+                init()['winter_memory']=True;s['gil']+=150
+                clue('winter_memory','The moonwell remembers travellers who carried news between the forest and castle. Its guardian was once a protector, not a conqueror.')
+                say('The pendant catches the reflected moonlight. A lost traveller’s memory appears, and the well reveals 150 gil.');return True
+            say('The memory has already been recorded.');return True
         if scene=='cave' and (item,target)==('knife','rope'):
             if not f.get('lion_used') and not f.get('lion_rod'):give('lion_rod');f['lion_rod']=True;say('The rope parts. You retrieve the Iron Rod of Lions.')
             else:say('The rope is already cut.')
